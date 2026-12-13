@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>一日巨星</title>
 <meta name="claude:search" content="一款手機網頁模擬遊戲，玩家出道成為韓系偶像，在私信訂閱聊天室發日常、開模擬直播看多國粉絲彈幕刷屏、舉辦一對一視訊簽售會，介面支援繁中、英文、日文、韓文。粉絲由 AI 模擬，會讀留言和看照片回應，像偶像養成或明星人生模擬器。">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/","@pixiv/three-vrm":"https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3.5.2/lib/three-vrm.module.min.js"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;700;900&family=Noto+Sans+Thai:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -370,7 +371,7 @@ nav .live span{position:absolute;top:-18px;left:50%;transform:translateX(-50%);w
 .sgt .num{font-size:20px}
 .stage{position:relative;flex:1;min-height:0;background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--c) 40%,#1a1a22),#0A0A0C 70%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden}
 #g-fan{position:absolute;left:0;right:0;top:150px;bottom:6px;display:flex;justify-content:center;align-items:flex-end}
-#g-fan svg{height:100%;max-height:340px;width:auto;animation:bob 2.4s ease-in-out infinite}
+#g-2d{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-end}#g-2d svg{height:100%;max-height:340px;width:auto;animation:bob 2.4s ease-in-out infinite}.g3d{position:absolute;inset:0;width:100%!important;height:100%!important}#g-ban{position:absolute;left:50%;bottom:10px;transform:translateX(-50%) rotate(-3deg);background:#fff;color:var(--c);border:3px solid var(--c);border-radius:10px;padding:4px 16px;font-weight:900;font-size:18px;white-space:nowrap;box-shadow:0 6px 18px #0006;animation:bob 2.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-6px)}}
 .stage .who{position:absolute;top:12px;left:14px;font-size:14px;background:#0007;border-radius:999px;padding:3px 12px}
 .sub{position:absolute;left:50%;top:48px;transform:translateX(-50%);width:max-content;max-width:86%;background:#fff;color:#16161a;border-radius:20px;padding:10px 16px;font-size:16px;font-weight:500;box-shadow:0 8px 24px #0006;animation:pop .25s;z-index:2}.sub::after{content:'';position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);border:10px solid transparent;border-bottom:0;border-top-color:#fff}.sub b{display:block;font-size:12px}@keyframes pop{from{transform:translateX(-50%) scale(.85);opacity:0}}.xsub{position:absolute;left:14px;right:14px;bottom:12px;background:#000b;border-radius:14px;padding:10px 12px;font-size:15px;min-height:46px}
@@ -397,7 +398,7 @@ nav .live span{position:absolute;top:-18px;left:50%;transform:translateX(-50%);w
 </style>
 <section id="s-sign" class="scr imm">
   <div class="sgt"><span class="dot"></span><span id="g-hd"></span><span class="sp"></span><span data-t="remain"></span> <span class="num" id="g-t">00:45</span></div>
-  <div class="stage" id="g-stage"><span class="who" id="g-who"></span><div id="g-fan"></div><div class="sub" id="g-sub"></div><div class="staff" id="g-staff"></div><div class="staffm" id="g-staffm"></div></div>
+  <div class="stage" id="g-stage"><span class="who" id="g-who"></span><div id="g-fan"><div id="g-2d"></div><div id="g-ban" hidden></div></div><div class="sub" id="g-sub"></div><div class="staff" id="g-staff"></div><div class="staffm" id="g-staffm"></div></div>
   <div class="duo"><div class="self" id="g-self"><video id="g-vid" class="cam" playsinline muted loop autoplay style="border-radius:14px"></video><small data-t="yourView"></small></div><div class="pad"><span class="to" id="g-to"></span><canvas id="g-cv"></canvas><span class="hint" data-t="signHere"></span><button class="clr" id="g-clr" data-t="clear"></button></div></div>
   <div class="sga"><button id="g-heart" data-t="heart"></button><button id="g-call" data-t="callName"></button><button id="g-pola" data-t="pola"></button><button class="nx" id="g-next" data-t="next"></button></div>
   <div class="sgi row"><input id="g-say" data-tp="replyFan" maxlength="60"><button class="btn" id="g-send" data-t="speak"></button></div>
@@ -1006,38 +1007,92 @@ $('#pr-go').addEventListener('click',startLive);
 function qAva(seed,big){const hair=['#2b2b33','#6b3e2e','#e8c07d','#c9708f','#4b6bd6','#8f5cc9','#d9d9e0','#e0663a'][seed%8],sk=['#fde2cf','#f6d2b8','#eac0a0','#fbe6d6'][seed%4],band=seed%3===0,glass=seed%5===2;
   return `<svg viewBox="0 0 200 240" ${big?'style="height:60%"':''} role="img" aria-label="fan"><ellipse cx="100" cy="232" rx="70" ry="8" fill="#0004"/><path d="M40 240q0-70 60-70t60 70z" fill="${['#f4f4f8','#ffd6e5','#d4e6ff','#fff3c4'][seed%4]}"/><circle cx="100" cy="105" r="62" fill="${hair}"/><ellipse cx="100" cy="118" rx="50" ry="48" fill="${sk}"/><path d="M48 105q8-52 52-52t52 52q-20-26-52-24t-52 24z" fill="${hair}"/>${band?`<path d="M52 82q48-34 96 0" stroke="var(--c)" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="62" cy="70" r="10" fill="var(--c)"/><circle cx="138" cy="70" r="10" fill="var(--c)"/>`:''}<ellipse cx="80" cy="120" rx="6" ry="9" fill="#2b2b33"/><ellipse cx="120" cy="120" rx="6" ry="9" fill="#2b2b33"/><circle cx="82" cy="116" r="2.5" fill="#fff"/><circle cx="122" cy="116" r="2.5" fill="#fff"/>${glass?`<circle cx="80" cy="120" r="14" fill="none" stroke="#2b2b33" stroke-width="3"/><circle cx="120" cy="120" r="14" fill="none" stroke="#2b2b33" stroke-width="3"/><path d="M94 120h12" stroke="#2b2b33" stroke-width="3"/>`:''}<ellipse cx="68" cy="138" rx="9" ry="5" fill="#ff8fab" opacity=".6"/><ellipse cx="132" cy="138" rx="9" ry="5" fill="#ff8fab" opacity=".6"/><path d="M90 142q10 10 20 0" stroke="#c0485f" stroke-width="3" fill="none" stroke-linecap="round"/>${big?'':`<rect x="30" y="192" width="140" height="34" rx="8" fill="#fff" stroke="var(--c)" stroke-width="3"/><text x="100" y="215" text-anchor="middle" font-size="15" font-weight="900" fill="var(--c)">${esc(P('banner')[seed%5])}</text>`}</svg>`}
 
+/* ===== 3D fans (three-vrm) =====
+   角色配置表：把你用 VRoid Studio 匯出的 .vrm 放到 GitHub 專案的 models/ 資料夾，檔名對應下面的 url 即可直接替換。
+   找不到檔案時，自動改用 default 的測試模型；3D 整個載入失敗時，退回 2D Q 版角色。 */
+const VRM_CFG={
+  site:{url:'models/fansite.vrm'},   // 站姐
+  mom: {url:'models/mom.vrm'},       // 媽媽粉
+  intl:{url:'models/global.vrm'},    // 海外粉
+  data:{url:'models/data.vrm'},      // 數據組
+  new: {url:'models/newfan.vrm'},    // 新粉
+  default:{url:['https://cdn.jsdelivr.net/gh/pixiv/three-vrm@v3.4.0/packages/three-vrm/examples/models/VRM1_Constraint_Twist_Sample.vrm','https://cdn.jsdelivr.net/gh/pixiv/three-vrm@dev/packages/three-vrm/examples/models/VRM1_Constraint_Twist_Sample.vrm']} // 測試用模型
+};
+const FROLES=['site','mom','intl','data','new'];
+let V3=null;const F3={missing:{}};
+async function load3D(){if(V3!==null)return V3;try{const[THREE,GL,VRM]=await Promise.all([import('three'),import('three/addons/loaders/GLTFLoader.js'),import('@pixiv/three-vrm')]);THREE.Cache.enabled=true;V3={THREE,GLTFLoader:GL.GLTFLoader,VRMLoaderPlugin:VRM.VRMLoaderPlugin,VRMUtils:VRM.VRMUtils}}catch(e){console.warn('3D unavailable',e);V3=false}return V3}
+async function fan3dInit(){const V=await load3D();if(!V)return false;if(F3.r)return true;
+  try{const{THREE}=V,box=$('#g-fan'),r=new THREE.WebGLRenderer({alpha:true,antialias:true});r.setPixelRatio(Math.min(2,devicePixelRatio||1));r.outputColorSpace=THREE.SRGBColorSpace;r.domElement.className='g3d';box.appendChild(r.domElement);
+    const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,.05,20);cam.position.set(0,1.32,1.45);cam.lookAt(0,1.28,0);
+    const dl=new THREE.DirectionalLight(0xffffff,2.4);dl.position.set(1,1.6,2);sc.add(dl);sc.add(new THREE.AmbientLight(0xffffff,1.1));
+    const rim=new THREE.DirectionalLight(0xffb3e6,1.4);rim.position.set(-1.5,1.8,-1);sc.add(rim);
+    const ld=new V.GLTFLoader();ld.register(p=>new V.VRMLoaderPlugin(p));
+    Object.assign(F3,{r,sc,cam,ld,clock:new THREE.Clock(),blinkAt:2});return true}catch(e){console.warn(e);return false}}
+function fan3dSize(){if(!F3.r)return;const b=$('#g-fan'),w=b.clientWidth,h=b.clientHeight;if(!w||!h)return;F3.r.setSize(w,h,false);F3.cam.aspect=w/h;F3.cam.updateProjectionMatrix()}
+async function loadFan(role){if(!F3.r)return false;const tok=F3.tok=(F3.tok||0)+1;const V=V3;
+  const urls=[].concat(VRM_CFG[role]?VRM_CFG[role].url:[],VRM_CFG.default.url).filter(u=>!F3.missing[u]);
+  for(const u of urls){try{const g=await F3.ld.loadAsync(u);if(tok!==F3.tok)return false;const vrm=g.userData.vrm;if(!vrm)throw 0;
+      try{V.VRMUtils.rotateVRM0(vrm)}catch(e){}
+      if(F3.vrm){F3.sc.remove(F3.vrm.scene);try{V.VRMUtils.deepDispose(F3.vrm.scene)}catch(e){}}
+      F3.vrm=vrm;F3.sc.add(vrm.scene);if(vrm.lookAt)vrm.lookAt.target=F3.cam;
+      $('#g-2d').style.visibility='hidden';$('#g-ban').hidden=false;fan3dSize();return true}catch(e){F3.missing[u]=1}}
+  return false}
+const ease=(a,b,k)=>a+(b-a)*k;
+function fan3dTick(){if(!F3.run)return;requestAnimationFrame(fan3dTick);const v=F3.vrm;if(!v||!F3.r)return;
+  const dt=Math.min(.05,F3.clock.getDelta()),tm=F3.clock.elapsedTime,now=performance.now(),h=v.humanoid,em=v.expressionManager,B=n=>h&&h.getNormalizedBoneNode(n);
+  const panic=!!G.panic,joy=now<(G.joyUntil||0),talk=now<(G.speakUntil||0);
+  const lu=B('leftUpperArm'),ru=B('rightUpperArm'),ll=B('leftLowerArm'),rl=B('rightLowerArm'),hd=B('head'),sp=B('spine'),ch=B('chest'),lh=B('leftHand'),rh=B('rightHand');
+  if(lu)lu.rotation.z=ease(lu.rotation.z,panic?-1.05+Math.sin(tm*9)*.08:-1.22+Math.sin(tm*1.4)*.03,.2);
+  if(ll)ll.rotation.z=ease(ll.rotation.z,panic?-.2:-.12,.2);
+  if(ru){ru.rotation.z=ease(ru.rotation.z,panic?-1.15:joy?-.35:1.22+Math.sin(tm*1.4+1)*.03,.2);ru.rotation.x=ease(ru.rotation.x,panic||joy?-.25:0,.2)}
+  if(rl)rl.rotation.z=ease(rl.rotation.z,panic?-.55+Math.sin(tm*16)*.55:joy?-.9:.12,panic?.6:.2);
+  if(rh)rh.rotation.z=ease(rh.rotation.z,panic?Math.sin(tm*16)*.3:0,.4);
+  if(sp)sp.rotation.x=Math.sin(tm*2)*.02;
+  if(ch)ch.rotation.y=panic?Math.sin(tm*7)*.06:Math.sin(tm*.7)*.03;
+  if(hd){hd.rotation.z=panic?Math.sin(tm*11)*.12:Math.sin(tm*.9)*.05+(joy?.12:0);hd.rotation.x=talk?Math.sin(tm*6)*.03:0}
+  if(em){
+    if(tm>F3.blinkAt){F3.blinkEnd=tm+.14;F3.blinkAt=tm+rr(2.2,4.8)}
+    em.setValue('blink',tm<(F3.blinkEnd||0)?1:0);
+    let aa=0,oh=0,ih=0;if(talk){const s=Math.abs(Math.sin(tm*15))*(.55+.45*Math.abs(Math.sin(tm*4.7)));const ph=Math.floor(tm*6)%3;aa=ph===0?s:s*.35;oh=ph===1?s*.85:0;ih=ph===2?s*.7:0}
+    em.setValue('aa',aa);em.setValue('oh',oh);em.setValue('ih',ih);
+    em.setValue('happy',joy?1:talk&&!panic?.35:.2);em.setValue('surprised',panic?.7:0)}
+  v.update(dt);F3.r.render(F3.sc,F3.cam)}
+async function fan3dStart(){const ok=await fan3dInit();if(!ok)return;fan3dSize();if(!F3.run){F3.run=true;F3.clock.getDelta();fan3dTick()}if(G.f)loadFan(G.f.role)}
+function fan3dStop(){F3.run=false}
+window.addEventListener('resize',fan3dSize);
+
 /* fansign */
 const G={};
 function startSign(){
   go('today',1);$('#s-main').classList.remove('on');$('#s-sign').classList.add('on');attachVideo($('#g-vid'));
-  G.q=[...FANS].sort(()=>Math.random()-.5).slice(0,FSN[lvIdx(S.subs)]).map(n=>({n,seed:rnd(0,40),req:fill(pick(P('req'))).replace('{me}',n)}));
+  G.q=[...FANS].sort(()=>Math.random()-.5).slice(0,FSN[lvIdx(S.subs)]).map(n=>({n,seed:rnd(0,40),role:pick(FROLES),req:fill(pick(P('req'))).replace('{me}',n)}));
   G.i=-1;G.signed=0;
   const sf=$('#g-self');if(PHOTO)sf.style.backgroundImage='url('+PHOTO+')';else{sf.style.backgroundImage='';sf.style.background='linear-gradient(160deg,var(--c),#000)'}
-  nextFan(true);
+  nextFan(true);fan3dStart();
 }
-function say(x){const e=$('#g-sub');e.style.animation='none';void e.offsetWidth;e.style.animation='';e.innerHTML='<b style="color:var(--c)">'+esc(G.f.n)+'</b>'+esc(x)}
+function say(x){G.speakUntil=performance.now()+Math.min(4200,Math.max(900,String(x).length*130));const e=$('#g-sub');e.style.animation='none';void e.offsetWidth;e.style.animation='';e.innerHTML='<b style="color:var(--c)">'+esc(G.f.n)+'</b>'+esc(x)}
 function nextFan(first){
   clearInterval(G.iv);(G.to||[]).forEach(clearTimeout);G.to=[];
   if(!first&&inked){G.signed++;SIG=cv.toDataURL()}
   G.i++;if(G.i>=G.q.length){endSign();return}
-  const run=()=>{G.f=G.q[G.i];G.t=45;$('#g-hd').textContent=t('signProg',{i:G.i+1,n:G.q.length});$('#g-who').textContent=t('fanNo',{n:G.f.n,i:G.i+1});$('#g-fan').innerHTML=qAva(G.f.seed);$('#g-to').textContent='To. '+G.f.n;clearPad();
+  const run=()=>{G.f=G.q[G.i];G.t=45;$('#g-hd').textContent=t('signProg',{i:G.i+1,n:G.q.length});$('#g-who').textContent=t('fanNo',{n:G.f.n,i:G.i+1})+' · '+R(G.f.role);$('#g-2d').innerHTML=qAva(G.f.seed);G.panic=0;G.joyUntil=0;$('#g-ban').textContent=P('banner')[G.f.seed%5];if(F3.vrm){$('#g-2d').style.visibility='hidden'}if(F3.r)loadFan(G.f.role);$('#g-to').textContent='To. '+G.f.n;clearPad();
     $('#g-staff').classList.remove('on');$('#g-staffm').classList.remove('on');$('#g-t').textContent='00:45';
     say(pick(P('open')));buzz();G.to.push(setTimeout(()=>say(G.f.req),3500));G.to.push(setTimeout(()=>say(pick(P('mid'))),20000));
-    G.iv=setInterval(()=>{G.t--;$('#g-t').textContent='00:'+String(Math.max(0,G.t)).padStart(2,'0');if(G.t===10){$('#g-staff').classList.add('on');$('#g-staffm').classList.add('on');say(pick(P('panic')));buzz()}if(G.t<=0)nextFan()},1000)};
+    G.iv=setInterval(()=>{G.t--;$('#g-t').textContent='00:'+String(Math.max(0,G.t)).padStart(2,'0');if(G.t===10){G.panic=1;$('#g-staff').classList.add('on');$('#g-staffm').classList.add('on');say(pick(P('panic')));buzz()}if(G.t<=0)nextFan()},1000)};
   if(first){run();return}
   const m=$('#mir');if(PHOTO)m.style.backgroundImage='url('+PHOTO+')';else m.style.background='linear-gradient(160deg,var(--c),#000)';m.classList.add('on');let c=3;$('#mir-n').textContent=c;
   const ci=setInterval(()=>{c--;$('#mir-n').textContent=c;if(c<=0){clearInterval(ci);m.classList.remove('on');run()}},1000);
 }
 $('#g-next').addEventListener('click',()=>nextFan());
-$('#g-heart').addEventListener('click',()=>{say(pick(P('reH')));buzz()});
-$('#g-call').addEventListener('click',()=>say(pick(P('reC'))));
+$('#g-heart').addEventListener('click',()=>{G.joyUntil=performance.now()+2600;say(pick(P('reH')));buzz()});
+$('#g-call').addEventListener('click',()=>{G.joyUntil=performance.now()+2600;say(pick(P('reC')))});
 $('#g-pola').addEventListener('click',()=>{toast(t('polaSaved',{w:G.f.n}));say(t('polaSay'))});
 const sayBack=()=>{const v=$('#g-say').value.trim();if(!v)return;$('#g-say').value='';const a=P('reS').concat(kwPool(v));const f=G.f;
   if(!SMP){say(fill(pick(a)));return}say(t('excited'));
   ai(`一對一視訊簽售會，你只扮演其中一位粉絲「${f.n}」，你剛才對偶像說「${f.req}」，現在偶像回應你。請只寫這位粉絲聽完後的一句激動回應（1 則，用${P('ai')}）`,v,1,null).then(r=>{if(G.f!==f)return;say(r&&r.fans[0]?clean(r.fans[0].text,60):fill(pick(a)))})};
 $('#g-send').addEventListener('click',sayBack);$('#g-say').addEventListener('keydown',e=>{if(e.key==='Enter')sayBack()});
 function endSign(){
-  stopCam();$('#g-vid').pause();$('#s-sign').classList.remove('on');$('#s-main').classList.add('on');S.signs+=G.signed;S.done[4]=1;if(G.signed)ach('sign');
+  fan3dStop();stopCam();$('#g-vid').pause();$('#s-sign').classList.remove('on');$('#s-main').classList.add('on');S.signs+=G.signed;S.done[4]=1;if(G.signed)ach('sign');
   const add=900+G.signed*400;
   G.q.slice(0,3).forEach(f=>post(f.n,'fsr',pick(P('fsr'))));
   hot('sign');feed(t('fSign',{n:G.q.length,s:G.signed}));
