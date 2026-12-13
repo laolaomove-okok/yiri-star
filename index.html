@@ -149,6 +149,10 @@ nav .live span{position:absolute;top:-18px;left:50%;transform:translateX(-50%);w
 .rp{background:var(--card);border-radius:16px;padding:10px 12px;margin:6px 0 14px;font-size:14px}
 .rp .h{font-weight:700;font-size:13px;color:var(--c);margin-bottom:4px;display:block;width:100%;text-align:left;min-height:28px}
 .rp p{margin:4px 0}.rp p b{font-weight:700}
+.ls.open{max-height:55vh;overflow:auto}.ls p{cursor:pointer;border-radius:8px}.ls p:active{background:#0001}.th{margin:3px 0 2px 14px;padding-left:8px;border-left:2px solid var(--c);font-size:13px}.th.me b{color:var(--c)}.tip{display:block;margin-top:4px}
+.qleft{background:var(--c);color:#fff;border-radius:12px;padding:8px 12px;font-weight:700;margin-bottom:8px}
+.post{cursor:pointer}.post u{text-decoration:none;color:var(--c);font-weight:700}.cml{max-height:50vh;overflow:auto;margin-top:8px}.cml p{margin:6px 0;cursor:pointer;font-size:14px}
+#dm div[data-n]{pointer-events:auto;cursor:pointer}
 .rp .core{background:color-mix(in srgb,var(--c) 10%,transparent);border-radius:10px;padding:6px 8px}
 .tag{font-size:11px;border:1px solid var(--c);color:var(--c);border-radius:5px;padding:0 5px;margin-right:4px;font-weight:700}
 .bin{border-top:1px solid var(--line);padding:8px 12px}
@@ -415,6 +419,7 @@ recVid:['錄一段直播影片','Record a live clip','配信用に動画を撮�
 camNote:['「前鏡頭」會先試著開即時鏡頭；如果目前的瀏覽器框架不允許，就改用你錄的影片循環播放，或用照片當畫面。畫面只在你的手機上，不會上傳或播出。','“Front camera” tries the live camera first; if this browser frame blocks it, your recorded clip loops instead, or a photo is used. The picture stays on your phone and is never broadcast.','「インカメ」はまずリアルタイムのカメラを試します。この画面で使えない場合は、撮った動画のループか写真を使います。映像はスマホの中だけで、配信されません。','‘전면 카메라’는 먼저 실시간 카메라를 시도해요. 이 화면에서 막히면 녹화한 영상을 반복 재생하거나 사진을 써요. 화면은 휴대폰 안에만 있고 송출되지 않아요.'],
 openCam:['開啟鏡頭','Turn on camera','カメラをオン','카메라 켜기'],camOn:['鏡頭已開啟','Camera on','カメラON','카메라 켜짐'],
 trans:['翻譯','Translate','翻訳','번역'],follow:['+ 關注','+ Follow','+ フォロー','+ 팔로우'],explore:['探索','Explore','探索','탐색'],daily:['每日排行 #{r}','Daily ranking #{r}','デイリー #{r}位','일간 랭킹 #{r}'],rank1:['衝上排行第 1 名！','You hit #1 on the ranking!','ランキング1位！','랭킹 1위 달성!'],joined:['{w} 進入直播間','{w} joined','{w}が入室しました','{w}님이 입장했어요'],sent:['送出 {g}','sent {g}','{g}を贈りました','{g} 선물'],goods:['同款好物','Get the look','同じアイテム','같은 아이템'],linkPls:['已有 2.3k 人想要','2.3k want this','2.3k人がほしい','2.3k명이 원해요'],goodsOn:['已上架好物卡','Product card is live','商品カードを公開','상품 카드 공개'],
+replyTo:['回覆 {w}','Reply to {w}','{w}に返信','{w}님에게 답장'],replyPh:['寫下你的回覆','Write your reply','返信を書く','답장 쓰기'],replied:['{w} 被你回覆了，正在尖叫！','{w} got your reply and is screaming!','{w}が返信をもらって絶叫中！','{w}님이 답장 받고 소리 지르는 중!'],tapReply:['點任一則留言就能回覆那位粉絲','Tap any comment to reply to that fan','コメントをタップしてファンに返信','댓글을 눌러 팬에게 답장'],qLeft:['還有 {x} 題等你回答','{x} questions waiting for you','あと{x}件の質問が待っています','답변을 기다리는 질문 {x}개'],latestN:['顯示最新 {x} 則','Showing latest {x}','最新{x}件を表示','최신 {x}개 표시'],youReply:['{n} 回覆 @{w}：{x}','{n} replied @{w}: {x}','{n} → @{w}：{x}','{n} → @{w}: {x}'],comments:['留言','Comments','コメント','댓글'],
 goLive:['開始直播','Go live','配信開始','방송 시작'],
 signT:['視訊簽售會','Video fansign','ビデオサイン会','영상통화 팬사인회'],signD:['新專輯發行中，抽中的粉絲正在排隊等你。','New album out: the lucky winners are lining up.','新アルバム発売中。当選したファンが待っています。','새 앨범 발매 중! 당첨된 팬들이 기다려요.'],start:['開始','Start','開始','시작'],
 hotT:['即時熱搜','Trending now','トレンド','실시간 검색어'],forum:['粉絲論壇','Fan forum','ファン掲示板','팬 커뮤니티'],
@@ -477,7 +482,7 @@ ach:['第一次發星泡','第一次開直播','直播破萬人在線','第一�
 sch:[['練習室','舞蹈練習兩小時'],['打歌舞台','音樂節目事前錄製'],['星泡','和粉絲分享今天的日常'],['直播','睡前和粉絲聊天'],['簽售會','新專輯視訊簽售']],
 tpl:[['早安','早安～今天也要一起加油！'],['午餐','今天的午餐，猜猜我吃了什麼？'],['練習室','剛結束練習，好累但好想你們！'],['晚安','準備睡了，你們也早點休息，晚安～']],
 core:{site:'{n}今天也辛苦了！這張我修好了等等發站上，大家記得去看高清版！',data:'大家看到了嗎！{n}更新星泡了！已讀衝起來，今天目標熱搜前五！',mom:'寶貝有沒有好好吃飯？天氣變涼要多穿一點，阿姨永遠支持你。',new:'我是最近才入坑的，越看越喜歡，以後每天都會來報到！'},
-kw:[[/累|練習|忙|工作/,['快去休息！','不要太累了我們會心疼','練習室的你最好看','辛苦了辛苦了']],[/吃|飯|餐|咖啡|甜/,['吃了什麼？','要多吃一點喔','在哪家店？我也要去','看起來好好吃']],[/睡|晚安|夜/,['晚安！！','夢裡見','早點睡喔','晚安我的寶貝']],[/早|起床|早安/,['早安！！','一早就看到你好幸福','今天也要加油']],[/想|愛|喜歡|你們/,['我們也好想你！！','愛你愛你愛你','心臟受不了','嗚嗚嗚被告白了']],[/歌|唱|音樂|錄音/,['新歌什麼時候出？','求唱一段！','聲音好好聽']],[/天氣|冷|熱|雨/,['要多穿一點','記得帶傘','注意身體喔']]],
+kw:[[/累|練習|忙|工作/,['快去休息！','不要太累了我們會心疼','練習室的你最好看','辛苦了辛苦了']],[/吃|飯|餐|咖啡|甜/,['吃了什麼？','要多吃一點喔','在哪家店？我也要去','看起來好好吃']],[/睡|晚安|夜/,['晚安！！','夢裡見','早點睡喔','晚安我的寶貝']],[/早|起床|早安/,['早安！！','一早就看到你好幸福','今天也要加油']],[/想你|愛你|喜歡你|想念|愛你們|想你們/,['我們也好想你！！','愛你愛你愛你','心臟受不了','嗚嗚嗚被告白了']],[/歌|唱|音樂|錄音/,['新歌什麼時候出？','求唱一段！','聲音好好聽']],[/天氣|冷|熱|雨/,['要多穿一點','記得帶傘','注意身體喔']]],
 gen:['啊啊啊啊{n}！！','{n}來了！！','我們{f}永遠在！','第一個看到！','截圖了截圖了','今天也好喜歡你','終於等到你了','好可愛怎麼辦','{n}最棒了','回我回我回我！'],
 photo:['好好看！','這張要存起來','在哪裡拍的？','桌布換好了','這張是神圖'],
 live:['來了來了！','{n}好好看','啊啊啊開播了','第一次看直播好緊張','從台中來的！','{f}報到！','畫質好清楚','笑起來好可愛','今天造型好適合','我要截圖了','聲音好溫柔','看這裡看這裡','不要下播！'],
@@ -485,7 +490,7 @@ skx:{tt:['omg hiii','sending roses!!','Followed!!','PK let’s gooo','top viewer
 react:['哈哈哈哈','好可愛','真的嗎！','嗚嗚嗚','說得好','我也是！','{n}好真誠'],reactQ:['被回答了！！','截圖了截圖了'],
 hearts:['比心了！！','心臟停止','我死了','回比回比'],sticks:['燈牌舉起來！','螢光海！！','應援色好美'],songs:['開唱了！！','聲音好好聽','安可！','這首好洗腦'],
 gifts:['星光火箭','應援燈牌','愛心氣球','皇冠','超級跑車'],
-qs:['今天吃了什麼？','最近在聽什麼歌？','貓派還是狗派？','下次直播什麼時候？','可以比心嗎？','練習累不累？','最喜歡的顏色是什麼？','如果可以去旅行想去哪？','新歌什麼時候出？','夏天還是冬天？','睡前都在做什麼？','出道以來最難忘的事？'],
+qs:['今天吃了什麼？','最近有在追什麼劇嗎？','可以推薦一首歌嗎？','最喜歡哪個季節？','如果不當明星會做什麼？','最想跟粉絲一起做什麼？','喝咖啡還是奶茶？','最近的小確幸是什麼？','可以說一句晚安給我嗎？','出道前最緊張的時刻？','壓力大時怎麼放鬆？','下一個造型想嘗試什麼？','最近在聽什麼歌？','貓派還是狗派？','下次直播什麼時候？','可以比心嗎？','練習累不累？','最喜歡的顏色是什麼？','如果可以去旅行想去哪？','新歌什麼時候出？','夏天還是冬天？','睡前都在做什麼？','出道以來最難忘的事？'],
 open:['天啊真的接通了！！','啊啊啊是本人！！我手在抖','你、你好…我太緊張了','終於抽中了！我買了 30 張專輯！'],
 req:['可以叫我的名字嗎？','明天我要考試，可以幫我加油嗎？','可以比心給我嗎？','你今天吃飯了嗎？','下次可以來台中開簽售嗎？','可以說一句韓文給我聽嗎？','我今天生日！可以祝我生日快樂嗎？','可以幫我在專輯上寫「To. {me}」嗎？'],
 mid:['你本人比直播還好看…','我會一直支持你的！','這是我第一次參加簽售'],
@@ -497,7 +502,7 @@ siteCap:['出道物料神圖，請輕拿輕放','私心修了一張，美到失�
 dataLive:'今晚直播峰值 {p} 人，彈幕 {c} 條！大家明天繼續做數據！',
 hot:{debut:'#新人{n}出道#',bubble:'#{n}星泡更新#',flip:'#{n}翻牌回答#',live:'#{n}直播名場面#',sign:'#{n}簽售寵粉#'},
 hotGen:['#冬季新番開播#','#週末去哪玩#','#今日穿搭#','#新歌排行榜#','#演唱會搶票#','#年末頒獎典禮#','#手搖飲新品#','#偶像劇收視#'],
-likes:'{a} 個讚 · {b} 則留言',defFan:'星光',ai:'繁體中文（台灣用語）'
+fcm:['站姐辛苦了！','神圖！！','已存','求原圖','救命好好看','轉發了','站姐神仙','謝謝站姐','這張我可以','封神'],likes:'{a} 個讚 · {b} 則留言',defFan:'星光',ai:'繁體中文（台灣用語）'
 },
 en:{
 cols:['Pearl blue','Cheer purple','Sakura pink','Rose gold','Neon lime','Sunset orange'],tags:['Main vocal','Main dancer','Visual','Variety','Songwriter','Rapper'],
@@ -528,7 +533,7 @@ siteCap:['Debut content god shot, handle with care','Couldn’t resist editing t
 dataLive:'Tonight’s live peaked at {p} viewers with {c} comments! Keep streaming tomorrow!',
 hot:{debut:'#Rookie{n}Debut',bubble:'#{n}BubbleUpdate',flip:'#{n}Answers',live:'#{n}LiveMoment',sign:'#{n}Fansign'},
 hotGen:['#WinterAnime','#WeekendPlans','#OOTD','#NewMusicFriday','#ConcertTickets','#YearEndAwards','#BubbleTea','#DramaRatings'],
-likes:'{a} likes · {b} comments',defFan:'Starlight',ai:'英文'
+fcm:['Thank you for this!','Saved!!','God tier pic','Fansite queen','Reposting','Need the HD','Stunning','Crying'],likes:'{a} likes · {b} comments',defFan:'Starlight',ai:'英文'
 },
 ja:{
 cols:['パールブルー','応援パープル','さくらピンク','ローズゴールド','ネオンライム','サンセットオレンジ'],tags:['メインボーカル','メインダンサー','ビジュアル','バラエティ','作曲担当','ラッパー'],
@@ -559,7 +564,7 @@ siteCap:['デビュー物料の神画像','つい加工しちゃった一枚','�
 dataLive:'今夜の配信、最高{p}人・コメント{c}件！明日も頑張ろう！',
 hot:{debut:'#新人{n}デビュー',bubble:'#{n}バブル更新',flip:'#{n}質問回答',live:'#{n}配信名場面',sign:'#{n}神対応'},
 hotGen:['#冬アニメ','#週末の予定','#今日のコーデ','#新曲ランキング','#ライブチケット','#年末の音楽祭','#新作スイーツ','#ドラマ視聴率'],
-likes:'いいね {a} · コメント {b}',defFan:'スターライト',ai:'日文'
+fcm:['神画像ありがとう','保存しました','HD版ほしい','ファンサイトさん神','拡散します','美しすぎる'],likes:'いいね {a} · コメント {b}',defFan:'スターライト',ai:'日文'
 },
 ko:{
 cols:['펄 블루','응원 퍼플','벚꽃 핑크','로즈 골드','네온 라임','선셋 오렌지'],tags:['메인보컬','메인댄서','비주얼','예능캐','작곡돌','래퍼'],
@@ -590,7 +595,7 @@ siteCap:['데뷔 자료 레전드 짤','참지 못하고 보정한 한 장','바
 dataLive:'오늘 라이브 최고 {p}명, 댓글 {c}개! 내일도 화이팅!',
 hot:{debut:'#신인{n}데뷔',bubble:'#{n}버블',flip:'#{n}질문답변',live:'#{n}라이브명장면',sign:'#{n}팬싸'},
 hotGen:['#겨울신작','#주말계획','#오늘의코디','#신곡차트','#콘서트티켓팅','#연말시상식','#신상디저트','#드라마시청률'],
-likes:'좋아요 {a} · 댓글 {b}',defFan:'스타라이트',ai:'韓文'
+fcm:['홈마님 감사해요','저장 완료','고화질 원해요','레전드다','퍼가요','미쳤다'],likes:'좋아요 {a} · 댓글 {b}',defFan:'스타라이트',ai:'韓文'
 }};
 const INTL=['사랑해요!!','오늘도 수고했어요','진짜 너무 예뻐요','Notice me pls!!','Come to Bangkok please!!','I love you so much!!','You look amazing today','かわいい！','大好き！','รักนะ!!','น่ารักมากกก','สู้ๆ นะคะ','Love from Thailand','好想你！！','台灣粉報到！'];
 const FANS=['Ploy_th','minji_love','Emily_US','Nong_Mint','jiwoo♡','sakura_99','星星的小月亮','Mina♡','小葡萄','阿柚不睡覺','sora_jp','Bella','奶茶去冰','Yuki','koala_tw','桃桃','夜貓子小晴','Jenny','Hana_kr','Coco','Pim_bkk','haru☆','Olivia_UK','seoyeon'];
@@ -665,15 +670,53 @@ const clean=(s,m)=>String(s||'').replace(/\s+/g,' ').slice(0,m);
 const coreText=k=>k==='intl'?'언니 오늘도 수고했어요!! I love you from Korea ♡':fill(P('core')[k]||CP.zh.core[k]);
 
 /* fansite god shot */
+/* fansite god shot: cut out the person, stage background, beauty, particles, watermark */
+let SEGP=null;
+function loadSeg(){if(SEGP)return SEGP;SEGP=new Promise(res=>{const V='0.1.1675465747',base=`https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation@${V}/`;const done=v=>{clearTimeout(to);res(v)};const to=setTimeout(()=>res(null),15000);
+  const sc=document.createElement('script');sc.src=base+'selfie_segmentation.js';sc.crossOrigin='anonymous';
+  sc.onload=async()=>{try{const s=new window.SelfieSegmentation({locateFile:f=>base+f});s.setOptions({modelSelection:1});await s.initialize();done(s)}catch(e){done(null)}};sc.onerror=()=>done(null);document.head.appendChild(sc)});return SEGP}
+let SEGQ=Promise.resolve();
+function cutout(img,W,H){return SEGQ=SEGQ.then(async()=>{const s=await loadSeg();if(!s)return null;return new Promise(res=>{const to=setTimeout(()=>res(null),8000);s.onResults(r=>{clearTimeout(to);try{const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.filter='blur(2px)';x.drawImage(r.segmentationMask,0,0,W,H);x.filter='none';x.globalCompositeOperation='source-in';x.drawImage(r.image,0,0,W,H);res(c)}catch(e){res(null)}});s.send({image:img}).catch(()=>{clearTimeout(to);res(null)})})}).catch(()=>null)}
+const rr=(a,b)=>a+Math.random()*(b-a);
+const FSTY=['ribbon','confetti','bokeh','spot'];
+function fsBg(x,W,H,sty,src){
+  const g=x.createRadialGradient(W*.5,H*.35,40,W*.5,H*.5,H*.8);
+  const pal={ribbon:['#2a0608','#050505'],confetti:['#5a0d12','#12020a'],bokeh:['#3b1460','#07030f'],spot:['#1d2c5a','#04060d']}[sty];
+  g.addColorStop(0,pal[0]);g.addColorStop(1,pal[1]);x.fillStyle=g;x.fillRect(0,0,W,H);
+  if(src){x.save();x.globalAlpha=.22;x.filter='blur(18px) brightness(.6)';x.drawImage(src,0,0,W,H);x.restore()}
+  if(sty==='spot'){for(let i=0;i<3;i++){x.save();x.globalCompositeOperation='screen';const sx=rr(.1,.9)*W,gr=x.createLinearGradient(sx,0,W/2,H);gr.addColorStop(0,'rgba(180,200,255,.45)');gr.addColorStop(1,'rgba(180,200,255,0)');x.fillStyle=gr;x.beginPath();x.moveTo(sx-20,0);x.lineTo(sx+20,0);x.lineTo(W*rr(.4,.7)+140,H);x.lineTo(W*rr(.3,.6)-140,H);x.fill();x.restore()}}
+  const n=sty==='bokeh'?38:22;for(let i=0;i<n;i++){const r=rr(6,sty==='bokeh'?46:18),bx=rr(0,W),by=rr(H*.45,H);const c=sty==='bokeh'?pick(['255,170,230','200,160,255','255,230,180']):'255,240,220';const gr=x.createRadialGradient(bx,by,0,bx,by,r);gr.addColorStop(0,`rgba(${c},.55)`);gr.addColorStop(1,`rgba(${c},0)`);x.fillStyle=gr;x.beginPath();x.arc(bx,by,r,0,7);x.fill()}
+}
+function fsFx(x,W,H,sty,front){
+  if(sty==='ribbon'){const n=front?2:6;for(let i=0;i<n;i++){x.save();x.strokeStyle=Math.random()<.8?'#e01b24':'#f4f0ea';x.lineWidth=rr(12,22);x.lineCap='round';x.globalAlpha=front?.92:.7;if(!front)x.filter='blur(2px)';x.beginPath();if(front){const L=Math.random()<.5,ex=L?rr(-60,W*.12):rr(W*.88,W+60);x.moveTo(ex,rr(H*.55,H*.75));x.bezierCurveTo(L?W*.18:W*.82,rr(H*.6,H*.8),L?W*.05:W*.95,rr(H*.8,H),L?rr(W*.1,W*.3):rr(W*.7,W*.9),H+40)}else{x.moveTo(rr(-80,W*.2),rr(H*.1,H*.5));x.bezierCurveTo(rr(W*.2,W*.5),rr(0,H*.4),rr(W*.5,W*.8),rr(H*.2,H*.6),rr(W*.8,W+80),rr(H*.1,H*.5))}x.stroke();x.restore()}
+    for(let i=0;i<(front?10:24);i++){x.save();x.fillStyle='#e8202a';x.globalAlpha=rr(.5,.95);x.translate(rr(0,W),rr(0,H));x.rotate(rr(0,6));x.filter=Math.random()<.4?'blur(3px)':'none';x.beginPath();x.ellipse(0,0,rr(8,20),rr(3,6),0,0,7);x.fill();x.restore()}}
+  if(sty==='confetti'||sty==='spot'){for(let i=0;i<(front?40:120);i++){x.save();x.fillStyle=pick(['#f6e9ee','#ffffff','#f3c6d3','#d8c3ff']);x.globalAlpha=rr(.55,.95);x.translate(rr(0,W),rr(0,H));x.rotate(rr(0,6));x.filter=Math.random()<.35?`blur(${rr(1,4)}px)`:'none';x.fillRect(-rr(6,14),-rr(3,6),rr(12,28),rr(6,12));x.restore()}}
+  if(sty==='bokeh'&&front){for(let i=0;i<10;i++){const r=rr(20,60),bx=rr(0,W),by=rr(0,H);const gr=x.createRadialGradient(bx,by,0,bx,by,r);gr.addColorStop(0,'rgba(255,200,240,.35)');gr.addColorStop(1,'rgba(255,200,240,0)');x.fillStyle=gr;x.beginPath();x.arc(bx,by,r,0,7);x.fill()}}
+}
+function fsMark(x,W,H,site){
+  x.save();x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=10;x.fillStyle='rgba(255,255,255,.95)';x.textAlign='center';
+  x.font='italic 900 38px "Noto Sans TC",serif';x.fillText(site+' ✿',W/2,H-118);
+  x.font='700 15px sans-serif';x.fillText('ALL FOR '+String(S.name).toUpperCase(),W/2,H-90);
+  x.font='600 12px sans-serif';x.globalAlpha=.85;x.fillText('© '+site.toUpperCase()+'  ALL RIGHTS RESERVED  ·  DO NOT EDIT',W/2,H-70);
+  x.globalAlpha=1;x.textAlign='right';x.font='600 20px "Noto Sans TC",sans-serif';x.fillText('@'+site,W-22,H-24);
+  x.textAlign='left';x.font='900 18px sans-serif';x.fillText('HD',22,38);x.restore()}
 function fansite(key,site){const src=typeof key==='number'?PICS[key%Math.max(1,PICS.length)]:TMPIMG[key];if(!src)return Promise.resolve('');const id=key+'|'+site;if(FS[id])return Promise.resolve(FS[id]);
-  return new Promise(res=>{const im=new Image();im.onload=()=>{const W=720,H=900,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');const k=Math.max(W/im.width,H/im.height),w=im.width*k,h=im.height*k,ox=(W-w)/2,oy=(H-h)/2;
-    x.filter='brightness(1.08) contrast(1.06) saturate(1.18)';x.drawImage(im,ox,oy,w,h);
-    x.globalAlpha=.28;x.globalCompositeOperation='screen';x.filter='blur(14px) brightness(1.2)';x.drawImage(im,ox,oy,w,h);
-    x.globalAlpha=1;x.globalCompositeOperation='source-over';x.filter='none';
-    const g=x.createRadialGradient(W/2,H/2,H*.35,W/2,H/2,H*.75);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.35)');x.fillStyle=g;x.fillRect(0,0,W,H);
-    x.font='700 30px "Noto Sans TC",sans-serif';x.textAlign='right';x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=8;x.fillStyle='rgba(255,255,255,.92)';x.fillText(site+' · '+S.name,W-28,H-30);
-    x.font='900 24px sans-serif';x.textAlign='left';x.fillText('HD',26,48);
-    FS[id]=c.toDataURL('image/jpeg',.85);res(FS[id])};im.onerror=()=>res('');im.src=src})}
+  return new Promise(res=>{const im=new Image();im.onload=async()=>{const W=720,H=900,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+    const k=Math.max(W/im.width,H/im.height),w=im.width*k,h=im.height*k,ox=(W-w)/2,oy=(H-h)/2;
+    const base=document.createElement('canvas');base.width=W;base.height=H;base.getContext('2d').drawImage(im,ox,oy,w,h);
+    const sty=FSTY[(String(key)+site).split('').reduce((a,ch)=>a+ch.charCodeAt(0),0)%FSTY.length];
+    const P=await cutout(base,W,H);
+    if(P){fsBg(x,W,H,sty,base);fsFx(x,W,H,sty,false);
+      x.save();x.globalCompositeOperation='screen';x.globalAlpha=.55;x.filter='blur(22px) brightness(1.8)';x.drawImage(P,0,0);x.restore();
+      x.save();x.filter='brightness(1.08) contrast(1.06) saturate(1.15)';x.drawImage(P,0,0);x.restore();
+      x.save();x.globalCompositeOperation='source-atop';x.globalAlpha=.28;x.filter='blur(4px) brightness(1.15)';x.drawImage(P,0,0);x.restore();
+      x.save();x.globalCompositeOperation='source-atop';x.globalAlpha=.12;x.fillStyle=sty==='bokeh'?'#ff9ad6':sty==='spot'?'#9ab8ff':'#ff6a6a';x.fillRect(0,0,W,H);x.restore();
+      fsFx(x,W,H,sty,true)}
+    else{x.filter='brightness(1.08) contrast(1.08) saturate(1.18)';x.drawImage(base,0,0);x.filter='none';
+      x.save();x.globalAlpha=.25;x.globalCompositeOperation='screen';x.filter='blur(12px) brightness(1.2)';x.drawImage(base,0,0);x.restore();fsFx(x,W,H,sty,true)}
+    const g=x.createRadialGradient(W/2,H/2,H*.35,W/2,H/2,H*.78);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.45)');x.fillStyle=g;x.fillRect(0,0,W,H);
+    fsMark(x,W,H,site);
+    FS[id]=c.toDataURL('image/jpeg',.88);res(FS[id])};im.onerror=()=>res('');im.src=src})}
 
 function tween(el,a,b,d=1200){const t0=performance.now();const f=x=>{const p=Math.min(1,(x-t0)/d),e=1-(1-p)**3;el.textContent=fmt(a+(b-a)*e);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 const lvName=n=>{let r=0;LVT.forEach((v,i)=>{if(n>=v)r=i});return P('lv')[r]};
@@ -757,33 +800,43 @@ $$('.seg button').forEach(b=>b.addEventListener('click',()=>{$$('.seg button').f
 let pendImg='';
 $('#b-file').addEventListener('change',e=>{const f=e.target.files[0];if(f)resize(f,d=>{pendImg=d;toast(t('photoAtt'));$('#b-txt').focus()});e.target.value=''});
 function kwPool(txt){let a=[];for(const[r,x]of P('kw'))if(r.test(txt))a=a.concat(x);return a}
+const SUF=['','','！','！！','～','♡','🥹','😭','✨'];
 function fanLine(txt,img){
-  if(Math.random()<.3)return pick(INTL);
-  if(img&&Math.random()<.45)return pick(P('photo'));
-  const k=kwPool(txt);if(k.length&&Math.random()<.65)return fill(pick(k));
-  return fill(pick(P('gen')));
+  if(Math.random()<.28)return pick(INTL);
+  if(img&&(!txt||Math.random()<.5))return pick(P('photo'))+pick(SUF);
+  const k=txt?kwPool(txt):[];if(k.length&&Math.random()<.6)return fill(pick(k))+pick(SUF);
+  return fill(pick(P('gen')))+pick(SUF);
 }
+function fanReact(name,orig,reply,cb){const tpl=fill(pick(P('reS')));if(!SMP){setTimeout(()=>cb(tpl),900);return}
+  ai(`你只扮演粉絲「${name}」。你之前留言說「${orig}」，偶像${S.name}親自回覆了你。請只寫這位粉絲收到回覆後的一句激動回應（1 則，用${P('ai')}）`,reply,1,null).then(r=>cb(r&&r.fans[0]?clean(r.fans[0].text,60):tpl))}
+function askReply(name,orig,done){modal(`<h3>${esc(t('replyTo',{w:name}))}</h3><p class="note">${esc(orig)}</p><textarea id="rp1" rows="2" placeholder="${t('replyPh')}"></textarea><div class="row" style="margin-top:12px"><button class="ghost" id="rp0">${t('cancel')}</button><button class="btn" id="rp2" style="flex:1">${t('send')}</button></div>`);
+  $('#rp1').focus();$('#rp0').onclick=closeM;$('#rp2').onclick=()=>{const v=$('#rp1').value.trim();if(!v)return;closeM();done(v)}}
+const thr=r=>(r||[]).map(y=>`<div class="th${y.me?' me':''}"><b>${esc(y.me?S.name:y.n)}</b>：${esc(y.x)}</div>`).join('');
 function sendBubble(){
   const txt=$('#b-txt').value.trim();if(!txt&&!pendImg)return;
   const img=pendImg;pendImg='';$('#b-txt').value='';
   const w=document.createElement('div');
-  w.innerHTML=`<div class="msg">${esc(txt)}${img?`<img src="${img}" alt="${t('youSent')}">`:''}</div><div class="rd">${t('read')} <span class="num">0</span></div><div class="rp"><button class="h">${t('incoming')}</button><div class="ls"></div></div>`;
+  w.innerHTML=`<div class="msg">${esc(txt)}${img?`<img src="${img}" alt="${t('youSent')}">`:''}</div><div class="rd">${t('read')} <span class="num">0</span></div><div class="rp"><button class="h">${t('incoming')}</button><div class="ls"></div><small class="note tip">${t('tapReply')}</small></div>`;
   $('#b-chat').appendChild(w);const box=$('#b-chat');box.scrollTop=1e6;
   const rdEl=w.querySelector('.rd .num'),ls=w.querySelector('.ls'),h=w.querySelector('.h');
+  const CAP=400,target=Math.min(3000,Math.max(30,Math.round(Math.max(S.subs,1500)*rnd(20,38)/1000)));
   const all=[];let open=false,total=0;
-  const draw=()=>{const shown=open?all:all.slice(-3);ls.innerHTML=shown.map(([n,x,c])=>c?`<p class="core"><span class="tag">${esc(R(c))}</span><b>${esc(n)}</b>：${esc(x)}</p>`:`<p><b>${esc(n)}</b>：${esc(x)}</p>`).join('');h.textContent=t('repl',{x:fmt(total),a:open?t('collapse'):t('expand')})};
-  h.addEventListener('click',()=>{open=!open;draw()});
+  const line=(y,i)=>`<p class="${y.c?'core':''}" data-i="${i}">${y.c?`<span class="tag">${esc(R(y.c))}</span>`:''}<b>${esc(y.n)}</b>：${esc(y.x)}${thr(y.r)}</p>`;
+  const draw=()=>{const st=open?0:Math.max(0,all.length-3);ls.classList.toggle('open',open);ls.innerHTML=all.slice(st).map((y,j)=>line(y,st+j)).join('')+(open&&total>all.length?`<p class="note">${t('latestN',{x:fmt(all.length)})}</p>`:'');h.textContent=t('repl',{x:fmt(total),a:open?t('collapse'):t('expand')})};
+  h.addEventListener('click',()=>{open=!open;draw();if(open)ls.scrollTop=0});
+  ls.addEventListener('click',e=>{const p=e.target.closest('p[data-i]');if(!p)return;const y=all[+p.dataset.i];if(!y)return;
+    askReply(y.n,y.x,v=>{(y.r=y.r||[]).push({me:1,x:v});draw();toast(t('replied',{w:y.n}));buzz();addSubs(rnd(40,160));fanReact(y.n,y.x,v,re=>{y.r.push({n:y.n,x:re});draw()})})});
   const key=img?'b'+Date.now():null;
   const AQ=[],CQ=[];
-  ai('偶像在付費私信訂閱聊天室（星泡）發了一則訊息給所有訂閱粉絲',txt||'（只傳了一張照片）',14,img?d2b(img):null,true).then(v=>{if(!v)return;v.fans.forEach(f=>AQ.push([clean(f.name,14)||pick(FANS),clean(f.text,60)]));(v.core||[]).forEach(c=>CQ.push([clean(c.name,14)||'Luna_站',clean(c.text,90),ROLES[c.role]?c.role:'site']));const st=(v.core||[]).find(c=>c.role==='site');if(img&&st){const p=S.posts.find(p=>p[3]===key);if(p){p[0]=clean(st.name,14)||p[0];p[2]=clean(st.text,90);save()}}});
-  const add=(k=1)=>{for(let i=0;i<k;i++){all.push(AQ.length?AQ.shift():[pick(FANS),fanLine(txt,img)]);if(all.length>40)all.shift()}total+=rnd(8,30)*k;draw();box.scrollTop=1e6};
-  const core=()=>{const c=CQ.length?CQ.shift():(x=>[x[0],coreText(x[1]),x[1]])(pick(CORE));all.push(c);total+=1;draw();box.scrollTop=1e6};
-  setTimeout(()=>{add(1);buzz()},700);setTimeout(()=>add(1),1300);setTimeout(()=>add(1),2000);
+  ai('偶像在付費私信訂閱聊天室（星泡）發了一則訊息給所有訂閱粉絲',txt||'（只傳了一張照片，沒有文字）',14,img?d2b(img):null,true).then(v=>{if(!v)return;v.fans.forEach(f=>AQ.push({n:clean(f.name,14)||pick(FANS),x:clean(f.text,60)}));(v.core||[]).forEach(c=>CQ.push({n:clean(c.name,14)||'Luna_站',x:clean(c.text,90),c:ROLES[c.role]?c.role:'site'}));const st=(v.core||[]).find(c=>c.role==='site');if(img&&st){const p=S.posts.find(p=>p[3]===key);if(p){p[0]=clean(st.name,14)||p[0];p[2]=clean(st.text,90);save()}}});
+  const add=k=>{for(let i=0;i<k&&total<target;i++){all.push(AQ.length?AQ.shift():{n:pick(FANS),x:fanLine(txt,img)});total++;if(all.length>CAP)all.shift()}draw();if(!open)box.scrollTop=1e6};
+  const core=()=>{const c=CQ.length?CQ.shift():(x=>({n:x[0],x:coreText(x[1]),c:x[1]}))(pick(CORE));all.push(c);total++;draw()};
+  setTimeout(()=>{add(1);buzz()},700);setTimeout(()=>add(2),1300);setTimeout(()=>add(3),2000);
   const base=Math.max(1200,S.subs);
   setTimeout(()=>tween(rdEl,0,1200,800),900);
   setTimeout(()=>tween(rdEl,1200,base*.4,1800),2400);
   setTimeout(()=>tween(rdEl,base*.4,base*rnd(70,86)/100,5000),4500);
-  let k=0;const iv=setInterval(()=>{add(AQ.length?1:rnd(0,1));if(++k>16)clearInterval(iv)},1100);
+  let k=0;const per=Math.max(2,Math.ceil(target/16));const iv=setInterval(()=>{add(per);if(++k>17||total>=target){clearInterval(iv);add(target-total)}},1000);
   setTimeout(core,9000);setTimeout(core,15000);
   addSubs(rnd(120,420)+(img?200:0));ach('bub');S.done[2]=1;
   feed(t('fBubble',{w:esc(pick(FANS)),t:esc(fanLine(txt,img))}));
@@ -793,14 +846,17 @@ function sendBubble(){
 $('#b-send').addEventListener('click',sendBubble);
 $('#b-txt').addEventListener('keydown',e=>{if(e.key==='Enter')sendBubble()});
 let QL=null;
+function qLeft(){return QL?QL.filter(x=>!x.ans).length:0}
 function renderQs(){
-  if(!QL)QL=[...P('qs')].sort(()=>Math.random()-.5).slice(0,8).map(q=>({q,who:pick(FANS),likes:rnd(80,4800)})).sort((a,b)=>b.likes-a.likes);
-  $('#b-qs').innerHTML=`<p class="note">${t('qNote')}</p>`+QL.map((x,i)=>`<div class="q${x.ans?' done':''}"><p>${esc(x.q)}</p><div class="row"><small>${esc(t('qAsked',{w:x.who,x:fmt(x.likes)}))}</small>${x.ans?'':`<button data-i="${i}">${t('flip')}</button>`}</div>${x.ans?`<div class="ans">${esc(x.ans)}</div>`:''}</div>`).join('');
+  if(!QL){const pool=P('qs'),n=Math.min(40,Math.max(12,Math.round(S.subs/600)));QL=Array.from({length:n},(_,i)=>({q:pool[i%pool.length],who:pick(FANS),likes:rnd(20,4800)})).sort((a,b)=>b.likes-a.likes)}
+  const left=qLeft();$('[data-s="qs"]').textContent=t('qbox')+(left?` (${left})`:'');
+  $('#b-qs').innerHTML=`<div class="qleft">${esc(t('qLeft',{x:left}))}</div><p class="note">${t('qNote')}</p>`+QL.map((x,i)=>`<div class="q${x.ans?' done':''}"><p>${esc(x.q)}</p><div class="row"><small>${esc(t('qAsked',{w:x.who,x:fmt(x.likes)}))}</small>${x.ans?'':`<button data-i="${i}">${t('flip')}</button>`}</div>${x.ans?`<div class="ans">${esc(x.ans)}</div>${x.re?`<div class="th"><b>${esc(x.who)}</b>：${esc(x.re)}</div>`:''}`:''}</div>`).join('');
 }
 $('#b-qs').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const x=QL[+b.dataset.i];
   modal(`<h3>${esc(x.q)}</h3><p class="note">${esc(t('qAsked',{w:x.who,x:fmt(x.likes)}))}</p><textarea id="qa" rows="3" placeholder="${t('ansPh')}"></textarea><div class="row" style="margin-top:12px"><button class="ghost" id="qc0">${t('cancel')}</button><button class="btn" id="qc1" style="flex:1">${t('sendAns')}</button></div>`);
   $('#qa').focus();$('#qc0').onclick=closeM;
   $('#qc1').onclick=()=>{const a=$('#qa').value.trim();if(!a)return;x.ans=a;closeM();renderQs();buzz();toast(t('screaming',{w:x.who}));addSubs(rnd(300,900));
+    fanReact(x.who,x.q,a,re=>{x.re=re;if(!$('#b-qs').hidden)renderQs()});
     const stamp=Date.now();post(x.who,'flip',t('postFlip',{n:S.name,q:x.q,a}),null);S.posts[0][4]=stamp;
     ai(`粉絲「${x.who}」在提問箱問偶像「${x.q}」，偶像翻牌回答了。請只寫這位粉絲在論壇發的炫耀貼文（1 則，20 到 50 字，用${P('ai')}），要具體提到偶像的回答`,a,1,null).then(r=>{const p=S.posts.find(p=>p[4]===stamp);if(r&&r.fans[0]&&p){p[2]=clean(r.fans[0].text,90);save()}});
     feed(t('fFlip',{q:esc(x.q)}));if(Math.random()<.6)hot('flip')}});
@@ -847,7 +903,8 @@ function dm(n,x,cls=''){const d=document.createElement('div');if(cls)d.className
   else if(k==='dy')d.innerHTML=`${Math.random()<.5?`<span class="fcb">粉丝团 ${rnd(1,15)}</span>`:''}<b>${esc(n)}：</b>${esc(x)}`;
   else if(k==='ig')d.innerHTML=`<span class="a2" style="--x:${pick(AVC)}"></span><span><b>${esc(n)}</b>${esc(x)}</span>`;
   else d.innerHTML=`<b>${esc(n)}</b>${esc(x)}`;
-  const box=$('#dm');box.appendChild(d);while(box.children.length>22)box.firstChild.remove();L.cm++}
+  if(n&&cls!=='join'){d.dataset.n=n;d.dataset.x=x}const box=$('#dm');box.appendChild(d);while(box.children.length>22)box.firstChild.remove();L.cm++}
+$('#dm').addEventListener('click',e=>{const d=e.target.closest('div[data-n]');if(!d)return;const n=d.dataset.n,x=d.dataset.x;askReply(n,x,v=>{dm('',t('youReply',{n:S.name,w:n,x:v}),'sys');buzz();fanReact(n,x,v,re=>{if(!L.off){dm(n,re);for(let i=0;i<4;i++)setTimeout(()=>dm(pick(FANS),pick(P('reactQ'))),i*200+300)}})})});
 const joinTxt=w=>S.skin==='dy'?w+' 来了':t('joined',{w});
 function liveLine(){const r=Math.random(),x=((CP[LG].skx||{})[S.skin]||CP.zh.skx[S.skin]||[]).concat(S.skin==='idol'?INTL:[]);if(S.skin==='dy'||S.skin==='xhs')return r<.75?pick(x):fill(pick(P('live')));if(r<.4)return fill(pick(x));if(r<.6)return pick(INTL);return fill(pick(P('live')))}
 function hearts(k=1){for(let i=0;i<k;i++)setTimeout(()=>{const h=document.createElement('span');h.className='hrt';h.textContent='♥';h.style.left=rnd(10,40)+'px';h.style.setProperty('--x',rnd(-40,20)+'px');h.style.color=Math.random()<.5?'var(--c)':pick(['#ff6b9a','#ffd166','#7bdff2','#fff']);$('#hl').appendChild(h);setTimeout(()=>h.remove(),2700);L.hs++;const lk=$('#l-likes');if(lk)lk.textContent=fmtS(L.hs*rnd(18,26)+L.vw*(S.skin==='xhs'?3:0))},i*90)}
@@ -965,13 +1022,26 @@ $('#g-clr').addEventListener('click',clearPad);
 $('#f-sign').addEventListener('click',startSign);
 
 /* fans & me */
+let PL=[];const PCM={};
 function renderFans(){
   const list=S.hot.concat(P('hotGen')).slice(0,10);
   $('#f-hot').innerHTML=list.map((x,i)=>`<div class="hot"><i>${i+1}</i><span>${esc(x)}</span>${S.hot.includes(x)?`<em class="${i%2?'n':''}">${i%2?'NEW':'HOT'}</em>`:''}</div>`).join('');
   const base=[['Luna_站','site',fill(P('siteBase')),1],['阿珍媽媽粉','mom',fill(P('momBase'))]];
-  $('#f-post').innerHTML=S.posts.concat(base).slice(0,12).map(([w,r,b,p])=>`<div class="card post"><b>${esc(w)} <span class="tag">${esc(R(r))}</span></b><p>${esc(b)}</p>${p!=null?`<img class="fsimg" data-k="${esc(p)}" data-s="${esc(w)}" alt="${t('fsAlt')}">`:''}<small>${esc(P('likes').replace('{a}',fmt(rnd(120,9000))).replace('{b}',fmt(rnd(10,800))))}</small></div>`).join('');
+  PL=S.posts.concat(base).slice(0,12);
+  PL.forEach(p=>{if(!p[5])p[5]=rnd(12,48);if(!p[6])p[6]=rnd(300,9000)});save();
+  $('#f-post').innerHTML=PL.map(([w,r,b,p,,c,l],i)=>`<div class="card post" data-pi="${i}"><b>${esc(w)} <span class="tag">${esc(R(r))}</span></b><p>${esc(b)}</p>${p!=null?`<img class="fsimg" data-k="${esc(p)}" data-s="${esc(w)}" alt="${t('fsAlt')}">`:''}<small>${esc(P('likes').replace('{a}',fmt(l)).replace('{b}',fmt(c)))} · <u>${t('comments')}</u></small></div>`).join('');
   $$('#f-post .fsimg').forEach(im=>{const k=im.dataset.k,key=/^\d+$/.test(k)?+k:k;fansite(key,im.dataset.s).then(u=>{if(u)im.src=u;else im.remove()})});
 }
+function postComments(i){const p=PL[i];if(!p)return;const id=p[0]+p[2];
+  if(!PCM[id]){const pool=P('fcm').concat(P('photo'),P('gen'));PCM[id]=Array.from({length:p[5]},()=>({n:pick(FANS),x:Math.random()<.2?pick(INTL):fill(pick(pool))+pick(SUF)}))}
+  const cm=PCM[id];
+  const draw=()=>{modal(`<h3>${esc(p[0])} <span class="tag">${esc(R(p[1]))}</span></h3><p style="margin:4px 0 10px">${esc(p[2])}</p><div class="note">${t('comments')} ${fmt(cm.length)} · ${t('tapReply')}</div><div class="cml">${cm.map((y,j)=>`<p data-j="${j}"><b>${esc(y.n)}</b>：${esc(y.x)}${thr(y.r)}</p>`).join('')}</div><div class="row" style="margin-top:10px"><input id="pc-in" placeholder="${t('replyPh')}"><button class="btn" id="pc-go">${t('send')}</button></div>`);
+    $('.cml').addEventListener('click',e=>{const q=e.target.closest('p[data-j]');if(!q)return;const y=cm[+q.dataset.j];askReply(y.n,y.x,v=>{(y.r=y.r||[]).push({me:1,x:v});toast(t('replied',{w:y.n}));buzz();addSubs(rnd(20,90));draw();fanReact(y.n,y.x,v,re=>{y.r.push({n:y.n,x:re});if($('.cml'))draw()})})});
+    $('#pc-go').onclick=()=>{const v=$('#pc-in').value.trim();if(!v)return;cm.unshift({n:S.name,x:v,me:1});p[5]++;save();draw();
+      setTimeout(()=>{for(let k=0;k<3;k++)cm.unshift({n:pick(FANS),x:pick(P('reS'))+pick(SUF)});p[5]+=3;if($('.cml'))draw()},1200)}};
+  draw()}
+$('#f-post').addEventListener('click',e=>{const c=e.target.closest('.post[data-pi]');if(c)postComments(+c.dataset.pi)});
+
 function renderMe(){
   renderHead();const days=Math.floor((Date.now()-S.debut)/864e5)+1;
   $('#m-sub').textContent=t('meSub',{co:P('cos')[S.co][0],f:S.fan,tags:S.tags.length?' · '+S.tags.join(' / '):'',d:days});
