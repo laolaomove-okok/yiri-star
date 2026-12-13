@@ -130,6 +130,7 @@ nav .live span{position:absolute;top:-18px;left:50%;transform:translateX(-50%);w
   <div class="hd"><div class="ava hava"></div><div><h2 class="hname"></h2><span class="lv hlv"></span></div></div>
   <div class="big"><small data-t="subs"></small><span class="num sn">0</span><small id="t-today"></small></div>
   <button class="card unl" id="t-unl"></button>
+  <div class="card ev" id="t-ev"></div>
   <button class="card c4e" id="t-4c"><b data-t="c4Entry"></b><small class="t4ct"></small></button>
   <div class="sec" data-t="kpiT"></div><div id="t-kpi"></div>
   <div class="sec" data-t="sched"></div>
@@ -253,6 +254,7 @@ nav .live span{position:absolute;top:-18px;left:50%;transform:translateX(-50%);w
   <div id="m-ach"></div>
   <div id="m-sigw" hidden><div class="sec" data-t="lastSig"></div><img id="m-sig" alt=""></div>
   <div class="sec" data-t="binderT"></div><button class="btn" id="m-claim" hidden data-t="claimBtn" style="margin-bottom:8px"></button><div class="binder" id="m-binder"></div>
+  <div class="sec" data-t="memBook"></div><div id="m-mem"></div>
   <div class="sec" data-t="tierT"></div><div id="m-tier"></div>
   <div class="sec" data-t="settings"></div>
   <div class="lbl" data-t="lang"></div><div class="chips" id="m-lang" style="margin-bottom:14px"></div>
@@ -326,6 +328,16 @@ nav .live span{position:absolute;top:-18px;left:50%;transform:translateX(-50%);w
 #dm{position:absolute;left:10px;right:80px;bottom:72px;height:36%;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;gap:3px;z-index:3;mask-image:linear-gradient(transparent,#000 22%)}
 #dm div{font-size:14px;line-height:1.35;width:fit-content;max-width:100%;animation:up .3s;text-shadow:0 1px 2px #0009}
 #dm b{font-weight:700;margin-right:5px}
+.ev{padding:14px;border:1.5px solid color-mix(in srgb,var(--c) 35%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 10%,#fff),#fff)}
+.evh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.evh span{background:var(--c);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px}.evh small{color:#999}
+.ev p{margin:6px 0 10px;font-size:14px;color:#555;line-height:1.5}.evc{display:grid;gap:6px}.evc button{text-align:left;padding:10px 12px;font-size:14px}
+.evd{background:#f4f4f6;border-radius:10px;padding:8px 10px;font-size:13px;margin-bottom:4px}
+.newsc{background:#111;color:#fff;border-radius:14px;padding:16px}.newsc small{color:#ff4d6d;font-weight:800;letter-spacing:.1em}.newsc .hl{font-size:19px;font-weight:800;line-height:1.35;margin:8px 0}.newsc p{color:#ccc;font-size:14px;line-height:1.5}.newsc span{font-size:11px;color:#777}
+.memr{display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:6px}.memr div{flex:1;min-width:0}.memr small{display:block;color:#999;font-size:11px}.memr b{font-size:14px;font-weight:600;word-break:break-all}.memr button{padding:6px 10px;font-size:12px}
+#dm div.mem{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 70%,#000),#0006)!important;border-radius:12px;padding:4px 10px}.memt{background:#ffd34d;color:#222;font-size:10px;font-weight:800;border-radius:6px;padding:1px 5px;margin-right:5px}
+.moods{display:flex;gap:6px;overflow-x:auto;padding:4px 0 6px}.moods button{flex:none;padding:5px 10px;border-radius:99px;font-size:12px}
+.qch{display:flex;gap:6px;margin-top:8px}.qch button{flex:1;padding:8px}
+
 .concert #dm div,.idol #dm div{background:#0005;border-radius:12px;padding:4px 10px;text-shadow:none}.concert #dm b,.idol #dm b{color:color-mix(in srgb,var(--c) 55%,#fff)}
 .tt #dm b{color:#ffffffb3}.dy #dm b{color:#9fd6ff}
 .xhs #dm div{background:#00000059;border-radius:14px;padding:4px 10px}.xhs #dm b{color:#ffd1d8}
@@ -508,6 +520,14 @@ mic:['麥克風','Microphone','マイク','마이크'],listening:['聆聽中…�
 kpiT:['偶像營業指標', 'Idol KPIs', 'Idol KPIs', 'Idol KPIs'],kpiHit:['🎉 達成營業指標！解鎖新福利小卡，快去「我的 → 小卡收集冊」領取', '🎉 KPI reached! New photocard unlocked in My → Binder', '🎉 KPI reached! New photocard unlocked in My → Binder', '🎉 KPI reached! New photocard unlocked in My → Binder'],kpiDone:['已達成', 'Done', 'Done', 'Done'],kpi_fans:['寵粉指標', 'Fan service', 'Fan service', 'Fan service'],kpi_live:['陪伴指標', 'Companionship', 'Companionship', 'Companionship'],kpi_stage:['舞台指標', 'Stage power', 'Stage power', 'Stage power'],kpi_sign:['簽售指標', 'Fansign', 'Fansign', 'Fansign'],kpiD_fans:['在提問箱回覆 5 題', 'Answer 5 questions in the Q box', 'Answer 5 questions in the Q box', 'Answer 5 questions in the Q box'],kpiD_live:['累計完成 2 場直播', 'Finish 2 lives', 'Finish 2 lives', 'Finish 2 lives'],kpiD_stage:['單場直播在線破 10,000 人', 'Reach 10,000 live viewers', 'Reach 10,000 live viewers', 'Reach 10,000 live viewers'],kpiD_sign:['完成一場簽售會並簽名', 'Sign at a fansign', 'Sign at a fansign', 'Sign at a fansign'],unl_peach:['蜜桃微醺腮紅濾鏡', 'Peach blush filter', 'Peach blush filter', 'Peach blush filter'],unl_cat:['貓耳髮箍限定相框', 'Cat-ear headband frame', 'Cat-ear headband frame', 'Cat-ear headband frame'],cd_r1:['日常自拍卡', 'Daily selfie card', 'Daily selfie card', 'Daily selfie card'],cd_r2:['膠片 CCD 卡', 'Film CCD card', 'Film CCD card', 'Film CCD card'],cd_r3:['蜜桃心情卡', 'Peach mood card', 'Peach mood card', 'Peach mood card'],cd_sr_sign:['親簽拍立得', 'Signed polaroid', 'Signed polaroid', 'Signed polaroid'],cd_sr_peace:['寵粉比耶拍立得', 'Peace-sign polaroid', 'Peace-sign polaroid', 'Peace-sign polaroid'],cd_sr_pj:['深夜晚安睡衣小卡', 'Good-night pajama card', 'Good-night pajama card', 'Good-night pajama card'],cd_sr_subway:['地鐵燈箱應援認證卡', 'Subway lightbox card', 'Subway lightbox card', 'Subway lightbox card'],cd_ssr_rank:['打歌一位彩帶神圖閃卡', 'No.1 ribbon holo card', 'No.1 ribbon holo card', 'No.1 ribbon holo card'],cd_ssr_member:['巨星會員專屬全息閃卡', 'Superstar member holo card', 'Superstar member holo card', 'Superstar member holo card'],dropR:['掉落 R 卡：{c}！到「我的 → 小卡收集冊」看看', 'R card dropped: {c}!', 'R card dropped: {c}!', 'R card dropped: {c}!'],lk_r:['發星泡或完成通告機率掉落', 'Random drop from Bubble posts or schedule', 'Random drop from Bubble posts or schedule', 'Random drop from Bubble posts or schedule'],lk_sign:['用人生四格或直播抓拍製作', 'Make one from 4-cut or a live snapshot', 'Make one from 4-cut or a live snapshot', 'Make one from 4-cut or a live snapshot'],lk_member:['巨星會員專屬', 'Superstar members only', 'Superstar members only', 'Superstar members only'],tiltHint:['傾斜手機或用手指滑過卡片，看彩虹雷射光澤', 'Tilt your phone or swipe across the card for the holo shine', 'Tilt your phone or swipe across the card for the holo shine', 'Tilt your phone or swipe across the card for the holo shine'],polaCount:['你已經簽了 {x} 張拍立得', 'You have signed {x} polaroids', 'You have signed {x} polaroids', 'You have signed {x} polaroids'],shareCard:['曬卡到粉絲圈', 'Show it off in the forum', 'Show it off in the forum', 'Show it off in the forum'],postCard:['曬卡！我的「{c}」', 'Showing off my “{c}”!', 'Showing off my “{c}”!', 'Showing off my “{c}”!'],posted:['已發布到粉絲論壇', 'Posted to the fan forum', 'Posted to the fan forum', 'Posted to the fan forum'],polaLimit:['本期親簽拍立得額度用完了，升級會員可以做更多', 'Signed polaroid quota used up; upgrade for more', 'Signed polaroid quota used up; upgrade for more', 'Signed polaroid quota used up; upgrade for more'],polaT:['親簽拍立得', 'Signed polaroid', 'Signed polaroid', 'Signed polaroid'],polaHint:['用手指在照片上簽下藝名或畫愛心', 'Sign your name or draw a heart with your finger', 'Sign your name or draw a heart with your finger', 'Sign your name or draw a heart with your finger'],polaSave:['完成簽名', 'Done', 'Done', 'Done'],polaDone:['親簽拍立得已收進小卡收集冊（1/1 僅此一張）', 'Signed polaroid added to your binder (1 of 1)', 'Signed polaroid added to your binder (1 of 1)', 'Signed polaroid added to your binder (1 of 1)'],retake:['重拍', 'Retake', 'Retake', 'Retake'],lay_grid:['應援色 2×2', '2×2 color frame', '2×2 color frame', '2×2 color frame'],lay_strip:['經典雙條 1×4', 'Classic 1×4 strips', 'Classic 1×4 strips', 'Classic 1×4 strips'],lay_pola:['單張拍立得', 'Single polaroid', 'Single polaroid', 'Single polaroid'],fr_white:['基礎白框', 'Basic white', 'Basic white', 'Basic white'],fr_color:['應援色框', 'Fan-color frame', 'Fan-color frame', 'Fan-color frame'],fr_theme:['本期限定：{x}', 'Limited: {x}', 'Limited: {x}', 'Limited: {x}'],fl_clear:['首爾清透冷白皮', 'Seoul clear', 'Seoul clear', 'Seoul clear'],fl_ccd:['復古 CCD 膠片', 'Retro CCD', 'Retro CCD', 'Retro CCD'],needStar:['星光會員以上解鎖', 'Star members and up', 'Star members and up', 'Star members and up'],needSuper:['巨星會員專屬', 'Superstar members only', 'Superstar members only', 'Superstar members only'],c4lay:['版型', 'Layout', 'Layout', 'Layout'],c4fr:['相框', 'Frame', 'Frame', 'Frame'],c4fl:['濾鏡', 'Filter', 'Filter', 'Filter'],c4ov:['跨次元合拍', 'Cross-dimension', 'Cross-dimension', 'Cross-dimension'],ovOn:['和虛擬粉絲合拍（比半顆愛心）', 'Pose with a virtual fan (half heart)', 'Pose with a virtual fan (half heart)', 'Pose with a virtual fan (half heart)'],wm:['一日巨星 FREE · 升級會員去除浮水印', 'One-Day Superstar FREE', 'One-Day Superstar FREE', 'One-Day Superstar FREE'],saveT:['人生四格完成！', 'Your 4-cut is ready!', 'Your 4-cut is ready!', 'Your 4-cut is ready!'],saveHint:['如果沒有自動下載，長按圖片選「加入照片」就能存到相簿', 'If it didn’t download, long-press the image to save it', 'If it didn’t download, long-press the image to save it', 'If it didn’t download, long-press the image to save it'],post4c:['{n} 最新人生四格相框上線，大家快去拍同款！', '{n}’s new 4-cut frame is live, go take a matching one!', '{n}’s new 4-cut frame is live, go take a matching one!', '{n}’s new 4-cut frame is live, go take a matching one!'],tierT:['會員方案', 'Membership', 'Membership', 'Membership'],tier_free:['練習生（免費）', 'Trainee (free)', 'Trainee (free)', 'Trainee (free)'],tier_star:['星光會員', 'Star member', 'Star member', 'Star member'],tier_super:['巨星會員', 'Superstar member', 'Superstar member', 'Superstar member'],tierP_free:['NT$0', 'NT$0', 'NT$0', 'NT$0'],tierP_star:['NT$150 / 月', 'NT$150 / mo', 'NT$150 / mo', 'NT$150 / mo'],tierP_super:['NT$390 / 月', 'NT$390 / mo', 'NT$390 / mo', 'NT$390 / mo'],tierB_free:['基礎白框人生四格（帶浮水印）|首日體驗 1 張親簽拍立得', 'Basic white 4-cut (watermarked)|1 free signed polaroid', 'Basic white 4-cut (watermarked)|1 free signed polaroid', 'Basic white 4-cut (watermarked)|1 free signed polaroid'],tierB_star:['全部應援色與本期限定相框|無浮水印保存|每週 3 張親簽拍立得|每月領 3 張主題電子小卡', 'All color & limited frames|No watermark|3 signed polaroids a week|3 themed e-cards a month', 'All color & limited frames|No watermark|3 signed polaroids a week|3 themed e-cards a month', 'All color & limited frames|No watermark|3 signed polaroids a week|3 themed e-cards a month'],tierB_super:['跨次元粉絲合拍框|無限製作親簽拍立得|專屬 SSR 全息閃卡|連續訂閱滿 3 個月可兌換實體小卡組', 'Cross-dimension frame|Unlimited signed polaroids|Exclusive SSR holo card|Physical card set after 3 months', 'Cross-dimension frame|Unlimited signed polaroids|Exclusive SSR holo card|Physical card set after 3 months', 'Cross-dimension frame|Unlimited signed polaroids|Exclusive SSR holo card|Physical card set after 3 months'],curPlan:['目前方案', 'Current plan', 'Current plan', 'Current plan'],switchSim:['切換到這個方案（試玩模擬）', 'Switch (simulation)', 'Switch (simulation)', 'Switch (simulation)'],physical:['實體紀念小卡組進度：{x} / 3 個月', 'Physical card set: {x} / 3 months', 'Physical card set: {x} / 3 months', 'Physical card set: {x} / 3 months'],simNote:['目前是試玩模擬，切換方案不會收費；正式版需要接上 App Store 或金流才能付款。', 'This is a simulation; switching plans doesn’t charge anything.', 'This is a simulation; switching plans doesn’t charge anything.', 'This is a simulation; switching plans doesn’t charge anything.'],tierOk:['已切換為「{x}」（試玩模擬）', 'Switched to “{x}” (simulation)', 'Switched to “{x}” (simulation)', 'Switched to “{x}” (simulation)'],claimed:['已領取本月 3 張主題電子小卡', 'Claimed this month’s 3 e-cards', 'Claimed this month’s 3 e-cards', 'Claimed this month’s 3 e-cards'],c4T:['韓式人生四格拍貼機', 'Idol 4-Cut Studio', 'Idol 4-Cut Studio', 'Idol 4-Cut Studio'],c4Go:['開始連拍 4 張', 'Start 4 shots', 'Start 4 shots', 'Start 4 shots'],c4NoCam:['這裡打不開鏡頭，可以改從相簿選 4 張照片：', 'Camera unavailable here; pick 4 photos instead:', 'Camera unavailable here; pick 4 photos instead:', 'Camera unavailable here; pick 4 photos instead:'],c4Entry:['拍攝韓式人生四格', 'Take an idol 4-cut', 'Take an idol 4-cut', 'Take an idol 4-cut'],c4EntryD:['本期限定主題框：{x}', 'Limited theme: {x}', 'Limited theme: {x}', 'Limited theme: {x}'],binderT:['小卡收集冊', 'Photocard binder', 'Photocard binder', 'Photocard binder'],claimBtn:['領取本月主題電子小卡', 'Claim this month’s e-cards', 'Claim this month’s e-cards', 'Claim this month’s e-cards'],mkPola:['製作親簽拍立得', 'Make a signed polaroid', 'Make a signed polaroid', 'Make a signed polaroid'],saveBtn:['一鍵保存圖片', 'Save image', 'Save image', 'Save image'],postBtn:['發布至粉絲圈', 'Post to fandom', 'Post to fandom', 'Post to fandom'],
 rgPractice:['練習室・舞蹈練習', 'Practice room · Dance', 'Practice room · Dance', 'Practice room · Dance'],rgStage:['打歌舞台・音樂節目', 'Music show stage', 'Music show stage', 'Music show stage'],rgReady:['準備好了嗎？', 'Ready?', 'Ready?', 'Ready?'],rgPD:['前鏡頭就是練習室的鏡子。跟著節拍，在音符落到白線時點那一欄。PERFECT 越多，舞蹈實力漲越多。', 'Your front camera is the practice mirror. Tap each lane as the note hits the line. More PERFECTs raise your dance skill.', 'Your front camera is the practice mirror. Tap each lane as the note hits the line. More PERFECTs raise your dance skill.', 'Your front camera is the practice mirror. Tap each lane as the note hits the line. More PERFECTs raise your dance skill.'],rgSD:['今天的打歌曲目是〈{s}〉。表演中途會出現 Killing Part，按住擺姿勢加分；最後和兩位同期生比分數，拿下一位粉絲加倍！', 'Today’s song: “{s}”. Hold the Killing Part button mid-song, then compete with two rivals for No.1 (double fans).', 'Today’s song: “{s}”. Hold the Killing Part button mid-song, then compete with two rivals for No.1 (double fans).', 'Today’s song: “{s}”. Hold the Killing Part button mid-song, then compete with two rivals for No.1 (double fans).'],rgSkill:['目前舞蹈實力：{x}（越高判定越寬鬆、越容易拿一位）', 'Dance skill: {x} (higher = easier timing, better No.1 odds)', 'Dance skill: {x} (higher = easier timing, better No.1 odds)', 'Dance skill: {x} (higher = easier timing, better No.1 odds)'],rgHold:['按住擺姿勢！', 'Hold to pose!', 'Hold to pose!', 'Hold to pose!'],rgUp:['舞蹈實力 +{x}（目前 {y}）', 'Dance skill +{x} (now {y})', 'Dance skill +{x} (now {y})', 'Dance skill +{x} (now {y})'],rgWin:['恭喜拿下音樂節目一位！安可舞台粉絲加倍！', 'No.1 on the music show! Encore, double fans!', 'No.1 on the music show! Encore, double fans!', 'No.1 on the music show! Encore, double fans!'],rgRank:['這次是第 {r} 名，練習室多練幾次再挑戰！', 'Rank {r} this time. Practice more and try again!', 'Rank {r} this time. Practice more and try again!', 'Rank {r} this time. Practice more and try again!'],rgWinPost:['{n} 以〈{s}〉拿下音樂節目一位！大家辛苦了！', '{n} won No.1 with “{s}”!', '{n} won No.1 with “{s}”!', '{n} won No.1 with “{s}”!'],rgWinFeed:['<b>打歌舞台</b>：〈{s}〉拿下一位！', '<b>Music show</b>: “{s}” took No.1!', '<b>Music show</b>: “{s}” took No.1!', '<b>Music show</b>: “{s}” took No.1!'],rgFans:['獲得粉絲 +{x}', 'Fans +{x}', 'Fans +{x}', 'Fans +{x}'],rgAgain:['再玩一次', 'Play again', 'Play again', 'Play again'],rgBtnP:['開始練習', 'Practice', 'Practice', 'Practice'],rgBtnS:['上台打歌', 'Perform', 'Perform', 'Perform'],stDance:['舞蹈實力', 'Dance skill', 'Dance skill', 'Dance skill'],stWins:['一位次數', 'No.1 wins', 'No.1 wins', 'No.1 wins'],
 flipCam:['切換前後鏡頭', 'Switch camera', 'Switch camera', 'Switch camera'],camBack:['已切換為後置鏡頭', 'Rear camera on', 'Rear camera on', 'Rear camera on'],camFront:['已切換為前置鏡頭', 'Front camera on', 'Front camera on', 'Front camera on'],
+promSaved:['💌 粉絲把這個約定記下來了','💌 Fans saved this promise','💌 ファンがこの約束を覚えた','💌 팬들이 이 약속을 기억해요'],
+wNow:['剛剛','just now','さっき','방금'],wYday:['昨天','yesterday','昨日','어제'],wAgo:['前幾天','the other day','この前','며칠 전'],
+mTired:['好累','tired','疲れた','피곤하다'],mSick:['不舒服','not feeling well','体調が悪い','아프다'],mSad:['心情不好','feeling down','落ち込んでる','기분이 안 좋다'],mMiss:['想我們','you missed us','会いたい','보고 싶다'],mHappy:['開心','happy','嬉しい','행복하다'],mExcited:['期待','excited','楽しみ','설렌다'],
+memBook:['粉絲記得的事','What fans remember','ファンが覚えていること','팬들이 기억하는 것'],memStreak:['連續見面','Streak','連続','연속'],memStreakV:['{k} 天','{k} days','{k}日','{k}일'],memMood:['最近的心情','Recent mood','最近の気分','최근 기분'],memFood:['最近吃的','Recently ate','最近食べた','최근 먹은 것'],memProm:['約定','Promise','約束','약속'],forget:['忘記','Forget','忘れる','잊기'],
+memNote:['這些記憶只存在你的手機裡，不會上傳。粉絲會在直播、星泡、簽售會主動提起。','Stored only on this device, never uploaded. Fans bring these up in lives, Bubble and fansigns.','この端末だけに保存され、アップロードされません。','이 기기에만 저장되며 업로드되지 않아요.'],
+evTag:['今日娛樂圈','Today in showbiz','今日の芸能界','오늘의 연예계'],evDone:['你的選擇','Your choice','あなたの選択','당신의 선택'],evTomorrow:['明天還有新事件','A new event tomorrow','明日も新しい出来事が','내일 새 이벤트'],newsFake:['虛構新聞，僅供遊戲','Fictional news, game only','架空のニュース','가상 뉴스'],oldFan:['老粉','Old fan','古参','찐팬'],
+again:['又見面了！這是我第 {k} 次來簽售會，你還記得我嗎？','We meet again! This is my fansign #{k}, remember me?','また会えた！{k}回目のサイン会、覚えてる？','또 만났네요! {k}번째 팬싸인회예요, 기억해요?'],
+moodQ:['今天的心情','Today\'s mood','今日の気分','오늘 기분'],
 goLive:['開始直播','Go live','配信開始','방송 시작'],
 signT:['視訊簽售會','Video fansign','ビデオサイン会','영상통화 팬사인회'],signD:['新專輯發行中，抽中的粉絲正在排隊等你。','New album out: the lucky winners are lining up.','新アルバム発売中。当選したファンが待っています。','새 앨범 발매 중! 당첨된 팬들이 기다려요.'],start:['開始','Start','開始','시작'],
 hotT:['即時熱搜','Trending now','トレンド','실시간 검색어'],forum:['粉絲論壇','Fan forum','ファン掲示板','팬 커뮤니티'],
@@ -590,7 +610,71 @@ siteCap:['出道物料神圖，請輕拿輕放','私心修了一張，美到失�
 dataLive:'今晚直播峰值 {p} 人，彈幕 {c} 條！大家明天繼續做數據！',
 hot:{debut:'#新人{n}出道#',bubble:'#{n}星泡更新#',flip:'#{n}翻牌回答#',live:'#{n}直播名場面#',sign:'#{n}簽售寵粉#'},
 hotGen:['#冬季新番開播#','#週末去哪玩#','#今日穿搭#','#新歌排行榜#','#演唱會搶票#','#年末頒獎典禮#','#手搖飲新品#','#偶像劇收視#'],
-fcm:['站姐辛苦了！','神圖！！','已存','求原圖','救命好好看','轉發了','站姐神仙','謝謝站姐','這張我可以','封神'],okR:{name:['你叫我名字了！！我要錄下來聽一百遍','我的名字從你嘴裡說出來好好聽…'],heart:['比心了！！我心臟停了','我要截圖設成桌布一輩子'],cheer:['有你的加油我一定考滿分！！','嗚嗚我會加油的，謝謝你！'],bday:['這是我收過最棒的生日禮物！！','今年生日我要記一輩子'],korean:['韓文好標準！！我融化了','你說韓文的樣子太帥了'],sign:['To 簽！！我要裱框掛在床頭','字好好看，我會好好珍藏'],talk:['嗚嗚你真的回答我了','你怎麼這麼溫柔…']},c4cm:['拍了同款！認證照在這','跟你一起拍到了嗚嗚','這個框太可愛了吧','已經拍了三次','我的認證照～','明天帶朋友一起拍'],likes:'{a} 個讚 · {b} 則留言',defFan:'星光',ai:'繁體中文（台灣用語）'
+fcm:['站姐辛苦了！','神圖！！','已存','求原圖','救命好好看','轉發了','站姐神仙','謝謝站姐','這張我可以','封神'],okR:{name:['你叫我名字了！！我要錄下來聽一百遍','我的名字從你嘴裡說出來好好聽…'],heart:['比心了！！我心臟停了','我要截圖設成桌布一輩子'],cheer:['有你的加油我一定考滿分！！','嗚嗚我會加油的，謝謝你！'],bday:['這是我收過最棒的生日禮物！！','今年生日我要記一輩子'],korean:['韓文好標準！！我融化了','你說韓文的樣子太帥了'],sign:['To 簽！！我要裱框掛在床頭','字好好看，我會好好珍藏'],talk:['嗚嗚你真的回答我了','你怎麼這麼溫柔…']},c4cm:['拍了同款！認證照在這','跟你一起拍到了嗚嗚','這個框太可愛了吧','已經拍了三次','我的認證照～','明天帶朋友一起拍'],rc:{
+mood_tired:['{when}說{mood}，今天有好好吃飯嗎？','{when}你說{mood}，阿姨一直惦記著，今天要早點睡喔','{when}看你說{mood}，今天精神有好一點嗎？','{when}說{mood}的那則星泡我看了三遍，心疼'],
+mood_sick:['{when}說{mood}，現在好點了嗎？有沒有吃藥？','{when}你說{mood}，今天不要硬撐喔','聽說你{when}{mood}，多喝溫水！阿姨幫你煮薑茶'],
+mood_sad:['{when}看你{mood}，今天有開心一點嗎？','{when}你說{mood}，我們一直都在，不要一個人扛','{when}那則星泡讓我好心疼，今天有沒有好一點？'],
+mood_miss:['{when}你說{mood}，我們更想你！！','{when}說{mood}，所以今天一開播就衝進來了','{when}那句「想你們」我截圖設成桌布了'],
+mood_happy:['{when}看你那麼{mood}，我也跟著開心一整天','{when}你說{mood}，是發生什麼好事了？偷偷告訴我們','{when}的你好{mood}，今天也要繼續喔'],
+mood_excited:['{when}說{mood}，是不是有新消息要公布？','{when}你說{mood}，我們也一起期待！','{when}那麼{mood}，該不會是新歌吧？？'],
+food:['{when}說{eat}了{food}，我也跑去買了同一種！','今天還{eat}{food}嗎？要不要換個口味','{when}你{eat}{food}的樣子好可愛，{food}好{eat}嗎？','因為你{when}說{eat}了{food}，我們粉絲群今天全員{eat}{food}','{food}的店家說最近好多人指名要{eat}，是不是你帶起來的'],
+qa:['{when}你說「{a}」，我也是！！','記得你回答「{q}」說「{a}」，我截圖存起來了','{when}的答案「{a}」讓我開心了一整天','你說「{a}」那題我已經背起來了，考我'],
+prom:['你答應過「{p}」，我們都記得喔！','說好的「{p}」，等你兌現～','「{p}」這個約定我已經寫在日記裡了','不催不催，但是「{p}」……我們等你'],
+promDone:['說到做到！「{p}」真的實現了，嗚嗚','你真的記得「{p}」！這就是我們的偶像','「{p}」兌現了！我要截圖紀念'],
+streak:['連續第 {k} 天見到你，打卡！','第 {k} 天了，我們一天都沒缺席','連續 {k} 天，你是我每天打開手機的理由'],
+live:['{when}直播 {p} 人在線，今天目標破紀錄！','{when}的直播我回放了兩次，今天也要準時','{when} {p} 人一起看你，今天要更多！'],
+win:['已經拿下 {w} 次一位了，還想要更多！','{w} 冠歌手！我的眼光果然沒錯','一位 {w} 次，下一個目標大賞！']},
+events:[
+{id:'airport',t:'機場街拍',d:'凌晨的機場，站姐的長焦鏡頭已經對準你，今天的私服被拍得一清二楚！',c:[
+ {l:'對鏡頭揮手打招呼',h:'{n}凌晨機場揮手，站姐神圖 10 分鐘轉發破萬',o:'你對著鏡頭揮手，站姐當場尖叫，神圖 10 分鐘內轉發破萬。',f:900,post:['Luna_站','site','今日機場！{n}對我揮手了！！神圖已上站'],hot:'#{n}機場揮手#',pic:1},
+ {l:'戴口罩低調快走',h:'{n}全副武裝現身機場，神秘行程引猜測',o:'低調的你反而更神秘，粉絲開始猜你要去哪裡拍攝。',f:500,post:['數據組小林','data','{n}行程保密中，大家不要追機，保持距離是愛'],hot:'#{n}神秘行程#'},
+ {l:'停下來幫粉絲簽名',h:'{n}機場停步簽名，經紀人看錶粉絲哭了',o:'你停下來幫三位粉絲簽名，經紀人在後面看錶，但粉絲都感動哭了。',f:1200,post:['剛入坑的小蔡','new','在機場被{n}簽名了，我現在還在發抖'],hot:'#{n}機場寵粉#'}]},
+{id:'rumor',t:'熱搜小誤會',d:'有人拍到你和一位神秘人一起吃宵夜，熱搜突然出現「#{n}深夜約會#」……其實那是你的經紀人姊姊。',c:[
+ {l:'發星泡幽默澄清',h:'{n}親自澄清：那是我經紀人姊姊，她說她很榮幸',o:'你發了一張和經紀人的搞笑合照，粉絲笑翻，熱搜變成大型喜劇現場。',f:1100,post:['阿珍媽媽粉','mom','經紀人姊姊辛苦了，寶貝宵夜少吃一點喔哈哈'],hot:'#{n}經紀人姊姊#'},
+ {l:'不回應，交給公司',h:'{n}所屬公司：純屬工作聚餐',o:'公司發了簡短聲明，熱度慢慢退了，但少了一點溫度。',f:300,post:['數據組小林','data','公司已澄清，大家不要被帶風向，專心打榜'],hot:'#{n}公司聲明#'},
+ {l:'今晚直播親自解釋',h:'{n}預告今晚直播，粉絲：我們相信你',o:'你預告今晚直播說明，粉絲紛紛留言「我們相信你」。記得要開播喔！',f:800,post:['剛入坑的小蔡','new','今晚直播一定準時，{n}說要親自跟我們說'],hot:'#{n}今晚直播#',prom:'今晚直播親自說明',pty:'live'}]},
+{id:'lightbox',t:'地鐵生日燈箱',d:'粉絲在地鐵站買了你的應援燈箱，照片已經在粉絲群傳開了。',c:[
+ {l:'本人到燈箱前打卡',h:'{n}本人突襲燈箱打卡，路過粉絲當場尖叫',o:'你戴著帽子偷偷到燈箱前比 YA，被路過粉絲認出，現場尖叫聲不斷。',f:1300,post:['Luna_站','site','{n}本人來燈箱打卡！！！我錯過了我要哭了'],hot:'#{n}燈箱打卡#',card:'sr_subway'},
+ {l:'發星泡道謝',h:'{n}星泡感謝燈箱應援：每一個字都看了',o:'你在星泡說每一句應援詞都看了，粉絲群一片哭聲。',f:700,post:['數據組小林','data','{n}說燈箱上的每一個字都看了！明年繼續'],hot:'#{n}燈箱應援#'},
+ {l:'寫手寫信回禮',h:'{n}手寫信回禮燈箱應援，字跡曝光',o:'你寫了一封手寫信交給應援團，字跡被讚好可愛。',f:900,post:['阿珍媽媽粉','mom','手寫信看哭了，寶貝的字跟人一樣溫柔'],hot:'#{n}手寫信#'}]},
+{id:'meme',t:'綜藝片段變迷因',d:'你在綜藝節目裡被嚇到跳起來的片段，被剪成迷因在網路上瘋傳。',c:[
+ {l:'自己轉發自嘲',h:'{n}轉發自己的迷因：這是我嗎',o:'你轉發並配上「這是我嗎？」，自嘲功力圈粉無數。',f:1100,post:['剛入坑的小蔡','new','{n}自己轉發迷因笑死，我就是被這個圈粉的'],hot:'#{n}迷因#'},
+ {l:'發起模仿挑戰',h:'{n}發起跳起來挑戰，粉絲紛紛模仿',o:'你發起模仿挑戰，粉絲上傳了上百支跳起來的影片。',f:1300,post:['數據組小林','data','挑戰影片已破百支！大家記得加標籤'],hot:'#{n}跳起來挑戰#'},
+ {l:'假裝沒看到',h:'{n}裝沒看到迷因，粉絲：我們看到你按讚了',o:'你假裝沒看到，結果被發現偷偷按了讚，又上了一次熱搜。',f:800,post:['Luna_站','site','某人說沒看到，但那個讚是誰按的呢'],hot:'#{n}偷偷按讚#'}]},
+{id:'practice',t:'練習室影片外流',d:'公司官方帳號上傳了你在練習室滿身大汗的練習影片。',c:[
+ {l:'挑戰再跳一次更帥的',h:'{n}練習室影片再升級，舞擔實力認證',o:'你又錄了一版更帥的，粉絲說實力藏不住。去練習室多練舞蹈實力吧！',f:1000,post:['數據組小林','data','練習影片觀看數破 50 萬，舞擔實力認證'],hot:'#{n}練習室#'},
+ {l:'寫一段練習心得',h:'{n}練習心得曝光：每天多練一小時',o:'你分享了每天多練一小時的心得，粉絲說被激勵到了。',f:700,post:['阿珍媽媽粉','mom','練這麼晚要記得吃宵夜，但要健康的喔'],hot:'#{n}努力型#'},
+ {l:'曬汗水自拍',h:'{n}汗水自拍引爆論壇',o:'一張汗水自拍讓論壇炸鍋，站姐連夜修圖。',f:1100,post:['Luna_站','site','汗水自拍神圖修好了，請輕拿輕放'],hot:'#{n}汗水自拍#',pic:1}]},
+{id:'hater',t:'論壇的一則酸文',d:'有人在論壇說你的現場不穩，貼文被推到熱門。',c:[
+ {l:'認真回應會更努力',h:'{n}回應評論：會用下一次舞台證明',o:'你說會用下一次舞台證明，粉絲紛紛說「我們等你」。',f:900,post:['剛入坑的小蔡','new','這就是我喜歡{n}的原因，大氣'],hot:'#{n}用實力說話#',prom:'下一次舞台證明自己',pty:'stage'},
+ {l:'不理會，去練習室',h:'{n}沉默練習，練習室燈亮到凌晨',o:'你沒有回應，只是被拍到練習室的燈亮到凌晨。',f:700,post:['數據組小林','data','不用回應，實力會說話'],hot:'#{n}練習到凌晨#'},
+ {l:'幽默帶過',h:'{n}幽默回應：我會把高音練到你聽得見',o:'你幽默地回了一句，酸文反而變成大家的笑點。',f:800,post:['Luna_站','site','{n}的回應我笑到岔氣'],hot:'#{n}幽默回應#'}]},
+{id:'brand',t:'飲料品牌代言邀約',d:'一家新的飲料品牌想找你當代言人，經紀人問你的意見。',c:[
+ {l:'接下代言',h:'{n}拿下飲料代言，粉絲開始囤貨',o:'你接下代言，粉絲表示要把便利商店的貨全部掃光。',f:1300,post:['數據組小林','data','代言款已售罄三家，大家理性消費'],hot:'#{n}代言#'},
+ {l:'先問粉絲意見',h:'{n}徵求粉絲意見，投票破十萬',o:'你在星泡發起投票，十萬人參與，大家都說「接！」。',f:1000,post:['阿珍媽媽粉','mom','寶貝做什麼我們都支持'],hot:'#{n}粉絲投票#'},
+ {l:'婉拒，專心音樂',h:'{n}婉拒代言：想專心做音樂',o:'你說想專心做音樂，粉絲更期待新歌了。',f:700,post:['剛入坑的小蔡','new','專心做音樂的{n}好帥，新歌什麼時候！'],hot:'#{n}專心音樂#',prom:'專心做出好的新歌',pty:'song'}]},
+{id:'rival',t:'同期生提到你',d:'同期生夏宇在直播裡說「其實我很羨慕{n}」。',c:[
+ {l:'回應並約連麥',h:'{n}夏宇同期情誼，約好下次連麥',o:'你回應說也很佩服夏宇，兩家粉絲一起感動。',f:1000,post:['數據組小林','data','同期情誼好好哭，兩家粉絲和平共處'],hot:'#{n}夏宇同期#',prom:'和夏宇連麥直播',pty:'live'},
+ {l:'發兩人練習生時期合照',h:'{n}曬練習生時期合照，青澀模樣曝光',o:'一張練習生時期的合照讓大家回憶殺。',f:1200,post:['Luna_站','site','練習生時期也太可愛，我要修圖'],hot:'#{n}練習生時期#',pic:1},
+ {l:'送咖啡車應援',h:'{n}送咖啡車到夏宇拍攝現場',o:'你送了一台咖啡車到夏宇的拍攝現場，業界都在誇你會做人。',f:900,post:['阿珍媽媽粉','mom','我們家寶貝就是這麼暖'],hot:'#{n}咖啡車#'}]},
+{id:'rain',t:'下雨天的等待',d:'錄影結束時下起大雨，外面還有一群粉絲撐傘等你。',c:[
+ {l:'請公司送雨衣和熱可可',h:'{n}雨天送熱可可，粉絲：手暖心更暖',o:'你請工作人員送了雨衣和熱可可，粉絲說手暖心更暖。',f:1000,post:['剛入坑的小蔡','new','{n}送的熱可可我捨不得喝'],hot:'#{n}熱可可#'},
+ {l:'走出去跟大家打招呼',h:'{n}冒雨向粉絲揮手：快回家',o:'你冒雨出來揮手，叫大家快回家，經紀人在後面幫你撐傘。',f:1200,post:['Luna_站','site','雨中的{n}，這張是今年最美'],hot:'#{n}雨中揮手#',pic:1},
+ {l:'發星泡叮嚀大家回家',h:'{n}星泡叮嚀：到家要報平安',o:'你在星泡叮嚀大家到家要報平安，粉絲一個一個回報。',f:700,post:['阿珍媽媽粉','mom','已到家報平安！寶貝也早點休息'],hot:'#{n}報平安#'}]},
+{id:'letter',t:'一封長長的粉絲信',d:'你收到一封信，寫信的粉絲說因為你的歌走出了低潮。',c:[
+ {l:'親筆回信',h:'{n}親筆回信粉絲：謝謝你也照亮了我',o:'你親筆回信，粉絲把信貼到論壇，大家都哭了。',f:1100,post:['剛入坑的小蔡','new','原來{n}真的會看我們的信'],hot:'#{n}回信#'},
+ {l:'在直播念這封信',h:'{n}直播念粉絲信，全場安靜',o:'你答應下次直播念這封信。記得開播時兌現喔！',f:900,post:['數據組小林','data','下次直播要念粉絲信！大家準時'],hot:'#{n}念信#',prom:'下次直播念粉絲的信',pty:'live'},
+ {l:'回送簽名拍立得',h:'{n}回送親簽拍立得，粉絲：一輩子的寶物',o:'你回送了一張親簽拍立得，對方說是一輩子的寶物。',f:1000,post:['阿珍媽媽粉','mom','寶貝這麼用心，阿姨也想要一張'],hot:'#{n}拍立得回禮#'}]},
+{id:'outfit',t:'打歌服被吐槽',d:'這次的打歌服被粉絲說「造型師是不是不喜歡你」。',c:[
+ {l:'下次換造型',h:'{n}打歌服換新，粉絲：終於！',o:'下一場換了新造型，粉絲大喊「造型師終於開竅了」。',f:900,post:['Luna_站','site','新造型神圖已修好，前一套就讓它過去吧'],hot:'#{n}新造型#',pic:1},
+ {l:'堅持並說明理由',h:'{n}解釋打歌服設計：是概念的一部分',o:'你說明了服裝的概念，大家反而開始欣賞這套衣服。',f:700,post:['數據組小林','data','原來有概念！請大家理性討論'],hot:'#{n}打歌服概念#'},
+ {l:'讓粉絲投票選下一套',h:'{n}讓粉絲投票選打歌服，參與破十萬',o:'你讓粉絲投票選下一套打歌服，投票秒破十萬。',f:1100,post:['剛入坑的小蔡','new','我投了三號！一定要選三號'],hot:'#{n}打歌服投票#',prom:'穿粉絲投票選出的打歌服',pty:'stage'}]},
+{id:'birthday',t:'粉絲生日會',d:'粉絲後援會正在幫一位生病住院的粉絲辦小小生日會。',c:[
+ {l:'錄一段祝福影片',h:'{n}錄影片祝福住院粉絲：快點好起來',o:'你錄了一段祝福影片，粉絲說這是最好的禮物。',f:1100,post:['阿珍媽媽粉','mom','寶貝好善良，那位粉絲一定會好起來的'],hot:'#{n}暖心祝福#'},
+ {l:'送簽名專輯',h:'{n}送簽名專輯到醫院',o:'你送了簽名專輯，附上一句「等你出院來看我的舞台」。',f:1000,post:['剛入坑的小蔡','new','等你出院來看舞台，這句我哭了'],hot:'#{n}簽名專輯#',prom:'等那位粉絲出院來看舞台',pty:'stage'},
+ {l:'約好出院後見面',h:'{n}約住院粉絲出院後見面',o:'你約好出院後在簽售會見，粉絲們開始幫忙集氣。',f:1200,post:['數據組小林','data','大家一起集氣！簽售會見'],hot:'#{n}簽售會見#',prom:'在簽售會見那位粉絲',pty:'sign'}]}
+],
+likes:'{a} 個讚 · {b} 則留言',defFan:'星光',ai:'繁體中文（台灣用語）'
 },
 en:{
 cols:['Pearl blue','Cheer purple','Sakura pink','Rose gold','Neon lime','Sunset orange'],tags:['Main vocal','Main dancer','Visual','Variety','Songwriter','Rapper'],
@@ -715,7 +799,7 @@ const ACHK=['bub','live','w1','sign','f5','f30'];
 const SCHB=[['10:00',600],['14:00',900],['17:00',0,'bubble'],['20:00',0,'prep'],['21:30',0,'sign'],['16:00',1500,null,50000],['18:30',4000,null,300000]];
 
 let S;
-const blank=()=>({name:'',fan:'',col:'#8A5CF6',tags:[],co:1,subs:0,todayAdd:0,date:today(),done:{},feed:[],hot:[],posts:[],ach:{},lives:0,signs:0,peak:0,skin:'idol',mode:'cam',debut:Date.now(),cards:{},kpi:{},unl:{},tier:'free',qAns:0,polaFree:0,skill:{dance:0},wins:0});
+const blank=()=>({name:'',fan:'',col:'#8A5CF6',tags:[],co:1,subs:0,todayAdd:0,date:today(),done:{},feed:[],hot:[],posts:[],ach:{},lives:0,signs:0,peak:0,skin:'idol',mode:'cam',debut:Date.now(),cards:{},kpi:{},unl:{},tier:'free',qAns:0,polaFree:0,skill:{dance:0},wins:0,mem:{qa:{},prom:[],bond:{},streak:{n:0,last:''}},ev:null});
 try{S=JSON.parse(localStorage.getItem('yiri-star'))}catch(e){}
 if(!S)S=blank();
 if(!['idol','tt','dy','ig','xhs','concert'].includes(S.skin))S.skin='idol';
@@ -887,7 +971,7 @@ function unlockCard(){const i=lvIdx(S.subs);const el=$('#t-unl');if(!el)return;i
   el.innerHTML=`<b>${esc(t('nextUnlock',{l:P('lv')[i+1],x:fmt(b-S.subs)}))}</b><div class="pb"><i style="width:${pct}%"></i></div><div class="ul">${unlocks(i+1).map(x=>`<span>${esc(x)}</span>`).join('')}</div><small>${t('tapRoad')}</small>`}
 function renderHead(){$$('.hava').forEach(avaStyle);$$('.hname').forEach(e=>e.textContent=S.name);$$('.hlv').forEach(e=>e.textContent=lvName(S.subs));$$('.sn').forEach(e=>e.textContent=fmt(S.subs));$('#t-today').textContent=t('todayPlus',{x:fmt(S.todayAdd)});$('#b-of').textContent=t('bubbleOf',{n:S.name});$('#b-subs').textContent=t('subing',{x:fmt(S.subs)})}
 function renderToday(){
-  unlockCard();renderKPI();$$('.t4ct').forEach(e=>e.textContent=t('c4EntryD',{x:theme()[0]}));
+  unlockCard();renderKPI();renderEvent();$$('.t4ct').forEach(e=>e.textContent=t('c4EntryD',{x:theme()[0]}));
   $('#t-sch').innerHTML=SCHB.map((x,i)=>[x,i]).sort((a,b)=>a[0][0].localeCompare(b[0][0])).map(([[tm,p,g,need],i])=>{const[k,d]=P('sch')[i];const lk=need&&S.subs<need;const li=LVT.indexOf(need);return `<div class="card sch${S.done[i]?' done':''}${lk?' lock':''}"><span class="t">${tm}</span><div class="d"><b>${esc(k)}</b><span>${lk?esc(t('reqLv',{l:P('lv')[li]})):esc(d)}</span></div><button data-i="${i}" ${lk?'disabled':''}>${lk?'—':S.done[i]?t('done'):i<2?t(i?'rgBtnS':'rgBtnP'):g?t('goBtn'):t('doneP',{p})}</button></div>`}).join('');
   $('#t-feed').innerHTML=S.feed.map(h=>`<div class="card feed">${h}</div>`).join('');
 }
@@ -919,7 +1003,7 @@ function askReply(name,orig,done){modal(`<h3>${esc(t('replyTo',{w:name}))}</h3><
 const thr=r=>(r||[]).map(y=>`<div class="th${y.me?' me':''}"><b>${esc(y.me?S.name:y.n)}</b>：${esc(y.x)}</div>`).join('');
 function sendBubble(){
   const txt=$('#b-txt').value.trim();if(!txt&&!pendImg)return;
-  const img=pendImg;pendImg='';$('#b-txt').value='';
+  const img=pendImg;pendImg='';$('#b-txt').value='';memCapture(txt,'bubble');
   const w=document.createElement('div');
   w.innerHTML=`<div class="msg">${esc(txt)}${img?`<img src="${img}" alt="${t('youSent')}">`:''}</div><div class="rd">${t('read')} <span class="num">0</span></div><div class="rp"><button class="h">${t('incoming')}</button><div class="ls"></div><small class="note tip">${t('tapReply')}</small></div>`;
   $('#b-chat').appendChild(w);const box=$('#b-chat');box.scrollTop=1e6;
@@ -935,7 +1019,7 @@ function sendBubble(){
   const AQ=[],CQ=[];
   ai('偶像在付費私信訂閱聊天室（星泡）發了一則訊息給所有訂閱粉絲',txt||'（只傳了一張照片，沒有文字）',14,img?d2b(img):null,true).then(v=>{if(!v)return;v.fans.forEach(f=>AQ.push({n:clean(f.name,14)||pick(FANS),x:clean(f.text,60)}));(v.core||[]).forEach(c=>CQ.push({n:clean(c.name,14)||'Luna_站',x:clean(c.text,90),c:ROLES[c.role]?c.role:'site'}));const st=(v.core||[]).find(c=>c.role==='site');if(img&&st){const p=S.posts.find(p=>p[3]===key);if(p){p[0]=clean(st.name,14)||p[0];p[2]=clean(st.text,90);save()}}});
   const add=k=>{for(let i=0;i<k&&total<target;i++){all.push(AQ.length?AQ.shift():{n:pick(FANS),x:fanLine(txt,img)});total++;if(all.length>CAP)all.shift()}draw();if(!open)box.scrollTop=1e6};
-  const core=()=>{const c=CQ.length?CQ.shift():(x=>({n:x[0],x:coreText(x[1]),c:x[1]}))(pick(CORE));all.push(c);total++;draw()};
+  const core=()=>{const c=CQ.length?CQ.shift():(recallOne()||(x=>({n:x[0],x:coreText(x[1]),c:x[1]}))(pick(CORE)));all.push(c);total++;draw()};
   setTimeout(()=>{add(1);buzz()},700);setTimeout(()=>add(2),1300);setTimeout(()=>add(3),2000);
   const base=Math.max(1200,S.subs);
   setTimeout(()=>tween(rdEl,0,1200,800),900);
@@ -958,9 +1042,9 @@ function renderQs(){
   $('#b-qs').innerHTML=`<div class="qleft">${esc(t('qLeft',{x:left}))}</div><p class="note">${t('qNote')}</p>`+QL.map((x,i)=>`<div class="q${x.ans?' done':''}"><p>${esc(x.q)}</p><div class="row"><small>${esc(t('qAsked',{w:x.who,x:fmt(x.likes)}))}</small>${x.ans?'':`<button data-i="${i}">${t('flip')}</button>`}</div>${x.ans?`<div class="ans">${esc(x.ans)}</div>${x.re?`<div class="th"><b>${esc(x.who)}</b>：${esc(x.re)}</div>`:''}`:''}</div>`).join('');
 }
 $('#b-qs').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const x=QL[+b.dataset.i];
-  modal(`<h3>${esc(x.q)}</h3><p class="note">${esc(t('qAsked',{w:x.who,x:fmt(x.likes)}))}</p><textarea id="qa" rows="3" placeholder="${t('ansPh')}"></textarea><div class="row" style="margin-top:12px"><button class="ghost" id="qc0">${t('cancel')}</button><button class="btn" id="qc1" style="flex:1">${t('sendAns')}</button></div>`);
-  $('#qa').focus();$('#qc0').onclick=closeM;
-  $('#qc1').onclick=()=>{const a=$('#qa').value.trim();if(!a)return;x.ans=a;S.qAns=(S.qAns||0)+1;closeM();renderQs();checkKPI();buzz();toast(t('screaming',{w:x.who}));addSubs(rnd(300,900));
+  modal(`<h3>${esc(x.q)}</h3><p class="note">${esc(t('qAsked',{w:x.who,x:fmt(x.likes)}))}</p>${(m=>m?`<div class="qch">${[m[1],m[2]].map(o=>`<button class="ghost" data-o="${esc(o.trim())}">${esc(o.trim())}</button>`).join('')}</div>`:'')(x.q.match(/^(?:你是)?([^，,？?]{1,8})還是([^，,？?]{1,8})[？?]/))}<textarea id="qa" rows="3" placeholder="${t('ansPh')}"></textarea><div class="row" style="margin-top:12px"><button class="ghost" id="qc0">${t('cancel')}</button><button class="btn" id="qc1" style="flex:1">${t('sendAns')}</button></div>`);
+  $('#qa').focus();$('#qc0').onclick=closeM;$$('.qch button').forEach(o=>o.onclick=()=>{$('#qa').value=o.dataset.o+'！';$('#qa').focus()});
+  $('#qc1').onclick=()=>{const a=$('#qa').value.trim();if(!a)return;x.ans=a;memQA(x.q,a,x.who);S.qAns=(S.qAns||0)+1;closeM();renderQs();checkKPI();buzz();toast(t('screaming',{w:x.who}));addSubs(rnd(300,900));
     fanReact(x.who,x.q,a,re=>{x.re=re;if(!$('#b-qs').hidden)renderQs()});
     const stamp=Date.now();post(x.who,'flip',t('postFlip',{n:S.name,q:x.q,a}),null);S.posts[0][4]=stamp;
     ai(`粉絲「${x.who}」在提問箱問偶像「${x.q}」，偶像翻牌回答了。請只寫這位粉絲在論壇發的炫耀貼文（1 則，20 到 50 字，用${P('ai')}），要具體提到偶像的回答`,a,1,null).then(r=>{const p=S.posts.find(p=>p[4]===stamp);if(r&&r.fans[0]&&p){p[2]=clean(r.fans[0].text,90);save()}});
@@ -1005,7 +1089,8 @@ function liveChrome(){
   $('#goods').innerHTML=`<span class="gi"></span><div><b>${t('goods')}</b><small>¥89 · ${t('linkPls')}</small></div>`;
 }
 function dm(n,x,cls=''){const d=document.createElement('div');if(cls)d.className=cls;const k=S.skin,lv=rnd(3,48);
-  if(!n||cls==='join')d.textContent=x;
+  if(cls==='mem')d.innerHTML=`<span class="memt">${esc(t('oldFan'))}</span><b>${esc(n)}：</b>${esc(x)}`;
+  else if(!n||cls==='join')d.textContent=x;
   else if(k==='tt')d.innerHTML=`<span class="lvb" style="background:${['#4c8dff','#9b5cff','#ff8a00','#18b67b'][lv%4]}">${lv}</span><b>${esc(n)}</b>${esc(x)}`;
   else if(k==='dy')d.innerHTML=`${Math.random()<.5?`<span class="fcb">粉丝团 ${rnd(1,15)}</span>`:''}<b>${esc(n)}：</b>${esc(x)}`;
   else if(k==='ig')d.innerHTML=`<span class="a2" style="--x:${pick(AVC)}"></span><span><b>${esc(n)}</b>${esc(x)}</span>`;
@@ -1032,9 +1117,9 @@ function startLive(){
 function vwText(){const e=$('#l-vwt');if(e)e.textContent=S.skin==='idol'||S.skin==='concert'?t('watching',{x:fmt(L.vw)}):fmtS(L.vw)}
 function rankText(){const e=$('#l-rank');if(e)e.textContent=S.skin==='dy'?'小时榜 第'+L.rank+'名':t('daily',{r:L.rank})}
 function runLive(){
-  dm('',fill(t('dmStart')),'sys');buzz();vwText();rankText();
+  dm('',fill(t('dmStart')),'sys');buzz();vwText();rankText();const pd=promDone('live');if(pd)setTimeout(()=>{toast('💌 '+pd.t);addSubs(rnd(500,1200))},1500);L.rc=recalls().slice(0,3);
   L.i1=setInterval(()=>{if(Math.random()<.16)dm(pick(FANS),joinTxt(pick(FANS)),'join');else dm(pick(FANS),liveLine());if(Math.random()<.35)hearts(rnd(1,3))},rnd(450,650));
-  L.i2=setInterval(()=>{L.t++;const g=L.t<8?.45:.08;L.vw+=(L.tgt-L.vw)*g+(Math.random()-.4)*L.tgt*.03;L.vw=Math.max(50,L.vw);L.tgt*=1.004;
+  L.i2=setInterval(()=>{L.t++;const g=L.t<8?.45:.08;L.vw+=(L.tgt-L.vw)*g+(Math.random()-.4)*L.tgt*.03;L.vw=Math.max(50,L.vw);L.tgt*=1.004;if(L.t%6===3&&L.rc&&L.rc.length){const r=L.rc.shift();dm(r.n,r.x,'mem');hearts(3)}
     vwText();if(L.vw>L.peak)L.peak=L.vw;if(L.peak>=10000&&!L.w1){L.w1=1;buzz();dm('',t('w10k'),'sys');ach('w1')}
     if(L.t%4===0&&L.rank>1){L.rank=Math.max(1,L.rank-rnd(0,3));rankText();if(L.rank===1&&!L.r1){L.r1=1;dm('',t('rank1'),'sys');buzz()}}
     if(L.t%16===0&&!$('#qc').classList.contains('on'))askQ();
@@ -1054,7 +1139,7 @@ async function aiLive(ctx,x,n){if(L.busy||!SMP)return false;L.busy=1;const v=awa
 function react(x,ansQ,q){L.said.push(x);let pool=P('react').concat(kwPool(x));if(ansQ)pool=pool.concat(P('reactQ'));
   for(let i=0;i<3;i++)setTimeout(()=>dm(pick(FANS),fill(pick(pool))),i*200);hearts(4);
   aiLive(`偶像正在開直播（${skinName()}風格），${ansQ?'剛回答了粉絲的提問「'+q+'」':'剛對著鏡頭說話'}，附圖是直播當下的畫面`,x,8).then(ok=>{if(!ok)for(let i=0;i<5;i++)setTimeout(()=>dm(pick(FANS),fill(pick(pool))),i*200+700)})}
-function sayLive(){const i=$('#l-say');const v=i.value.trim();if(!v)return;i.value='';dm('',S.name+'：'+v,'sys');react(v)}
+function sayLive(){const i=$('#l-say');const v=i.value.trim();if(!v)return;memCapture(v,'live');i.value='';dm('',S.name+'：'+v,'sys');react(v)}
 $('#s-live').addEventListener('keydown',e=>{if(e.target.id==='l-say'&&e.key==='Enter')sayLive()});
 $('#s-live').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
   if(a==='end')endLive();
@@ -1067,7 +1152,7 @@ $('#s-live').addEventListener('click',e=>{const b=e.target.closest('[data-a]');i
   if(a==='tp'){const e2=$('#tp');if(e2.classList.toggle('on'))e2.innerHTML=t('tp',{n:esc(S.name)})}
   if(a==='goods'){dm('',t('goodsOn'),'sys');for(let i=0;i<6;i++)setTimeout(()=>dm(pick(FANS),pick(CP.zh.skx.xhs)),i*200+300)}
 });
-function endLive(){clearInterval(L.i1);clearInterval(L.i2);L.off=1;L.snap=snapURL();stopCam();$('#l-vid').pause();
+function endLive(){clearInterval(L.i1);clearInterval(L.i2);L.off=1;MM().lastLive={d:today(),p:Math.round(L.peak)};L.snap=snapURL();stopCam();$('#l-vid').pause();
   const add=Math.round(L.peak*.12+L.cm*4+L.hs),shown=fmt(add*COS[S.co][1]);S.lives++;S.peak=Math.max(S.peak,Math.round(L.peak));S.done[3]=1;ach('live');checkKPI();
   $('#s-live').classList.remove('on');$('#s-main').classList.add('on');
   const quote=L.said.length?pick(L.said):t('defQuote');
@@ -1145,6 +1230,9 @@ const G={};
 function startSign(){
   go('today',1);$('#s-main').classList.remove('on');$('#s-sign').classList.add('on');attachVideo($('#g-vid'));
   G.q=[...FANS].sort(()=>Math.random()-.5).slice(0,FSN[lvIdx(S.subs)]).map(n=>{const ri=rnd(0,P('req').length-1);return{n,seed:rnd(0,40),role:pick(FROLES),req:fill(P('req')[ri]).replace('{me}',n),type:(REQT[LG]||REQT.zh)[ri]||'talk'}});
+  {const mm=MM(),rc=recalls()[0],bd=Object.entries(mm.bond).sort((a,b)=>b[1]-a[1]);
+   if(bd.length&&G.q.length>1){const[bn,k]=bd[0];G.q[1]=Object.assign(G.q[1],{n:bn,req:t('again',{k:k+1}),type:'talk'})}
+   if(rc)G.q[0]=Object.assign(G.q[0],{n:rc.n,req:rc.x,type:'talk',mem:1})}
   G.i=-1;G.signed=0;
   const sf=$('#g-self');if(PHOTO)sf.style.backgroundImage='url('+PHOTO+')';else{sf.style.backgroundImage='';sf.style.background='linear-gradient(160deg,var(--c),#000)'}
   nextFan(true);fan3dStart();
@@ -1169,7 +1257,7 @@ const nrm=x=>String(x).toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
 function showTask(){const f=G.f;if(!f||f.ok)return;const e=$('#g-task');e.hidden=false;e.className='';e.innerHTML=`${esc(t('task'))}${esc(t('tk_'+f.type,{n:f.n}))}<small>${esc(t('taskHow'))}</small>`;$$('.sga button').forEach(b=>b.classList.remove('hint'));const bt=TBTN[f.type];if(bt)$(bt).classList.add('hint')}
 function taskMet(f,kind,x){if(!f||f.ok)return false;const ty=f.type;if(ty==='heart')return kind==='heart';if(ty==='name')return kind==='name'||(!!x&&nrm(x).includes(nrm(f.n)));if(ty==='sign')return kind==='sign';if(!x)return false;
   if(ty==='cheer')return /加油|fighting|화이팅|파이팅|がんば|頑張|good luck|you can|一定可以|必勝|沒問題/i.test(x);if(ty==='bday')return /生日快樂|生日快乐|birthday|誕生日|생일/i.test(x);if(ty==='korean')return /[가-힣]/.test(x);return kind==='say'}
-function doneTask(){const f=G.f;f.ok=1;const e=$('#g-task');e.hidden=false;e.className='ok';e.textContent=t('taskDone');$$('.sga button').forEach(b=>b.classList.remove('hint'));G.joyUntil=performance.now()+3200;buzz();addSubs(rnd(150,400));say(fill(pick((P('okR')||CP.zh.okR)[f.type]||P('reS'))))}
+function doneTask(){const f=G.f;f.ok=1;{const b=MM().bond;b[f.n]=(b[f.n]||0)+1;save()}const e=$('#g-task');e.hidden=false;e.className='ok';e.textContent=t('taskDone');$$('.sga button').forEach(b=>b.classList.remove('hint'));G.joyUntil=performance.now()+3200;buzz();addSubs(rnd(150,400));say(fill(pick((P('okR')||CP.zh.okR)[f.type]||P('reS'))))}
 let MICR=null;
 function micListen(input,onFinal,btn){if(MICR){try{MICR.stop()}catch(e){}return}const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast(t('noMic'));return}
   const r=new SR();r.lang={zh:'zh-TW',en:'en-US',ja:'ja-JP',ko:'ko-KR'}[LG];r.interimResults=true;r.continuous=false;let fin='';MICR=r;btn.classList.add('rec');input.placeholder=t('listening');G.listen=1;
@@ -1181,7 +1269,7 @@ $('#g-next').addEventListener('click',()=>nextFan());
 $('#g-heart').addEventListener('click',()=>{if(taskMet(G.f,'heart'))return doneTask();G.joyUntil=performance.now()+2600;say(pick(P('reH')));buzz()});
 $('#g-call').addEventListener('click',()=>{if(taskMet(G.f,'name'))return doneTask();G.joyUntil=performance.now()+2600;say(pick(P('reC')))});
 $('#g-pola').addEventListener('click',()=>{toast(t('polaSaved',{w:G.f.n}));say(t('polaSay'))});
-const sayBack=()=>{const v=$('#g-say').value.trim();if(!v)return;$('#g-say').value='';const a=P('reS').concat(kwPool(v));const f=G.f;
+const sayBack=()=>{const v=$('#g-say').value.trim();if(!v)return;memCapture(v,'sign');$('#g-say').value='';const a=P('reS').concat(kwPool(v));const f=G.f;
   if(taskMet(f,'say',v))return doneTask();
   if(!SMP){say(fill(pick(a)));return}say(t('excited'));
   ai(`一對一視訊簽售會，你只扮演其中一位粉絲「${f.n}」，你剛才對偶像說「${f.req}」，現在偶像回應你。請只寫這位粉絲聽完後的一句激動回應（1 則，用${P('ai')}）`,v,1,null).then(r=>{if(G.f!==f)return;say(r&&r.fans[0]?clean(r.fans[0].text,60):fill(pick(a)))})};
@@ -1224,7 +1312,7 @@ function postComments(i){const p=PL[i];if(!p)return;const id=p[0]+p[2];
   draw()}
 $('#f-post').addEventListener('click',e=>{const c=e.target.closest('.post[data-pi]');if(c)postComments(+c.dataset.pi)});
 
-function renderMe(){renderBinder();renderTier();
+function renderMe(){renderBinder();renderTier();renderMemBook();
   renderHead();const days=Math.floor((Date.now()-S.debut)/864e5)+1;
   $('#m-sub').textContent=t('meSub',{co:P('cos')[S.co][0],f:S.fan,tags:S.tags.length?' · '+S.tags.join(' / '):'',d:days});
   $('#m-st').innerHTML=[[fmt(S.subs),t('subs')],[S.lives,t('stLives')],[fmt(S.peak),t('stPeak')],[S.signs,t('stSigns')],[S.skill?S.skill.dance:0,t('stDance')],[S.wins||0,t('stWins')]].map(([v,k])=>`<div><b class="num">${v}</b><small>${k}</small></div>`).join('');
@@ -1424,6 +1512,57 @@ const kpb=$('#rg-kp');kpb.addEventListener('pointerdown',e=>{e.preventDefault();
 $('#rg-go').addEventListener('click',rgStart);$('#rg-x').addEventListener('click',rgClose);window.addEventListener('resize',()=>RG.fit&&RG.fit());
 
 ['#pr-flip','#g-flip','#c4-flip','#rg-flip'].forEach(id=>$(id).addEventListener('click',e=>{e.stopPropagation();if(id==='#pr-flip'&&S.mode!=='cam'){S.mode='cam';renderPrep()}flipCam()}));
+/* ===== 記憶槽（本機）＋ 每日娛樂圈微劇情 ===== */
+const dayNum=d=>{const[a,b,c]=String(d).split('-').map(Number);return Math.floor(new Date(a,b-1,c)/864e5)};
+const ago=d=>dayNum(today())-dayNum(d);
+const MM=()=>{const m=S.mem=S.mem||{};m.qa=m.qa||{};m.prom=m.prom||[];m.bond=m.bond||{};m.streak=m.streak||{n:0,last:''};const st=m.streak,td=today();if(st.last!==td){st.n=st.last&&ago(st.last)===1?st.n+1:1;st.last=td;save()}return m};
+const MOODRE=[['tired',/累|疲|沒睡|好睏|想睡|忙翻|tired|exhausted|疲れ|피곤/i],['sick',/感冒|生病|頭痛|不舒服|發燒|sick|風邪|아파/i],['sad',/難過|心情不好|低落|哭了|委屈|sad|悲し|슬퍼/i],['miss',/想你們|想念|好想|miss you|会いたい|보고 싶/i],['happy',/開心|快樂|幸福|好棒|超讚|happy|嬉し|행복/i],['excited',/期待|興奮|緊張|excited|楽しみ|설레/i]];
+const FOODS=['牛肉麵','珍珠奶茶','珍奶','拉麵','火鍋','炸雞','咖啡','奶茶','壽司','披薩','漢堡','沙拉','便當','泡麵','甜點','蛋糕','冰淇淋','炒飯','烤肉','韓式烤肉','辣炒年糕','部隊鍋','拌飯','炸醬麵','鹹酥雞','滷肉飯','小籠包','水餃','鬆餅','草莓','芒果','豆花','雞排','咖哩','義大利麵','麻辣燙','pizza','ramen','burger','sushi','coffee'];
+function memCapture(x,src){if(!x)return;const td=today();let hit=false;
+  for(const[k,re]of MOODRE)if(re.test(x)){MM().mood={v:k,d:td,src};hit=true;break}
+  let f=FOODS.find(w=>x.toLowerCase().includes(w.toLowerCase()));
+  if(!f){const m=x.match(/(?:吃了|吃|喝了)([一-龥]{2,5})/);if(m&&!/什麼|東西|完|飯了|不下|飽|晚餐|午餐|早餐/.test(m[1]))f=m[1]}
+  if(f){MM().food={v:f,d:td,src};hit=true}if(hit)save()}
+const PROMQ=[[/直播|live/i,'live'],[/新歌|專輯|song|album/i,'song'],[/台中|來.*簽售|城市|city|come to/i,'visit']];
+function memQA(q,a,who){MM().qa[q]={a,d:today(),who};let ty=null;for(const[re,k]of PROMQ)if(re.test(q)||(re.test(a)&&/一定|會|下次|明天|約定|promise|will/i.test(a))){ty=k;break}
+  if(ty||/約定|答應|下次|一定會|保證|promise|約束|약속/i.test(a)){if(/不會|不行|沒辦法|no\b/i.test(a)&&!/一定/.test(a))return save();MM().prom.unshift({t:a.slice(0,24),q,ty:ty||'misc',who,d:today(),done:0});MM().prom=MM().prom.slice(0,6);toast(t('promSaved'))}
+  memCapture(a,'qa');save()}
+function promDone(ty){const p=MM().prom.find(p=>!p.done&&p.ty===ty&&ago(p.d)>=0);if(p){p.done=today();save();return p}return null}
+const fresh=m=>m&&ago(m.d)<=6;
+const whenTx=d=>{const a=ago(d);return a<=0?t('wNow'):a===1?t('wYday'):t('wAgo')};
+const roleOf=n=>(CORE.find(c=>c[0]===n)||[0,'new'])[1];
+function recalls(){const R=[],L=P('rc')||CP.zh.rc,mf={tired:t('mTired'),sick:t('mSick'),sad:t('mSad'),miss:t('mMiss'),happy:t('mHappy'),excited:t('mExcited')};
+  if(fresh(MM().mood))R.push({_k:'mood',n:'阿珍媽媽粉',c:'mom',x:fill(pick(L['mood_'+MM().mood.v]||L.mood_tired)).replace('{when}',whenTx(MM().mood.d)).replace('{mood}',mf[MM().mood.v])});
+  if(fresh(MM().food)){const fn=pick(['Luna_站','剛入坑的小蔡','阿珍媽媽粉']);R.push({n:fn,c:roleOf(fn),x:fill(pick(L.food)).replace('{when}',whenTx(MM().food.d)).replace(/\{food\}/g,MM().food.v).replace(/\{eat\}/g,/咖啡|奶茶|珍奶|茶|coffee|可可|果汁/i.test(MM().food.v)?'喝':'吃')})}
+  const qa=Object.entries(MM().qa).filter(([q,v])=>fresh(v));if(qa.length){const[q,v]=pick(qa);R.push({n:v.who||'Alex_KR',c:roleOf(v.who),x:pick(L.qa).replace('{when}',whenTx(v.d)).replace('{a}',v.a.slice(0,16)).replace('{q}',q)})}
+  const pr=MM().prom.find(p=>!p.done&&ago(p.d)<=14);if(pr)R.push({n:pr.who||'剛入坑的小蔡',c:roleOf(pr.who),x:pick(L.prom).replace('{p}',pr.t)});
+  const pd=MM().prom.find(p=>p.done&&ago(p.done)<=1);if(pd)R.push({_k:'promDone',n:pd.who||'數據組小林',c:roleOf(pd.who||'數據組小林'),x:pick(L.promDone).replace('{p}',pd.t)});
+  if(MM().streak.n>=2)R.push({n:'數據組小林',c:'data',x:pick(L.streak).replace('{k}',MM().streak.n)});
+  if(MM().lastLive&&ago(MM().lastLive.d)>=1&&ago(MM().lastLive.d)<=3)R.push({n:'數據組小林',c:'data',x:pick(L.live).replace('{when}',whenTx(MM().lastLive.d)).replace('{p}',fmt(MM().lastLive.p))});
+  if(S.wins)R.push({n:'Luna_站',c:'site',x:pick(L.win).replace('{w}',S.wins)});
+  const pri=r=>/promDone|mood/.test(r._k)?0:1,rn=new Map(R.map(r=>[r,Math.random()]));return R.sort((a,b)=>pri(a)-pri(b)||rn.get(a)-rn.get(b))}
+const recallOne=()=>{const r=recalls();return r.length&&Math.random()<.75?r[0]:null};
+function renderMemBook(){const e=$('#m-mem');if(!e)return;const mf={tired:t('mTired'),sick:t('mSick'),sad:t('mSad'),miss:t('mMiss'),happy:t('mHappy'),excited:t('mExcited')};const rows=[];
+  rows.push([t('memStreak'),t('memStreakV',{k:MM().streak.n}),null]);
+  if(MM().mood)rows.push([t('memMood'),mf[MM().mood.v]+' · '+MM().mood.d,'mood']);
+  if(MM().food)rows.push([t('memFood'),MM().food.v+' · '+MM().food.d,'food']);
+  Object.entries(MM().qa).slice(-6).forEach(([q,v])=>rows.push([q,v.a,'qa:'+q]));
+  MM().prom.forEach((p,i)=>rows.push([t('memProm')+(p.done?' ✓':''),p.t,'p:'+i]));
+  e.innerHTML=rows.map(([k,v,id])=>`<div class="card memr"><div><small>${esc(k)}</small><b>${esc(v)}</b></div>${id?`<button class="ghost" data-forget="${esc(id)}">${t('forget')}</button>`:''}</div>`).join('')+`<p class="note">${t('memNote')}</p>`}
+$('#m-mem').addEventListener('click',e=>{const b=e.target.closest('[data-forget]');if(!b)return;const id=b.dataset.forget;if(id==='mood')delete MM().mood;else if(id==='food')delete MM().food;else if(id.startsWith('qa:'))delete MM().qa[id.slice(3)];else if(id.startsWith('p:'))MM().prom.splice(+id.slice(2),1);save();renderMemBook()});
+
+/* --- 每日微劇情 --- */
+function todayEvent(){const evs=P('events')||CP.zh.events;const h=dayNum(today())*7919+String(S.name).length*31;return evs[h%evs.length]}
+function renderEvent(){const e=$('#t-ev');if(!e)return;const ev=todayEvent(),done=S.ev&&S.ev.d===today();
+  e.innerHTML=`<div class="evh"><span>${t('evTag')}</span><small>${today()}</small></div><b>${esc(fill(ev.t))}</b><p>${esc(fill(ev.d))}</p>`+(done?`<div class="evd">${esc(t('evDone'))}：${esc(fill(ev.c[S.ev.c].o))}</div><small class="note">${t('evTomorrow')}</small>`:`<div class="evc">${ev.c.map((c,i)=>`<button class="ghost" data-c="${i}">${esc(fill(c.l))}</button>`).join('')}</div>`)}
+$('#t-ev').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const ev=todayEvent(),ci=+b.dataset.c,c=ev.c[ci];if(S.ev&&S.ev.d===today())return;
+  S.ev={d:today(),id:ev.id,c:ci};const head=fill(c.h||c.l);
+  if(c.post){const[w,r,x]=c.post;post(w,r,fill(x),c.pic&&typeof PICS!=='undefined'&&PICS.length?rnd(0,PICS.length-1):null)}if(c.hot){S.hot=S.hot.filter(y=>y!==fill(c.hot));S.hot.unshift(fill(c.hot));S.hot=S.hot.slice(0,4)}
+  if(c.prom){MM().prom.unshift({t:fill(c.prom),q:ev.t,ty:c.pty||'misc',who:c.post?c.post[0]:'剛入坑的小蔡',d:today(),done:0});MM().prom=MM().prom.slice(0,6)}
+  if(c.card)grant(c.card);feed(`<b>${esc(t('evTag'))}</b>：${esc(fill(ev.t))} → ${esc(fill(c.l))}`);save();
+  modal(`<div class="newsc"><small>${t('news')}</small><div class="hl">${esc(head)}</div><p>${esc(fill(c.o))}</p><span>${esc(t('newsFake'))} · ${today()}</span></div><div class="row" style="margin-top:12px;justify-content:center"><b style="color:var(--c)">${t('rgFans',{x:fmt(c.f*COS[S.co][1])})}</b></div><button class="btn" id="ev-ok" style="width:100%;margin-top:12px">${t('cool')}</button>`);
+  $('#ev-ok').onclick=()=>{closeM();addSubs(c.f);renderToday()};buzz()});
+
 ['#t-4c','#f-4c'].forEach(id=>$(id).addEventListener('click',open4c));
 applyLang();avaStyle($('#o-ava'));drawThumbs();
 if(S.name){$('#s-onb').classList.remove('on');$('#s-main').classList.add('on');renderHead();go('today')}
