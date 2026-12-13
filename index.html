@@ -329,6 +329,8 @@ nav .live span{position:absolute;top:-18px;left:50%;transform:translateX(-50%);w
 #dm{position:absolute;left:10px;right:80px;bottom:72px;height:36%;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;gap:3px;z-index:3;mask-image:linear-gradient(transparent,#000 22%)}
 #dm div{font-size:14px;line-height:1.35;width:fit-content;max-width:100%;animation:up .3s;text-shadow:0 1px 2px #0009}
 #dm b{font-weight:700;margin-right:5px}
+.ptag{display:inline-block;margin:4px 0 0;font-size:12px;color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff);border-radius:99px;padding:3px 10px}.ptag.scan{color:#999;background:#f3f3f5;animation:pulse 1.2s infinite}@keyframes pulse{50%{opacity:.5}}
+
 .vbadge{position:absolute;left:12px;top:calc(env(safe-area-inset-top) + 58px);z-index:6;background:#0008;color:#fff;font-size:11px;padding:4px 9px;border-radius:99px;pointer-events:none;backdrop-filter:blur(6px)}
 #g-self{position:relative}#g-self .vbadge{top:6px;left:6px;right:44px;font-size:10px;line-height:1.3;padding:3px 7px;border-radius:8px}#g-stage .vpop{top:58%}
 .vpop{position:absolute;left:50%;top:36%;z-index:7;transform:translate(-50%,-50%) scale(.4);opacity:0;pointer-events:none;text-align:center;color:#fff;text-shadow:0 2px 10px #0009}
@@ -542,6 +544,9 @@ visGot:['偵測到：{x}','Detected: {x}','認識：{x}','인식: {x}'],
 visSet:['鏡頭 AI 辨識（微笑、比心、揮手、比YA）','Camera AI (smile, heart, wave, V)','カメラAI認識（笑顔・ハート・手振り・ピース）','카메라 AI 인식 (미소·하트·손인사·브이)'],
 visOnB:['已開啟・只在手機上運算','On · runs only on this phone','オン・端末内のみで処理','켜짐 · 휴대폰에서만 처리'],visOffB:['已關閉','Off','オフ','꺼짐'],
 fVis:['<b>直播</b>：粉絲接住了你的 {x}','<b>Live</b>: fans caught your {x}','<b>配信</b>：ファンがあなたの{x}を受け取った','<b>라이브</b>: 팬들이 당신의 {x}을(를) 받았어요'],
+ptSaw:['🔎 粉絲看到了：{x}','🔎 Fans spotted: {x}','🔎 ファンが見つけた：{x}','🔎 팬들이 발견: {x}'],
+ptScan:['🔎 粉絲正在看你的照片…','🔎 Fans are looking at your photo…','🔎 ファンが写真をチェック中…','🔎 팬들이 사진 보는 중…'],
+ptHot:['#{n}曬{x}#','#{n}Shares{x}#','#{n}の{x}写真#','#{n}{x}인증#'],
 goLive:['開始直播','Go live','配信開始','방송 시작'],
 signT:['視訊簽售會','Video fansign','ビデオサイン会','영상통화 팬사인회'],signD:['新專輯發行中，抽中的粉絲正在排隊等你。','New album out: the lucky winners are lining up.','新アルバム発売中。当選したファンが待っています。','새 앨범 발매 중! 당첨된 팬들이 기다려요.'],start:['開始','Start','開始','시작'],
 hotT:['即時熱搜','Trending now','トレンド','실시간 검색어'],forum:['粉絲論壇','Fan forum','ファン掲示板','팬 커뮤니티'],
@@ -692,6 +697,8 @@ moodc:[['😴 好累','今天好累…'],['🤒 不舒服','有點不舒服，']
 vis:{smile:['笑了！！！我被殺了','這個笑容我可以看一整天','嘴角上揚的那一刻我心臟停了','截圖了！笑起來太犯規','微笑殺手上線'],v:['比YA好可愛！！','✌️ 我也比YA','✌️✌️✌️','這個YA我要做成頭像','比YA的手好好看'],heart:['比心了！！！我要暈倒','接住了接住了💗','心臟被射中','🫶 比心給你','這個比心是給我的對吧'],bigheart:['大愛心！！！全場尖叫','雙手大愛心犯規','💗💗💗 接住你的大愛心','愛心收到！我們也愛你'],wave:['在跟我們揮手嗎！！嗨嗨','我也在揮手👋','嗨嗨嗨看到了！','揮手好可愛','從台灣跟你揮手～'],thumb:['被按讚了！','👍 讚回去','老師說好！','被誇了好開心'],love:['這手勢是我愛你嗎！！','🤟 收到','我也愛你🤟'],wow:['嘴巴張好大笑死','驚訝的表情好可愛','怎麼了怎麼了？？'],wink:['眨眼了！！救命','這個 wink 我死了','單眼放電成功'],away:['人呢？？','畫面空了～去哪了','等你回來喔','是去拿水嗎'],back:['回來了！！','歡迎回來～','終於回來了好想你'],dark:['有點暗看不太清楚～開個燈吧','燈光再亮一點就完美了','好暗！是要講鬼故事嗎'],bright:['今天光線好好，皮膚在發光','打光好美像在拍畫報','好亮好亮，像天使'],color:['今天的{c}色系好適合你','{c}色背景好好看','{c}色氛圍感拉滿','整個畫面{c}色調好有質感'],cn:{red:'紅',warm:'暖黃',green:'綠',blue:'藍',purple:'紫',pink:'粉'}},
 visL:{smile:'微笑',v:'比YA',heart:'比心',bigheart:'大愛心',wave:'揮手',thumb:'按讚',love:'我愛你手勢',wow:'驚訝',wink:'眨眼'},
 vsg:{smile:['你笑了！！我要記住這一刻'],v:['你比YA了！我也比✌️'],wave:['你在跟我揮手！！嗨嗨'],wow:['怎麼了？我說錯什麼了嗎哈哈'],wink:['你剛剛眨眼了？？我暈了'],thumb:['被你按讚了！！'],love:['🤟 我也愛你！！']},
+pp:{cat:['是貓咪！！！我先跪','貓貓好可愛，跟主人一樣','請問貓咪叫什麼名字？','貓派偶像我愛了','可以多拍一點貓咪嗎'],dog:['狗狗好可愛！！','是狗勾！尾巴有沒有一直搖','狗狗叫什麼名字？','跟狗狗合照好溫馨','狗狗跟你好像哈哈'],pet:['小動物好可愛！','是新家人嗎？','好療癒的照片','牠看起來好喜歡你'],coffee:['今天也喝咖啡嗎？少喝一點喔','是哪家的？我也要去喝','同款飲料買起來','咖啡因續命的偶像好真實','拿飲料的樣子好有氛圍'],dessert:['看起來好好吃！！','甜點跟你一樣甜','是哪家店？求店名','吃完甜點要記得運動哈哈','我也想吃一口'],food:['看起來好好吃！有好好吃飯我就放心了','是哪家店？我要去朝聖','看起來好好吃，我餓了','吃這麼好，羨慕','多吃一點！'],beach:['是海邊！！好想一起去','海好藍，跟你好配','去哪裡玩了？','海邊的風很舒服吧','這張可以當桌布'],nature:['風景好美，是去哪裡？','出去走走真好，有好好休息','空氣看起來好清新','好療癒的風景照'],flower:['花好漂亮！但你更漂亮','是誰送的花？','花跟你都好美','春天的氣息～'],toy:['這個公仔好可愛！','是新收藏嗎？','我也有同款！','求購買連結','你的收藏品味好好'],travel:['要去哪裡？一路平安','出發了嗎！注意安全','旅行愉快！要多拍照','好羨慕可以出去玩'],study:['在讀書嗎？好認真','在看什麼書？求推薦','認真的樣子最好看','我也要一起努力'],music:['在練歌嗎！好期待','是新歌嗎？？','樂器好帥！','練習辛苦了，期待舞台'],city:['夜景好美！','是哪個城市？','街景好有氛圍','這張好有電影感'],fashion:['今天的穿搭好好看！','衣服是哪個牌子？求連結','時尚感拉滿','同款買起來'],selfie:['自拍！！！神顏','今天的妝好好看','這張我要設成桌布','每一張自拍都是神圖','我暈了']},
+ptn:{cat:'貓咪',dog:'狗狗',pet:'小動物',coffee:'飲料',dessert:'甜點',food:'美食',beach:'海邊',nature:'風景',flower:'花',toy:'公仔',travel:'旅行',study:'書本',music:'樂器',city:'街景',fashion:'穿搭',selfie:'自拍'},
 likes:'{a} 個讚 · {b} 則留言',defFan:'星光',ai:'繁體中文（台灣用語）'
 },
 en:{
@@ -789,6 +796,8 @@ moodc:[['😴 Tired','So tired today…'],['🤒 Sick','Feeling a bit sick, '],[
 vis:{smile:['That smile!! I’m done','I could watch this smile all day','My heart stopped when you smiled','Screenshotted! Illegal smile','Smile killer is online'],v:['V sign so cute!!','✌️ back at you','✌️✌️✌️','Making this V my profile pic','Your hands are so pretty'],heart:['A finger heart!!! I’m fainting','Caught it caught it 💗','Shot right in the heart','🫶 heart back to you','That heart was for me right'],bigheart:['A BIG heart!!! everyone screaming','Two-hand heart is illegal','💗💗💗 caught your big heart','Heart received! We love you too'],wave:['Are you waving at us!! hiii','Waving back 👋','Hi hi hi I see you!','The wave is so cute','Waving from far away~'],thumb:['Got a thumbs up!','👍 right back','Teacher approves!','Being praised makes me so happy'],love:['Is that an I-love-you sign!!','🤟 received','Love you too 🤟'],wow:['Your mouth is wide open lol','Your surprised face is so cute','What happened??'],wink:['A WINK!! help','That wink killed me','One-eye charm attack success'],away:['Where did you go??','Empty screen~','We’ll wait for you','Getting some water?'],back:['You’re back!!','Welcome back~','Finally! Missed you'],dark:['It’s a bit dark~ turn on a light','A little brighter and it’d be perfect','So dark! Ghost story time?'],bright:['The lighting is so good today, your skin is glowing','Lighting looks like a photoshoot','So bright, like an angel'],color:['The {c} tones suit you today','Love the {c} background','The {c} vibe is perfect','Everything’s {c} and so aesthetic'],cn:{red:'red',warm:'warm yellow',green:'green',blue:'blue',purple:'purple',pink:'pink'}},
 visL:{smile:'Smile',v:'V sign',heart:'Finger heart',bigheart:'Big heart',wave:'Wave',thumb:'Thumbs up',love:'I love you',wow:'Surprised',wink:'Wink'},
 vsg:{smile:['You smiled!! I’ll remember this forever'],v:['You did a V! ✌️ me too'],wave:['You’re waving at me!! hiii'],wow:['What happened? Did I say something weird haha'],wink:['Did you just wink?? I’m dizzy'],thumb:['You gave me a thumbs up!!'],love:['🤟 I love you too!!']},
+pp:{cat:['A KITTY!!! I’m on my knees','The cat is as cute as you','What’s the cat’s name?','A cat-person idol, I love it','More cat pics please'],dog:['The puppy is so cute!!','A doggo! Is the tail wagging?','What’s the dog’s name?','You and your dog look so sweet','The dog looks like you lol'],pet:['So cute!','New family member?','Such a healing photo','It clearly loves you'],coffee:['Coffee again today? Don’t drink too much','Where’s it from? I want one','Buying the same drink','Caffeine-powered idol, so relatable','Holding a drink is such a vibe'],dessert:['That looks so good!!','Dessert as sweet as you','Which shop? Tell us!','Remember to work out after lol','I want a bite too'],food:['Looks delicious! Glad you’re eating well','Which restaurant? Pilgrimage time','Now I’m hungry','Eating so well, jealous','Eat more!'],beach:['The beach!! Take me with you','The sea is so blue, suits you','Where did you go?','The sea breeze must feel nice','Wallpaper material'],nature:['Beautiful view, where is this?','Glad you’re getting some rest outside','The air looks so fresh','Such a healing view'],flower:['Pretty flowers! But you’re prettier','Who gave you the flowers?','You and the flowers are both lovely','Spring vibes~'],toy:['That figure is so cute!','New collection item?','I have the same one!','Link please','Your collection taste is great'],travel:['Where are you headed? Safe travels','Leaving already? Stay safe','Have a great trip! Take lots of pics','So jealous you get to travel'],study:['Studying? So diligent','What are you reading? Recommend it','You look best when focused','I’ll work hard too'],music:['Practicing? Can’t wait','Is it a new song??','That instrument is so cool!','Thanks for practicing hard, can’t wait for the stage'],city:['Gorgeous night view!','Which city is this?','The street vibe is amazing','This looks like a movie'],fashion:['Love today’s outfit!','What brand is that? Link please','Fashion icon','Buying the same one'],selfie:['SELFIE!!! visual king/queen','Your makeup today is so pretty','Setting this as my wallpaper','Every selfie is a god shot','I’m dizzy']},
+ptn:{cat:'a cat',dog:'a dog',pet:'a pet',coffee:'a drink',dessert:'dessert',food:'food',beach:'the beach',nature:'scenery',flower:'flowers',toy:'a figure',travel:'travel',study:'books',music:'instruments',city:'the city',fashion:'an outfit',selfie:'a selfie'},
 likes:'{a} likes · {b} comments',defFan:'Starlight',ai:'英文'
 },
 ja:{
@@ -886,6 +895,8 @@ moodc:[['😴 疲れた','今日は疲れた…'],['🤒 体調不良','ちょ�
 vis:{smile:['笑った！！やられた','この笑顔なら一日中見てられる','口角が上がった瞬間、心臓止まった','スクショした！笑顔が反則','スマイルキラー降臨'],v:['ピース可愛い！！','✌️ 私もピース','✌️✌️✌️','このピースをアイコンにする','手がきれい'],heart:['指ハート！！！倒れる','受け取った受け取った💗','心臓撃ち抜かれた','🫶 ハート返し','今のハート私にだよね'],bigheart:['大きいハート！！！全員絶叫','両手ハートは反則','💗💗💗 大きいハート受け取った','ハート届いた！私たちも大好き'],wave:['手振ってくれてる！！やっほー','私も手振ってる👋','見えてるよー！','手振り可愛い','遠くから手振ってます～'],thumb:['いいねされた！','👍 お返し','先生のお墨付き！','褒められて嬉しい'],love:['今のアイラブユーサイン！！','🤟 受け取りました','私も大好き🤟'],wow:['口あいてて笑った','驚いた顔かわいい','どうしたの？？'],wink:['ウインク！！無理','今のウインクでやられた','片目ビーム成功'],away:['どこ行ったの？？','画面が空っぽ～','待ってるね','お水取りに行った？'],back:['戻ってきた！！','おかえり～','やっと戻った、会いたかった'],dark:['ちょっと暗いかも～電気つけて','もう少し明るいと完璧','暗い！怪談はじまる？'],bright:['今日の光きれい、肌が輝いてる','グラビア撮影みたいな照明','明るくて天使みたい'],color:['今日の{c}系がよく似合う','{c}色の背景すてき','{c}の雰囲気が最高','画面全体が{c}でエモい'],cn:{red:'赤',warm:'暖色',green:'緑',blue:'青',purple:'紫',pink:'ピンク'}},
 visL:{smile:'笑顔',v:'ピース',heart:'指ハート',bigheart:'大きいハート',wave:'手を振る',thumb:'いいね',love:'アイラブユー',wow:'びっくり',wink:'ウインク'},
 vsg:{smile:['笑ってくれた！！この瞬間一生忘れない'],v:['ピースしてくれた！私も✌️'],wave:['手振ってくれてる！！やっほー'],wow:['どうしたの？変なこと言った？笑'],wink:['今ウインクした？？くらくらする'],thumb:['いいねしてもらえた！！'],love:['🤟 私も大好き！！']},
+pp:{cat:['猫ちゃん！！！ひれ伏す','猫ちゃんも飼い主に似てかわいい','猫ちゃんの名前は？','猫派の推し、最高','猫ちゃんの写真もっと見たい'],dog:['わんちゃんかわいい！！','わんこ！しっぽ振ってる？','わんちゃんの名前は？','わんちゃんとのツーショット癒される','わんちゃん、あなたに似てる笑'],pet:['かわいい！','新しい家族？','癒される写真','すごくなついてるね'],coffee:['今日もコーヒー？飲みすぎ注意','どこの？私も飲みたい','同じドリンク買う','カフェインで生きてる推し、リアル','ドリンク持ってる姿がエモい'],dessert:['おいしそう！！','スイーツもあなたも甘い','どこのお店？教えて','食べたら運動ね笑','一口ほしい'],food:['おいしそう！ちゃんと食べてて安心','どこのお店？聖地巡礼する','お腹すいてきた','いいもの食べてて羨ましい','いっぱい食べてね！'],beach:['海！！一緒に行きたい','海が青くて似合う','どこに行ったの？','海風気持ちよさそう','待ち受けにする'],nature:['景色きれい、どこ？','ちゃんと休めててよかった','空気がおいしそう','癒しの風景'],flower:['お花きれい！でもあなたの方がきれい','誰からのお花？','お花もあなたも美しい','春の気配～'],toy:['そのフィギュアかわいい！','新しいコレクション？','私も同じの持ってる！','どこで買えるの？','コレクションのセンスいい'],travel:['どこ行くの？気をつけてね','もう出発？安全第一で','いい旅を！写真いっぱい撮ってね','旅行うらやましい'],study:['勉強中？えらい','何読んでるの？おすすめ教えて','真剣な顔が一番かっこいい','私も頑張る'],music:['歌の練習？楽しみ','新曲なの？？','楽器かっこいい！','練習お疲れさま、ステージ楽しみ'],city:['夜景きれい！','どこの街？','街の雰囲気すてき','映画みたい'],fashion:['今日のコーデ最高！','どこのブランド？教えて','おしゃれすぎる','同じの買う'],selfie:['自撮り！！！神ビジュ','今日のメイクかわいい','待ち受けにする','自撮り全部神','くらくらする']},
+ptn:{cat:'猫ちゃん',dog:'わんちゃん',pet:'動物',coffee:'ドリンク',dessert:'スイーツ',food:'ごはん',beach:'海',nature:'景色',flower:'お花',toy:'フィギュア',travel:'旅行',study:'本',music:'楽器',city:'街並み',fashion:'コーデ',selfie:'自撮り'},
 likes:'いいね {a} · コメント {b}',defFan:'スターライト',ai:'日文'
 },
 ko:{
@@ -983,6 +994,8 @@ moodc:[['😴 피곤','오늘 너무 피곤해…'],['🤒 아파','좀 아파�
 vis:{smile:['웃었다!!! 심장 멎음','이 미소 하루 종일 볼 수 있어','입꼬리 올라가는 순간 기절','캡처했어! 미소 반칙','미소 킬러 등장'],v:['브이 너무 귀여워!!','✌️ 나도 브이','✌️✌️✌️','이 브이 프사로 할래','손 너무 예쁘다'],heart:['손하트!!! 쓰러짐','받았다 받았다💗','심장 저격당함','🫶 하트 돌려줄게','지금 하트 나한테 준 거 맞지'],bigheart:['큰 하트!!! 다들 비명','두 손 하트 반칙','💗💗💗 큰 하트 받았어','하트 도착! 우리도 사랑해'],wave:['우리한테 손 흔드는 거야!! 안녕','나도 손 흔드는 중👋','보여요 보여요!','손 흔드는 거 귀여워','멀리서 손 흔들어요~'],thumb:['따봉 받았다!','👍 나도 따봉','선생님 인정!','칭찬받아서 행복해'],love:['방금 사랑해 사인이지!!','🤟 잘 받았어요','나도 사랑해🤟'],wow:['입 크게 벌린 거 웃겨','놀란 표정 귀여워','왜 왜 무슨 일이야??'],wink:['윙크!!! 살려줘','이 윙크에 죽었다','한쪽 눈 공격 성공'],away:['어디 갔어??','화면 비었어~','기다릴게요','물 가지러 갔나?'],back:['돌아왔다!!','어서 와~','드디어 왔다 보고 싶었어'],dark:['좀 어두워요~ 불 켜 줘요','조금만 더 밝으면 완벽','어두워! 무서운 얘기 하는 거야?'],bright:['오늘 조명 너무 좋다, 피부 빛나','화보 찍는 것 같은 조명','너무 밝아 천사 같아'],color:['오늘 {c} 톤 너무 잘 어울려','{c} 배경 예쁘다','{c} 분위기 최고','화면 전체가 {c}라 감성 미쳤다'],cn:{red:'빨간',warm:'따뜻한 노란',green:'초록',blue:'파란',purple:'보라',pink:'핑크'}},
 visL:{smile:'미소',v:'브이',heart:'손하트',bigheart:'큰 하트',wave:'손 흔들기',thumb:'따봉',love:'사랑해',wow:'놀람',wink:'윙크'},
 vsg:{smile:['웃었다!! 이 순간 평생 기억할게'],v:['브이 해 줬다! 나도 ✌️'],wave:['나한테 손 흔들어 줬어!! 안녕'],wow:['왜요? 내가 이상한 말 했나 ㅋㅋ'],wink:['방금 윙크했어?? 어지러워'],thumb:['따봉 받았다!!'],love:['🤟 나도 사랑해!!']},
+pp:{cat:['고양이다!!! 무릎 꿇음','고양이도 주인 닮아서 귀여워','고양이 이름이 뭐예요?','고양이파 최애 최고','고양이 사진 더 올려 주세요'],dog:['강아지 너무 귀여워!!','댕댕이다! 꼬리 흔들고 있어요?','강아지 이름이 뭐예요?','강아지랑 투샷 너무 힐링','강아지가 당신 닮았어 ㅋㅋ'],pet:['너무 귀여워!','새 가족이에요?','힐링 사진','엄청 좋아하는 것 같아요'],coffee:['오늘도 커피? 너무 많이 마시지 마요','어디 거예요? 나도 마실래','같은 음료 사러 감','카페인으로 버티는 최애 현실적','음료 든 모습 감성 미쳤다'],dessert:['너무 맛있어 보여!!','디저트도 당신도 달달해','어느 가게예요? 알려 줘요','먹고 운동하기 ㅋㅋ','나도 한 입만'],food:['맛있어 보여! 밥 잘 챙겨 먹어서 다행','어느 식당이에요? 성지순례 갈래','배고파졌어','잘 먹고 다녀서 부러워','많이 먹어요!'],beach:['바다다!! 같이 가고 싶어','바다가 파래서 잘 어울려','어디 놀러 갔어요?','바닷바람 시원하겠다','배경화면 저장'],nature:['풍경 예쁘다, 어디예요?','잘 쉬고 있어서 다행','공기가 맑아 보여','힐링되는 풍경'],flower:['꽃 예쁘다! 근데 당신이 더 예뻐','누가 준 꽃이에요?','꽃도 당신도 아름다워','봄 느낌~'],toy:['그 피규어 귀여워!','새 컬렉션이에요?','나도 같은 거 있어!','구매 링크 주세요','수집 취향 좋다'],travel:['어디 가요? 조심히 다녀와요','벌써 출발? 안전 제일','즐거운 여행! 사진 많이 찍어요','여행 부럽다'],study:['공부 중? 대단해','무슨 책 읽어요? 추천해 줘요','집중하는 모습이 제일 멋있어','나도 열심히 할게'],music:['노래 연습? 기대된다','신곡이에요??','악기 멋있어!','연습 고생했어요, 무대 기대'],city:['야경 예쁘다!','어느 도시예요?','거리 분위기 최고','영화 같아'],fashion:['오늘 코디 최고!','어디 브랜드예요? 링크 주세요','패션 센스 미쳤다','똑같은 거 살래'],selfie:['셀카!!! 비주얼 미쳤다','오늘 메이크업 예뻐요','배경화면 할게요','셀카마다 레전드','어지러워']},
+ptn:{cat:'고양이',dog:'강아지',pet:'동물',coffee:'음료',dessert:'디저트',food:'음식',beach:'바다',nature:'풍경',flower:'꽃',toy:'피규어',travel:'여행',study:'책',music:'악기',city:'거리',fashion:'코디',selfie:'셀카'},
 likes:'좋아요 {a} · 댓글 {b}',defFan:'스타라이트',ai:'韓文'
 }};
 const INTL=['사랑해요!!','오늘도 수고했어요','진짜 너무 예뻐요','Notice me pls!!','Come to Bangkok please!!','I love you so much!!','You look amazing today','かわいい！','大好き！','รักนะ!!','น่ารักมากกก','สู้ๆ นะคะ','Love from Thailand','好想你！！','台灣粉報到！'];
@@ -1050,16 +1063,9 @@ async function attachVideo(v){v.classList.remove('on');v.srcObject=null;v.remove
   if((S.mode==='clip'||S.mode==='cam')&&VID){v.src=VID;v.classList.add('on');v.play().catch(()=>{});return true}return false}
 
 /* AI fans */
-let SMP=null,IMGOK=false;
-(async()=>{try{if(window.claude&&claude.use){SMP=await claude.use('sample');if(SMP){try{IMGOK=!!(await SMP.limits()).images}catch(e){}}}}catch(e){SMP=null}})();
-const d2b=d=>{const[h,b]=d.split(',');const m=(h.match(/:(.*?);/)||[,'image/jpeg'])[1];const s=atob(b);const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new Blob([u],{type:m})};
-function aiPrompt(ctx,text,n,img,core){const main=P('ai'),others=['繁體中文','英文','泰文','韓文','日文'].filter(x=>!main.startsWith(x)).join('、');
-return `你在偶像模擬遊戲「一日巨星」裡扮演粉絲群。偶像藝名「${S.name}」，粉絲名「${S.fan}」。
-情境：${ctx}
-偶像說：「${text}」${img?'\n附上一張圖片：請仔細看圖，留言要具體提到圖中看得到的內容（人物表情、穿搭、髮型、物品、食物、場景、顏色等）。':''}
-請產生 ${n} 則不同粉絲的留言，每則都要具體回應偶像說的內容${img?'或圖片':''}，像真實的國際追星族：熱情、口語。粉絲來自很多國家：約一半用${main}，其餘分別用${others}寫${n>=4?'（每種語言至少一則）':''}，用該語言道地的追星口吻，暱稱符合各自的國家。每則 4 到 30 字。${core?`另外產生 2 則核心大粉的長留言，用${main}寫，role 只能填 site、data、mom 其中之一（site 是站姐、data 是數據組、mom 是媽媽粉），每則 30 到 60 字，也要具體回應內容。`:''}
-內容友善溫暖，不曖昧露骨，不攻擊任何人。只輸出 JSON：{"fans":[{"name":"暱稱","text":"留言"}]${core?',"core":[{"name":"暱稱","role":"site","text":"留言"}]':''}}`}
-async function ai(ctx,text,n,blob,core=false){if(!SMP)return null;try{const o={modelTier:'quick'};if(blob&&IMGOK)o.images=[blob];const v=await SMP.json(aiPrompt(ctx,text,n,!!(blob&&IMGOK),core),o);return v&&Array.isArray(v.fans)?v:null}catch(e){if(e&&e.code==='not_granted')SMP=null;return null}}
+/* 粉絲 AI 生成：已移除 Claude 額度版本。ai() 保留為「端側 LLM」插槽，目前一律回傳 null，全部走本機語料 */
+const SMP=null;
+async function ai(){return null}
 const clean=(s,m)=>String(s||'').replace(/\s+/g,' ').slice(0,m);
 const coreText=k=>k==='intl'?'언니 오늘도 수고했어요!! I love you from Korea ♡':fill(P('core')[k]||CP.zh.core[k]);
 
@@ -1171,7 +1177,6 @@ $('#o-go').addEventListener('click',()=>{
   feed(t('fManager'));hot('debut');feed(t('fHot',{h:esc(S.hot[0])}));
   PICS.slice(1).forEach((p,i)=>post(pick(['Starlight_01','Luna_站','Moonbeam']),'site',pick(P('siteCap')),i+1));
   post('Luna_站','site',P('siteDebut'),0);
-  ai('粉絲論壇裡的站姐拿到偶像剛出道的宣傳照，要發一則「神圖」修圖貼文，文案要具體描述照片中偶像的樣子',n,2,d2b(PICS[0]),true).then(v=>{if(!v)return;const c=(v.core||[])[0]||v.fans[0];const p=S.posts.find(p=>p[3]===0);if(c&&p){p[2]=clean(c.text,90);save()}});
   setTimeout(()=>{F.className='';enterMain()},4200);
 });
 
@@ -1203,11 +1208,13 @@ $('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)g
 $('#b-tpl').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('#b-txt').value=b.dataset.x;$('#b-txt').focus()}});
 $$('.seg button').forEach(b=>b.addEventListener('click',()=>{$$('.seg button').forEach(x=>x.classList.toggle('on',x===b));const q=b.dataset.s==='qs';$('#b-chat').hidden=q;$('#b-qs').hidden=!q;$('#b-in').hidden=q;if(q)renderQs()}));
 let pendImg='';
-$('#b-file').addEventListener('change',e=>{const f=e.target.files[0];if(f)resize(f,d=>{pendImg=d;toast(t('photoAtt'));$('#b-txt').focus()});e.target.value=''});
+let pendTags=null;
+$('#b-file').addEventListener('change',e=>{const f=e.target.files[0];if(f)resize(f,d=>{pendImg=d;pendTags=photoTags(d);toast(t('photoAtt'));$('#b-txt').focus()});e.target.value=''});
 function kwPool(txt){let a=[];for(const[r,x]of P('kw'))if(r.test(txt))a=a.concat(x);return a}
 const SUF=['','','！','！！','～','♡','🥹','😭','✨'];
-function fanLine(txt,img){
+function fanLine(txt,img,tags){
   if(Math.random()<.28)return pick(INTL);
+  if(tags&&tags.length&&Math.random()<.62){const l=ptLine(Math.random()<.65?tags[0]:pick(tags));if(l)return l+pick(SUF)}
   if(img&&(!txt||Math.random()<.5))return pick(P('photo'))+pick(SUF);
   const k=txt?kwPool(txt):[];if(k.length&&Math.random()<.6)return fill(pick(k))+pick(SUF);
   return fill(pick(P('gen')))+pick(SUF);
@@ -1219,7 +1226,7 @@ function askReply(name,orig,done){modal(`<h3>${esc(t('replyTo',{w:name}))}</h3><
 const thr=r=>(r||[]).map(y=>`<div class="th${y.me?' me':''}"><b>${esc(y.me?S.name:y.n)}</b>：${esc(y.x)}</div>`).join('');
 function sendBubble(){
   const txt=$('#b-txt').value.trim();if(!txt&&!pendImg)return;
-  const img=pendImg;pendImg='';$('#b-txt').value='';memCapture(txt,'bubble');
+  const img=pendImg,tgP=img?(pendTags||photoTags(img)):null;pendImg='';pendTags=null;$('#b-txt').value='';memCapture(txt,'bubble');const tg={v:[]};
   const w=document.createElement('div');
   w.innerHTML=`<div class="msg">${esc(txt)}${img?`<img src="${img}" alt="${t('youSent')}">`:''}</div><div class="rd">${t('read')} <span class="num">0</span></div><div class="rp"><button class="h">${t('incoming')}</button><div class="ls"></div><small class="note tip">${t('tapReply')}</small></div>`;
   $('#b-chat').appendChild(w);const box=$('#b-chat');box.scrollTop=1e6;
@@ -1233,8 +1240,7 @@ function sendBubble(){
     askReply(y.n,y.x,v=>{(y.r=y.r||[]).push({me:1,x:v});draw();toast(t('replied',{w:y.n}));buzz();addSubs(rnd(40,160));fanReact(y.n,y.x,v,re=>{y.r.push({n:y.n,x:re});draw()})})});
   const key=img?'b'+Date.now():null;
   const AQ=[],CQ=[];
-  ai('偶像在付費私信訂閱聊天室（星泡）發了一則訊息給所有訂閱粉絲',txt||'（只傳了一張照片，沒有文字）',14,img?d2b(img):null,true).then(v=>{if(!v)return;v.fans.forEach(f=>AQ.push({n:clean(f.name,14)||pick(FANS),x:clean(f.text,60)}));(v.core||[]).forEach(c=>CQ.push({n:clean(c.name,14)||'Luna_站',x:clean(c.text,90),c:ROLES[c.role]?c.role:'site'}));const st=(v.core||[]).find(c=>c.role==='site');if(img&&st){const p=S.posts.find(p=>p[3]===key);if(p){p[0]=clean(st.name,14)||p[0];p[2]=clean(st.text,90);save()}}});
-  const add=k=>{for(let i=0;i<k&&total<target;i++){all.push(AQ.length?AQ.shift():{n:pick(FANS),x:fanLine(txt,img)});total++;if(all.length>CAP)all.shift()}draw();if(!open)box.scrollTop=1e6};
+  const add=k=>{for(let i=0;i<k&&total<target;i++){all.push(AQ.length?AQ.shift():{n:pick(FANS),x:fanLine(txt,img,tg.v)});total++;if(all.length>CAP)all.shift()}draw();if(!open)box.scrollTop=1e6};
   const core=()=>{const c=CQ.length?CQ.shift():(recallOne()||(x=>({n:x[0],x:coreText(x[1]),c:x[1]}))(pick(CORE)));all.push(c);total++;draw()};
   setTimeout(()=>{add(1);buzz()},700);setTimeout(()=>add(2),1300);setTimeout(()=>add(3),2000);
   const base=Math.max(1200,S.subs);
@@ -1246,7 +1252,13 @@ function sendBubble(){
   addSubs(rnd(120,420)+(img?200:0));ach('bub');dropR();S.done[2]=1;
   feed(t('fBubble',{w:esc(pick(FANS)),t:esc(fanLine(txt,img))}));
   if(Math.random()<.5)hot('bubble');
-  if(img){TMPIMG[key]=img;post('Luna_站','site',fill(P('siteBubble')),key)}
+  if(img){TMPIMG[key]=img;post('Luna_站','site',fill(P('siteBubble')),key);
+    const msg=w.querySelector('.msg');msg.insertAdjacentHTML('afterend',`<div class="ptag scan">${esc(t('ptScan'))}</div>`);const pe=w.querySelector('.ptag');
+    tgP.then(v=>{tg.v=v||[];if(!tg.v.length){pe.remove();return}pe.classList.remove('scan');pe.textContent=t('ptSaw',{x:tg.v.map(ptName).join('・')});
+      const k0=tg.v[0];for(let i=0;i<2;i++){const l=ptLine(pick(tg.v));if(l)AQ.push({n:pick(FANS),x:l+pick(SUF)})}
+      const sl=ptLine(k0);if(sl){CQ.push({n:'Luna_站',x:sl,c:'site'});const p=S.posts.find(p=>p[3]===key);if(p)p[2]=fill(P('siteBubble'))+' #'+ptName(k0)}
+      if(['coffee','dessert','food'].includes(k0)&&!(MM().food&&MM().food.d===today()&&MM().food.src==='bubble'))MM().food={v:ptName(k0),d:today(),src:'photo'};
+      const hx=fill(t('ptHot',{x:ptName(k0)})).replace(/\s+/g,'');S.hot=S.hot.filter(y=>y!==hx);S.hot.unshift(hx);S.hot=S.hot.slice(0,4);save()})}
 }
 $('#b-send').addEventListener('click',sendBubble);
 $('#b-txt').addEventListener('keydown',e=>{if(e.key==='Enter')sendBubble()});
@@ -1263,7 +1275,6 @@ $('#b-qs').addEventListener('click',e=>{const b=e.target.closest('button[data-i]
   $('#qc1').onclick=()=>{const a=$('#qa').value.trim();if(!a)return;x.ans=a;memQA(x.q,a,x.who);S.qAns=(S.qAns||0)+1;closeM();renderQs();checkKPI();buzz();toast(t('screaming',{w:x.who}));addSubs(rnd(300,900));
     fanReact(x.who,x.q,a,re=>{x.re=re;if(!$('#b-qs').hidden)renderQs()});
     const stamp=Date.now();post(x.who,'flip',t('postFlip',{n:S.name,q:x.q,a}),null);S.posts[0][4]=stamp;
-    ai(`粉絲「${x.who}」在提問箱問偶像「${x.q}」，偶像翻牌回答了。請只寫這位粉絲在論壇發的炫耀貼文（1 則，20 到 50 字，用${P('ai')}），要具體提到偶像的回答`,a,1,null).then(r=>{const p=S.posts.find(p=>p[4]===stamp);if(r&&r.fans[0]&&p){p[2]=clean(r.fans[0].text,90);save()}});
     feed(t('fFlip',{q:esc(x.q)}));if(Math.random()<.6)hot('flip')}});
 
 /* prep & live */
@@ -1340,7 +1351,6 @@ function runLive(){
     if(L.t%4===0&&L.rank>1){L.rank=Math.max(1,L.rank-rnd(0,3));rankText();if(L.rank===1&&!L.r1){L.r1=1;dm('',t('rank1'),'sys');buzz()}}
     if(L.t%16===0&&!$('#qc').classList.contains('on'))askQ();
     if(L.t%9===4)gift();
-    if(L.t%25===6&&S.mode!=='radio')aiLive(`偶像正在開直播（${skinName()}風格），沒有說話，請根據附圖中偶像當下的樣子、表情、穿著和背景留言`,'（正看著鏡頭微笑）',6);
     if(S.skin==='tt'&&L.pk<100){L.pk=Math.min(100,L.pk+(Math.random()-.25)*4);const m=$('#pk-me');if(m)m.style.width=Math.max(20,Math.min(90,L.pk))+'%';if(L.pk>=88&&!L.pkw){L.pkw=1;dm('',fill(t('pkWin')),'sys');toast(t('pkWinT'));buzz()}}
   },1000);
 }
@@ -1749,7 +1759,7 @@ const whenTx=d=>{const a=ago(d);return a<=0?t('wNow'):a===1?t('wYday'):t('wAgo')
 const roleOf=n=>(CORE.find(c=>c[0]===n)||[0,'new'])[1];
 function recalls(){const R=[],L=P('rc')||CP.zh.rc,mf={tired:t('mTired'),sick:t('mSick'),sad:t('mSad'),miss:t('mMiss'),happy:t('mHappy'),excited:t('mExcited')};
   if(fresh(MM().mood))R.push({_k:'mood',n:'阿珍媽媽粉',c:'mom',x:fill(pick(L['mood_'+MM().mood.v]||L.mood_any||L.mood_tired)).replace('{when}',whenTx(MM().mood.d)).replace('{mood}',mf[MM().mood.v])});
-  if(fresh(MM().food)){const fn=pick(['Luna_站','剛入坑的小蔡','阿珍媽媽粉']);R.push({n:fn,c:roleOf(fn),x:fill(pick(L.food)).replace('{when}',whenTx(MM().food.d)).replace(/\{food\}/g,MM().food.v).replace(/\{eat\}/g,/咖啡|奶茶|珍奶|茶|coffee|tea|boba|可可|果汁|コーヒー|ラテ|タピオカ|커피|버블티/i.test(MM().food.v)?'喝':'吃')})}
+  if(fresh(MM().food)){const fn=pick(['Luna_站','剛入坑的小蔡','阿珍媽媽粉']);R.push({n:fn,c:roleOf(fn),x:fill(pick(L.food)).replace('{when}',whenTx(MM().food.d)).replace(/\{food\}/g,MM().food.v).replace(/\{eat\}/g,/咖啡|奶茶|珍奶|茶|飲料|drink|ドリンク|음료|coffee|tea|boba|可可|果汁|コーヒー|ラテ|タピオカ|커피|버블티/i.test(MM().food.v)?'喝':'吃')})}
   const qa=Object.entries(MM().qa).filter(([q,v])=>fresh(v));if(qa.length){const[q,v]=pick(qa);R.push({n:v.who||'Alex_KR',c:roleOf(v.who),x:pick(L.qa).replace('{when}',whenTx(v.d)).replace('{a}',v.a.slice(0,16)).replace('{q}',q)})}
   const pr=MM().prom.find(p=>!p.done&&ago(p.d)<=14);if(pr)R.push({n:pr.who||'剛入坑的小蔡',c:roleOf(pr.who),x:pick(L.prom).replace('{p}',pr.t)});
   const pd=MM().prom.find(p=>p.done&&ago(p.done)<=1);if(pd)R.push({_k:'promDone',n:pd.who||'數據組小林',c:roleOf(pd.who||'數據組小林'),x:pick(L.promDone).replace('{p}',pd.t)});
@@ -1784,8 +1794,7 @@ $('#t-ev').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(
 const MPV='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14',MPM='https://storage.googleapis.com/mediapipe-models/';
 const VIS={on:0,ld:null,gr:null,fl:null,vid:null,cb:null,to:0,n:0,cd:{},wx:[],hf:0,face:1,noF:0,sm:0,cv:null,lastC:0};
 function visLoad(){if(VIS.ld)return VIS.ld;
-  VIS.ld=(async()=>{let m;try{m=await import(MPV+'/vision_bundle.mjs')}catch(e){m=await import(MPV+'/+esm')}
-    const fs=await m.FilesetResolver.forVisionTasks(MPV+'/wasm');
+  VIS.ld=(async()=>{const{m,fs}=await mpBase();
     const mk=async(C,path,o)=>{for(const d of['GPU','CPU']){try{return await C.createFromOptions(fs,Object.assign({baseOptions:{modelAssetPath:MPM+path,delegate:d},runningMode:'VIDEO'},o))}catch(e){if(d==='CPU')throw e}}};
     VIS.gr=await mk(m.GestureRecognizer,'gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task',{numHands:2});
     try{VIS.fl=await mk(m.FaceLandmarker,'face_landmarker/face_landmarker/float16/1/face_landmarker.task',{numFaces:1,outputFaceBlendshapes:true})}catch(e){console.warn('face',e)}
@@ -1839,6 +1848,37 @@ function visSign(k,d){if(k==='status'){visBadge($('#g-vis'),d);return}if(!G.f)re
   if(/heart|bigheart|love/.test(k)){if(taskMet(G.f,'heart'))return doneTask();G.joyUntil=performance.now()+2600;say(pick(P('reH')));buzz();return}
   const V=P('vsg')||CP.zh.vsg;if(V[k]){G.joyUntil=performance.now()+2600;say(pick(V[k]))}}
 
+/* ===== 星泡照片物件辨識：MediaPipe ImageClassifier（ImageNet 1000 類）＋ ObjectDetector（COCO 80 類），全在手機上跑 ===== */
+const PT={ld:null,cl:null,od:null};
+const PTRE=[['food',/hotdog|hot dog|cheeseburger|pizza|sandwich|burrito|bagel|pretzel|carbonara|meat loaf|potpie|guacamole|consomme|hot pot|soup bowl|spaghetti|plate|broccoli|banana|orange|apple|french loaf|mashed potato|cauliflower|bell pepper|mushroom|bowl|dining table|fork|spoon|knife/],
+ ['cat',/\bcat\b|tabby|tiger cat|persian|siamese|egyptian|lynx/],
+ ['dog',/\bdog\b|retriever|terrier|poodle|corgi|pug|shiba|chihuahua|husky|spaniel|beagle|pomeranian|samoyed|collie|shepherd|bulldog|dachshund|maltese|labrador|papillon|schnauzer|shih-tzu|spitz|malamute|pekinese|basset|hound|setter|pointer/],
+ ['pet',/bird|rabbit|hamster|\bhare\b|guinea pig|parrot|macaw|duck|goldfish|turtle|terrapin|sheep|\bhorse\b/],
+ ['coffee',/espresso|coffee|\bcup\b|mug|teapot|beer|wine|bottle|eggnog|water bottle|pop bottle/],
+ ['dessert',/\bcake\b|trifle|ice cream|icecream|ice lolly|chocolate|dessert|donut|doughnut|cupcake|custard|pudding|bakery|strawberry|pomegranate|candy|confectionery/],
+ ['beach',/seashore|sandbar|lakeside|promontory|breakwater|surfboard|\bbeach|dock|catamaran|liner|yawl|boat|swimming trunks|bikini|sarong/],
+ ['nature',/\balp\b|volcano|valley|cliff|mountain|geyser|bench|coral reef|\bpark\b|lake|maze|hay|mountain tent/],
+ ['flower',/daisy|\brose\b|flower|vase|sunflower|lady.s slipper|rapeseed|potted plant|pot, flowerpot|hip, rose hip/],
+ ['toy',/teddy|doll|toy|puppet|figur|piggy bank|balloon|jigsaw/],
+ ['travel',/\bcar\b|sports car|convertible|airliner|airplane|\btrain\b|\bbus\b|taxi|\bcab\b|limousine|suitcase|backpack|passenger car|motorcycle|bicycle|moped/],
+ ['study',/\bbook|library|notebook|laptop|desk|binder|pencil|fountain pen|ballpoint|keyboard|mouse|monitor|screen/],
+ ['music',/microphone|guitar|piano|\bstage\b|drum|violin|cello|headphone|loudspeaker|harmonica|accordion|banjo|sax|flute/],
+ ['city',/street|traffic light|skyscraper|cityscape|palace|church|bridge|tower|fountain|\bdome\b|streetcar|cinema|restaurant|shop|bakery|stupa|mosque/],
+ ['fashion',/mirror|lipstick|sunglass|cardigan|jersey|sweatshirt|\bsuit\b|gown|kimono|\bhat\b|sombrero|bonnet|\bwig\b|perfume|hair spray|face powder|handbag|purse|tie|necklace|miniskirt|jean|abaya|fur coat|trench coat|lab coat|umbrella/],
+ ['selfie',/\bperson\b/]];
+function mpBase(){return mpBase.p||(mpBase.p=(async()=>{let m;try{m=await import(MPV+'/vision_bundle.mjs')}catch(e){m=await import(MPV+'/+esm')}return{m,fs:await m.FilesetResolver.forVisionTasks(MPV+'/wasm')}})().catch(e=>{mpBase.p=null;throw e}))}
+function ptLoad(){if(PT.ld)return PT.ld;PT.ld=(async()=>{const{m,fs}=await mpBase();
+  const mk=async(C,path,o)=>{for(const d of['GPU','CPU']){try{return await C.createFromOptions(fs,Object.assign({baseOptions:{modelAssetPath:MPM+path,delegate:d},runningMode:'IMAGE'},o))}catch(e){if(d==='CPU')throw e}}};
+  PT.cl=await mk(m.ImageClassifier,'image_classifier/efficientnet_lite0/float32/1/efficientnet_lite0.tflite',{maxResults:5});
+  try{PT.od=await mk(m.ObjectDetector,'object_detector/efficientdet_lite0/float16/1/efficientdet_lite0.tflite',{maxResults:6,scoreThreshold:.35})}catch(e){console.warn('od',e)}
+  return true})().catch(e=>{console.warn('photo',e);PT.ld=null;return false});return PT.ld}
+async function photoTags(src){try{if(!await ptLoad())return[];const im=new Image();im.src=src;await im.decode();const sc={};
+  const W={cat:1.25,dog:1.25,pet:1.15,beach:1.1,nature:1.05,city:1.05,flower:1.05,dessert:1.05},add=(lab,s)=>{const l=String(lab).toLowerCase();for(const[k,re]of PTRE)if(re.test(l)){sc[k]=Math.max(sc[k]||0,s*(W[k]||1));return}};
+  try{PT.cl.classify(im).classifications[0].categories.forEach(c=>{if(c.score>.1)add(c.categoryName,c.score)})}catch(e){console.warn(e)}
+  try{if(PT.od)PT.od.detect(im).detections.forEach(d=>{const c=d.categories[0];if(c)add(c.categoryName,c.score*(c.categoryName==='person'?.45:.75))})}catch(e){console.warn(e)}
+  return Object.entries(sc).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0])}catch(e){console.warn(e);return[]}}
+const ptName=k=>((P('ptn')||CP.zh.ptn)[k])||k;
+const ptLine=k=>{const a=(P('pp')||CP.zh.pp)[k];return a?pick(a):null};
 function renderMood(){const e=$('#b-mood');if(e)e.innerHTML=(P('moodc')||CP.zh.moodc).map((m,i)=>`<button class="chip" data-m="${i}">${esc(m[0])}</button>`).join('')}
 $('#b-mood').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=(P('moodc')||CP.zh.moodc)[+b.dataset.m],i=$('#b-txt');i.value=m[1]+(i.value&&!i.value.startsWith(m[1])?i.value:'');i.focus()});
 function renderVisSet(){const b=$('#m-vis');if(b)b.textContent=(S.vision===false?'⚪ ':'🟢 ')+t(S.vision===false?'visOffB':'visOnB')}
