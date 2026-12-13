@@ -181,7 +181,7 @@ nav .live span{position:absolute;top:-18px;left:50%;transform:translateX(-50%);w
   <div id="b-chat"></div>
   <div id="b-qs" hidden></div>
   <div class="bin" id="b-in">
-    <div class="tpl" id="b-tpl"></div>
+    <div class="moods" id="b-mood"></div><div class="tpl" id="b-tpl"></div>
     <div class="row">
       <label class="pic"><span data-t="pic"></span><input type="file" accept="image/*" id="b-file" hidden></label>
       <input id="b-txt" data-tp="sayPh" maxlength="120">
@@ -258,6 +258,7 @@ nav .live span{position:absolute;top:-18px;left:50%;transform:translateX(-50%);w
   <div class="sec" data-t="tierT"></div><div id="m-tier"></div>
   <div class="sec" data-t="settings"></div>
   <div class="lbl" data-t="lang"></div><div class="chips" id="m-lang" style="margin-bottom:14px"></div>
+  <div class="lbl" data-t="visSet"></div><button class="ghost" id="m-vis" style="margin-bottom:14px"></button>
   <button class="ghost" id="m-reset" data-t="reset"></button>
   <p class="note" data-t="privacy"></p>
 </div>
@@ -328,6 +329,12 @@ nav .live span{position:absolute;top:-18px;left:50%;transform:translateX(-50%);w
 #dm{position:absolute;left:10px;right:80px;bottom:72px;height:36%;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;gap:3px;z-index:3;mask-image:linear-gradient(transparent,#000 22%)}
 #dm div{font-size:14px;line-height:1.35;width:fit-content;max-width:100%;animation:up .3s;text-shadow:0 1px 2px #0009}
 #dm b{font-weight:700;margin-right:5px}
+.vbadge{position:absolute;left:12px;top:calc(env(safe-area-inset-top) + 58px);z-index:6;background:#0008;color:#fff;font-size:11px;padding:4px 9px;border-radius:99px;pointer-events:none;backdrop-filter:blur(6px)}
+#g-self{position:relative}#g-self .vbadge{top:6px;left:6px;right:44px;font-size:10px;line-height:1.3;padding:3px 7px;border-radius:8px}#g-stage .vpop{top:58%}
+.vpop{position:absolute;left:50%;top:36%;z-index:7;transform:translate(-50%,-50%) scale(.4);opacity:0;pointer-events:none;text-align:center;color:#fff;text-shadow:0 2px 10px #0009}
+.vpop b{display:block;font-size:76px;line-height:1}.vpop small{display:inline-block;margin-top:6px;background:var(--c);padding:4px 12px;border-radius:99px;font-size:13px;font-weight:700;text-shadow:none}
+.vpop.on{animation:vpop 1.6s ease-out forwards}@keyframes vpop{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}30%{transform:translate(-50%,-50%) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-80%) scale(1)}}
+
 .ev{padding:14px;border:1.5px solid color-mix(in srgb,var(--c) 35%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 10%,#fff),#fff)}
 .evh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.evh span{background:var(--c);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px}.evh small{color:#999}
 .ev p{margin:6px 0 10px;font-size:14px;color:#555;line-height:1.5}.evc{display:grid;gap:6px}.evc button{text-align:left;padding:10px 12px;font-size:14px}
@@ -385,7 +392,7 @@ nav .live span{position:absolute;top:-18px;left:50%;transform:translateX(-50%);w
   <div id="l-stage"><i class="b1"></i><i class="b2"></i><i class="b3"></i><div class="crowd"></div></div>
   <div id="l-top"></div>
   <div id="tp"></div><div id="gift"></div><div id="qc"></div><div id="goods"></div>
-  <div id="dm"></div><div id="hl"></div>
+  <div id="dm"></div><div id="hl"></div><div class="vbadge" id="l-vis" hidden></div><div class="vpop" id="l-pop"></div>
   <div id="l-bot"></div>
   <div id="cd"></div>
 </section>
@@ -430,8 +437,8 @@ nav .live span{position:absolute;top:-18px;left:50%;transform:translateX(-50%);w
 </style>
 <section id="s-sign" class="scr imm">
   <div class="sgt"><span class="dot"></span><span id="g-hd"></span><span class="sp"></span><span data-t="remain"></span> <span class="num" id="g-t">00:45</span></div>
-  <div class="stage" id="g-stage"><span class="who" id="g-who"></span><div id="g-fan"><div id="g-2d"></div><div id="g-ban" hidden></div></div><div class="sub" id="g-sub"></div><div class="staff" id="g-staff"></div><div class="staffm" id="g-staffm"></div></div>
-  <div class="duo"><div class="self" id="g-self"><video id="g-vid" class="cam" playsinline muted loop autoplay style="border-radius:14px"></video><small data-t="yourView"></small><button class="xb flipb" id="g-flip" data-tl="flipCam" style="position:absolute;top:6px;right:6px;z-index:2;background:#0007;width:34px;height:34px;min-height:34px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px" aria-hidden="true"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><path d="M9 13.5a3 3 0 0 1 5.2-2M15 12.5a3 3 0 0 1-5.2 2"/><path d="M14.5 9.5v2h-2M9.5 15.5v-2h2"/></svg></button></div><div class="pad"><span class="to" id="g-to"></span><canvas id="g-cv"></canvas><span class="hint" data-t="signHere"></span><button class="clr" id="g-clr" data-t="clear"></button></div></div>
+  <div class="stage" id="g-stage"><div class="vpop" id="g-pop"></div><span class="who" id="g-who"></span><div id="g-fan"><div id="g-2d"></div><div id="g-ban" hidden></div></div><div class="sub" id="g-sub"></div><div class="staff" id="g-staff"></div><div class="staffm" id="g-staffm"></div></div>
+  <div class="duo"><div class="self" id="g-self"><div class="vbadge" id="g-vis" hidden></div><video id="g-vid" class="cam" playsinline muted loop autoplay style="border-radius:14px"></video><small data-t="yourView"></small><button class="xb flipb" id="g-flip" data-tl="flipCam" style="position:absolute;top:6px;right:6px;z-index:2;background:#0007;width:34px;height:34px;min-height:34px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px" aria-hidden="true"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><path d="M9 13.5a3 3 0 0 1 5.2-2M15 12.5a3 3 0 0 1-5.2 2"/><path d="M14.5 9.5v2h-2M9.5 15.5v-2h2"/></svg></button></div><div class="pad"><span class="to" id="g-to"></span><canvas id="g-cv"></canvas><span class="hint" data-t="signHere"></span><button class="clr" id="g-clr" data-t="clear"></button></div></div>
   <div id="g-task" hidden></div>
   <div class="sga"><button id="g-heart" data-t="heart"></button><button id="g-call" data-t="callName"></button><button id="g-pola" data-t="pola"></button><button class="nx" id="g-next" data-t="next"></button></div>
   <div class="sgi row"><button class="micb" id="g-mic" data-tl="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><input id="g-say" data-tp="replyFan" maxlength="60"><button class="btn" id="g-send" data-t="speak"></button></div>
@@ -522,12 +529,19 @@ rgPractice:['練習室・舞蹈練習', 'Practice room · Dance', 'Practice room
 flipCam:['切換前後鏡頭', 'Switch camera', 'Switch camera', 'Switch camera'],camBack:['已切換為後置鏡頭', 'Rear camera on', 'Rear camera on', 'Rear camera on'],camFront:['已切換為前置鏡頭', 'Front camera on', 'Front camera on', 'Front camera on'],
 promSaved:['💌 粉絲把這個約定記下來了','💌 Fans saved this promise','💌 ファンがこの約束を覚えた','💌 팬들이 이 약속을 기억해요'],
 wNow:['剛剛','just now','さっき','방금'],wYday:['昨天','yesterday','昨日','어제'],wAgo:['前幾天','the other day','この前','며칠 전'],
-mTired:['好累','tired','疲れた','피곤하다'],mSick:['不舒服','not feeling well','体調が悪い','아프다'],mSad:['心情不好','feeling down','落ち込んでる','기분이 안 좋다'],mMiss:['想我們','you missed us','会いたい','보고 싶다'],mHappy:['開心','happy','嬉しい','행복하다'],mExcited:['期待','excited','楽しみ','설렌다'],
+mTired:['好累','tired','疲れた','피곤하다'],mSick:['不舒服','not feeling well','体調が悪い','아프다'],mSad:['心情不好','feeling down','落ち込んでる','기분이 안 좋다'],mMiss:['想我們','missing us','会いたい','보고 싶다'],mHappy:['開心','happy','嬉しい','행복하다'],mExcited:['期待','excited','楽しみ','설렌다'],
 memBook:['粉絲記得的事','What fans remember','ファンが覚えていること','팬들이 기억하는 것'],memStreak:['連續見面','Streak','連続','연속'],memStreakV:['{k} 天','{k} days','{k}日','{k}일'],memMood:['最近的心情','Recent mood','最近の気分','최근 기분'],memFood:['最近吃的','Recently ate','最近食べた','최근 먹은 것'],memProm:['約定','Promise','約束','약속'],forget:['忘記','Forget','忘れる','잊기'],
 memNote:['這些記憶只存在你的手機裡，不會上傳。粉絲會在直播、星泡、簽售會主動提起。','Stored only on this device, never uploaded. Fans bring these up in lives, Bubble and fansigns.','この端末だけに保存され、アップロードされません。','이 기기에만 저장되며 업로드되지 않아요.'],
 evTag:['今日娛樂圈','Today in showbiz','今日の芸能界','오늘의 연예계'],evDone:['你的選擇','Your choice','あなたの選択','당신의 선택'],evTomorrow:['明天還有新事件','A new event tomorrow','明日も新しい出来事が','내일 새 이벤트'],newsFake:['虛構新聞，僅供遊戲','Fictional news, game only','架空のニュース','가상 뉴스'],oldFan:['老粉','Old fan','古参','찐팬'],
 again:['又見面了！這是我第 {k} 次來簽售會，你還記得我嗎？','We meet again! This is my fansign #{k}, remember me?','また会えた！{k}回目のサイン会、覚えてる？','또 만났네요! {k}번째 팬싸인회예요, 기억해요?'],
 moodQ:['今天的心情','Today\'s mood','今日の気分','오늘 기분'],
+vis_load:['👁 AI 鏡頭辨識載入中…（僅在本機）','👁 Loading on-device vision…','👁 端末内AI認識を読み込み中…','👁 기기 내 AI 인식 불러오는 중…'],
+vis_on:['👁 AI 鏡頭辨識中・畫面不上傳','👁 On-device vision · nothing uploaded','👁 端末内で認識中・映像は送信しません','👁 기기 내 인식 중 · 영상 전송 없음'],
+vis_lite:['👁 光線色彩辨識中（手勢模型載入失敗）','👁 Light & color only (gesture model failed)','👁 光と色のみ認識中','👁 빛·색만 인식 중'],
+visGot:['偵測到：{x}','Detected: {x}','認識：{x}','인식: {x}'],
+visSet:['鏡頭 AI 辨識（微笑、比心、揮手、比YA）','Camera AI (smile, heart, wave, V)','カメラAI認識（笑顔・ハート・手振り・ピース）','카메라 AI 인식 (미소·하트·손인사·브이)'],
+visOnB:['已開啟・只在手機上運算','On · runs only on this phone','オン・端末内のみで処理','켜짐 · 휴대폰에서만 처리'],visOffB:['已關閉','Off','オフ','꺼짐'],
+fVis:['<b>直播</b>：粉絲接住了你的 {x}','<b>Live</b>: fans caught your {x}','<b>配信</b>：ファンがあなたの{x}を受け取った','<b>라이브</b>: 팬들이 당신의 {x}을(를) 받았어요'],
 goLive:['開始直播','Go live','配信開始','방송 시작'],
 signT:['視訊簽售會','Video fansign','ビデオサイン会','영상통화 팬사인회'],signD:['新專輯發行中，抽中的粉絲正在排隊等你。','New album out: the lucky winners are lining up.','新アルバム発売中。当選したファンが待っています。','새 앨범 발매 중! 당첨된 팬들이 기다려요.'],start:['開始','Start','開始','시작'],
 hotT:['即時熱搜','Trending now','トレンド','실시간 검색어'],forum:['粉絲論壇','Fan forum','ファン掲示板','팬 커뮤니티'],
@@ -674,6 +688,10 @@ events:[
  {l:'送簽名專輯',h:'{n}送簽名專輯到醫院',o:'你送了簽名專輯，附上一句「等你出院來看我的舞台」。',f:1000,post:['剛入坑的小蔡','new','等你出院來看舞台，這句我哭了'],hot:'#{n}簽名專輯#',prom:'等那位粉絲出院來看舞台',pty:'stage'},
  {l:'約好出院後見面',h:'{n}約住院粉絲出院後見面',o:'你約好出院後在簽售會見，粉絲們開始幫忙集氣。',f:1200,post:['數據組小林','data','大家一起集氣！簽售會見'],hot:'#{n}簽售會見#',prom:'在簽售會見那位粉絲',pty:'sign'}]}
 ],
+moodc:[['😴 好累','今天好累…'],['🤒 不舒服','有點不舒服，'],['🥺 心情不好','今天心情不太好…'],['🥰 想你們','好想你們！'],['😆 好開心','今天好開心！'],['✨ 好期待','好期待！']],
+vis:{smile:['笑了！！！我被殺了','這個笑容我可以看一整天','嘴角上揚的那一刻我心臟停了','截圖了！笑起來太犯規','微笑殺手上線'],v:['比YA好可愛！！','✌️ 我也比YA','✌️✌️✌️','這個YA我要做成頭像','比YA的手好好看'],heart:['比心了！！！我要暈倒','接住了接住了💗','心臟被射中','🫶 比心給你','這個比心是給我的對吧'],bigheart:['大愛心！！！全場尖叫','雙手大愛心犯規','💗💗💗 接住你的大愛心','愛心收到！我們也愛你'],wave:['在跟我們揮手嗎！！嗨嗨','我也在揮手👋','嗨嗨嗨看到了！','揮手好可愛','從台灣跟你揮手～'],thumb:['被按讚了！','👍 讚回去','老師說好！','被誇了好開心'],love:['這手勢是我愛你嗎！！','🤟 收到','我也愛你🤟'],wow:['嘴巴張好大笑死','驚訝的表情好可愛','怎麼了怎麼了？？'],wink:['眨眼了！！救命','這個 wink 我死了','單眼放電成功'],away:['人呢？？','畫面空了～去哪了','等你回來喔','是去拿水嗎'],back:['回來了！！','歡迎回來～','終於回來了好想你'],dark:['有點暗看不太清楚～開個燈吧','燈光再亮一點就完美了','好暗！是要講鬼故事嗎'],bright:['今天光線好好，皮膚在發光','打光好美像在拍畫報','好亮好亮，像天使'],color:['今天的{c}色系好適合你','{c}色背景好好看','{c}色氛圍感拉滿','整個畫面{c}色調好有質感'],cn:{red:'紅',warm:'暖黃',green:'綠',blue:'藍',purple:'紫',pink:'粉'}},
+visL:{smile:'微笑',v:'比YA',heart:'比心',bigheart:'大愛心',wave:'揮手',thumb:'按讚',love:'我愛你手勢',wow:'驚訝',wink:'眨眼'},
+vsg:{smile:['你笑了！！我要記住這一刻'],v:['你比YA了！我也比✌️'],wave:['你在跟我揮手！！嗨嗨'],wow:['怎麼了？我說錯什麼了嗎哈哈'],wink:['你剛剛眨眼了？？我暈了'],thumb:['被你按讚了！！'],love:['🤟 我也愛你！！']},
 likes:'{a} 個讚 · {b} 則留言',defFan:'星光',ai:'繁體中文（台灣用語）'
 },
 en:{
@@ -705,7 +723,73 @@ siteCap:['Debut content god shot, handle with care','Couldn’t resist editing t
 dataLive:'Tonight’s live peaked at {p} viewers with {c} comments! Keep streaming tomorrow!',
 hot:{debut:'#Rookie{n}Debut',bubble:'#{n}BubbleUpdate',flip:'#{n}Answers',live:'#{n}LiveMoment',sign:'#{n}Fansign'},
 hotGen:['#WinterAnime','#WeekendPlans','#OOTD','#NewMusicFriday','#ConcertTickets','#YearEndAwards','#BubbleTea','#DramaRatings'],
-fcm:['Thank you for this!','Saved!!','God tier pic','Fansite queen','Reposting','Need the HD','Stunning','Crying'],okR:{name:['You said my name!! Replaying it forever','My name sounds so good from you…'],heart:['A finger heart!! My heart stopped','Saving this moment forever'],cheer:['With your cheer I’ll ace it!!','Thank you, I’ll do my best!'],bday:['Best birthday gift ever!!','I’ll remember this birthday forever'],korean:['Your Korean is perfect!!','I melted'],sign:['My To-sign!! Framing it','It’s beautiful, I’ll treasure it'],talk:['You really answered me','You’re so kind…']},c4cm:['Took the same one! Proof here','We matched!!','This frame is too cute','Already did it 3 times','My proof shot~'],likes:'{a} likes · {b} comments',defFan:'Starlight',ai:'英文'
+fcm:['Thank you for this!','Saved!!','God tier pic','Fansite queen','Reposting','Need the HD','Stunning','Crying'],okR:{name:['You said my name!! Replaying it forever','My name sounds so good from you…'],heart:['A finger heart!! My heart stopped','Saving this moment forever'],cheer:['With your cheer I’ll ace it!!','Thank you, I’ll do my best!'],bday:['Best birthday gift ever!!','I’ll remember this birthday forever'],korean:['Your Korean is perfect!!','I melted'],sign:['My To-sign!! Framing it','It’s beautiful, I’ll treasure it'],talk:['You really answered me','You’re so kind…']},c4cm:['Took the same one! Proof here','We matched!!','This frame is too cute','Already did it 3 times','My proof shot~'],rc:{
+mood_tired:['You said you were {mood} {when} — did you eat properly today?','You were {mood} {when}… please sleep early tonight'],
+mood_sick:['You said you were {mood} {when} — feeling better? Did you take your medicine?','Heard you were {mood} {when}, drink warm water and rest!'],
+mood_sad:['You were {mood} {when}… are you a little happier today?','You were {mood} {when}. We’re always here, don’t carry it alone'],
+mood_happy:['You were so {mood} {when}, it made my whole day','You said you were {mood} {when} — what happened? Tell us!'],
+mood_any:['You said you were {mood} {when} — same here!!','Since you were {mood} {when}, I rushed in the second you went live'],
+food:['You had {food} {when}, so I went and got the same!','{food} again today? Maybe try something new','The {food} place says lots of people are ordering it — is that because of you?'],
+qa:['You answered “{a}” {when} — me too!!','I screenshotted your answer “{a}” to “{q}”','I’ve memorized your answer “{a}”, quiz me'],
+prom:['You promised “{p}” — we all remember!','“{p}”… no pressure, but we’re waiting','I wrote “{p}” in my diary'],
+promDone:['You kept your word! “{p}” really happened','You remembered “{p}”! That’s our idol'],
+streak:['Day {k} in a row seeing you, checking in!','{k} days straight and we haven’t missed one'],
+live:['{p} viewers {when} — let’s break the record today!','I rewatched the live from {when} twice'],
+win:['{w} wins already, we want more!','{w}-time #1! My eyes were right']},
+evt:{
+airport:['Airport fashion','Dawn at the airport — the fansites’ long lenses are already locked on, and today’s outfit is in full view!',[
+['Wave at the cameras','{n} waves at dawn airport, fansite shot hits 10K shares in 10 min','You waved and the fansite screamed — the shot passed 10K shares in ten minutes.','{n} WAVED AT ME at the airport!! HQ shots up on the site','#{n}AirportWave#'],
+['Mask on, walk fast','{n} spotted fully covered at airport, secret schedule sparks guesses','Keeping it low-key made you even more mysterious — fans are guessing where you’re shooting.','{n}’s schedule is private, please don’t follow to the airport. Distance is love','#{n}SecretSchedule#'],
+['Stop to sign for fans','{n} stops to sign at airport, manager checks watch, fans in tears','You signed for three fans while your manager checked his watch — they all cried.','{n} signed for me at the airport, I’m still shaking','#{n}SweetToFans#']]],
+rumor:['A trending misunderstanding','Someone snapped you at a late-night meal with a mystery person — “#{n}LateNightDate#” is trending… it was actually your manager.',[
+['Clear it up with a funny Bubble','{n}: “That’s my manager, and she says she’s honored”','You posted a silly selfie with your manager and the trend turned into a comedy show.','Thank you manager unnie, and fewer midnight snacks okay haha','#{n}ManagerUnnie#'],
+['Stay quiet, let the agency handle it','{n}’s agency: it was a work dinner','The agency released a short statement. It cooled down, but felt a bit cold.','Agency has clarified, don’t get swept up, focus on streaming','#{n}AgencyStatement#'],
+['Explain on tonight’s live','{n} announces a live tonight, fans: we believe you','You announced a live to explain and fans flooded in with “we believe you”. Remember to go live!','Live tonight for sure, {n} wants to tell us in person','#{n}LiveTonight#','Explain in person on tonight’s live']]],
+lightbox:['Subway birthday ad','Fans bought a birthday ad for you at a subway station, and photos are all over the group chats.',[
+['Visit it in person','{n} surprises fans at the subway ad, passersby scream','You snuck to the ad in a cap and threw a V — fans recognized you and screamed.','{n} CAME TO THE AD!!! and I missed it I’m crying','#{n}AdVisit#'],
+['Thank everyone on Bubble','{n} on the ad: I read every single word','You said you read every message on the ad — the group chats are in tears.','{n} read every word on the ad! Same again next year','#{n}BirthdayAd#'],
+['Write a handwritten letter','{n} replies with a handwritten letter, handwriting revealed','You wrote a letter to the fan club — everyone says your handwriting is adorable.','Cried at the letter, your handwriting is as gentle as you are','#{n}HandwrittenLetter#']]],
+meme:['Variety clip becomes a meme','The clip of you jumping in fright on a variety show is being remixed as a meme everywhere.',[
+['Repost it yourself','{n} reposts own meme: “is this me?”','You reposted with “is this me?” — the self-roast won over tons of new fans.','{n} reposted their own meme lol, this is how I became a fan','#{n}Meme#'],
+['Start a copy challenge','{n} launches jump challenge, fans join en masse','You launched a challenge and fans uploaded hundreds of jumping clips.','Challenge videos passed 100! Remember the hashtag','#{n}JumpChallenge#'],
+['Pretend not to see it','{n} “didn’t see” the meme — fans: we saw your like','You pretended not to see it, then got caught liking it — trending again.','Someone said they didn’t see it, but who pressed like?','#{n}SecretLike#']]],
+practice:['Practice video drops','The official account uploaded a clip of you dripping sweat in the practice room.',[
+['Film an even better take','{n} upgrades practice video, dance skills confirmed','You filmed an even sharper version — fans say the skills can’t be hidden. Keep training in the practice room!','Practice video passed 500K views, main-dancer skills confirmed','#{n}PracticeRoom#'],
+['Share some practice thoughts','{n} reveals: an extra hour of practice every day','You shared that you practice an extra hour daily — fans feel motivated.','Practicing so late, please eat a healthy snack','#{n}HardWorker#'],
+['Post a sweaty selfie','{n}’s sweaty selfie blows up the forum','One sweaty selfie set the forum on fire; fansites edited all night.','Sweaty selfie HQ edit done, handle with care','#{n}SweatySelfie#']]],
+hater:['A nasty forum post','Someone posted that your live vocals are shaky, and it’s rising to the top.',[
+['Promise to work harder','{n} responds: I’ll prove it on the next stage','You said you’ll prove it on the next stage — fans replied “we’ll wait for you”.','This is why I love {n}. So classy','#{n}LetSkillsTalk#','Prove myself on the next stage'],
+['Ignore it, go practice','{n} silent, practice room lights on till dawn','You didn’t reply — you were just photographed with the practice room lights on till dawn.','No need to reply, skills will speak','#{n}PracticeTillDawn#'],
+['Laugh it off','{n}: I’ll practice my high notes till you can hear them','Your witty reply turned the hate post into everyone’s favorite joke.','{n}’s reply had me wheezing','#{n}WittyReply#']]],
+brand:['Drink endorsement offer','A new drink brand wants you as their ambassador. Your manager asks what you think.',[
+['Take the deal','{n} lands drink deal, fans start stocking up','You signed on and fans vowed to clear out every convenience store.','Sold out at three stores already, shop responsibly everyone','#{n}Endorsement#'],
+['Ask fans first','{n} polls fans, 100K votes','Your Bubble poll got 100K votes — everyone says “take it!”','Whatever you do, we support you','#{n}FanVote#'],
+['Decline, focus on music','{n} declines deal: wants to focus on music','You said you want to focus on music — fans are even more hyped for the new song.','{n} focusing on music is so cool, when’s the new song!','#{n}FocusOnMusic#','Focus on making a great new song']]],
+rival:['A same-year idol mentions you','Your debut-year peer Xia Yu said on a live: “Honestly, I envy {n}.”',[
+['Reply and plan a joint live','{n} & Xia Yu friendship, joint live promised','You said you admire Xia Yu too — both fandoms are moved.','Same-year friendship made me cry, both fandoms in peace','#{n}XiaYu#','Do a joint live with Xia Yu'],
+['Post a trainee-days photo','{n} shares trainee-days photo, baby faces revealed','A throwback trainee photo sent everyone down memory lane.','Trainee days were so cute, I need to edit this','#{n}TraineeDays#'],
+['Send a coffee truck','{n} sends coffee truck to Xia Yu’s set','You sent a coffee truck to Xia Yu’s shoot — the industry praises your kindness.','Our baby is just this warm','#{n}CoffeeTruck#']]],
+rain:['Waiting in the rain','It started pouring after recording, and a group of fans is still outside under umbrellas.',[
+['Send raincoats and hot cocoa','{n} sends hot cocoa on a rainy day, fans: warm hands, warmer hearts','Staff handed out raincoats and hot cocoa — fans say their hearts are warm.','I can’t bring myself to drink the cocoa {n} sent','#{n}HotCocoa#'],
+['Go out and say hi','{n} waves in the rain: go home safe','You stepped into the rain to wave and told everyone to go home, your manager holding an umbrella behind you.','{n} in the rain — best photo of the year','#{n}RainWave#'],
+['Bubble everyone to get home safe','{n} on Bubble: text me when you’re home','You asked everyone to report when they got home, and fans checked in one by one.','Home safe! Rest early too','#{n}HomeSafe#']]],
+letter:['A long fan letter','A fan wrote that your songs helped them through their darkest time.',[
+['Write back by hand','{n} writes back: thank you for lighting me up too','You wrote back by hand; the fan posted it and the forum cried.','So {n} really reads our letters','#{n}ReplyLetter#'],
+['Read it on live','{n} reads fan letter on live, chat falls silent','You promised to read the letter on your next live. Remember to deliver!','Next live will include a fan letter! Be on time','#{n}ReadingLetter#','Read the fan’s letter on the next live'],
+['Send back a signed polaroid','{n} sends signed polaroid, fan: a lifelong treasure','You sent back a signed polaroid; they called it a lifelong treasure.','So thoughtful, I want one too','#{n}PolaroidGift#']]],
+outfit:['Stage outfit gets roasted','Fans are joking “does the stylist hate you?” about this comeback outfit.',[
+['Switch it up next time','{n} gets new stage outfit, fans: finally!','Next stage, a new look — fans yelled “the stylist finally got it!”','New look HQ edits done, let’s forget the last outfit','#{n}NewLook#'],
+['Stand by it and explain','{n} explains outfit: it’s part of the concept','You explained the concept and fans started appreciating the outfit.','Oh, it has a concept! Discuss kindly please','#{n}OutfitConcept#'],
+['Let fans vote on the next one','{n} lets fans vote on stage outfit, 100K votes','Your outfit vote hit 100K in seconds.','I voted #3! It has to be #3','#{n}OutfitVote#','Wear the outfit fans voted for']]],
+birthday:['A fan’s birthday party','The fan club is throwing a small birthday party for a fan who’s in hospital.',[
+['Record a birthday video','{n} records video for fan in hospital: get well soon','You recorded a birthday message — fans say it’s the best gift.','Such a kind soul, that fan will get better for sure','#{n}WarmWishes#'],
+['Send a signed album','{n} sends signed album to the hospital','You sent a signed album with a note: “Come see my stage when you’re out.”','“Come see my stage when you’re out” — I cried','#{n}SignedAlbum#','Have that fan come see a stage after leaving hospital'],
+['Promise to meet after discharge','{n} promises to meet fan after discharge','You promised to meet at a fansign after they’re discharged; fans are sending good vibes.','Everyone send good vibes! See you at the fansign','#{n}SeeYouAtFansign#','Meet that fan at a fansign']]]},
+moodc:[['😴 Tired','So tired today…'],['🤒 Sick','Feeling a bit sick, '],['🥺 Down','Feeling a bit down today…'],['🥰 Miss you','Miss you all!'],['😆 Happy','So happy today!'],['✨ Excited','So excited!']],
+vis:{smile:['That smile!! I’m done','I could watch this smile all day','My heart stopped when you smiled','Screenshotted! Illegal smile','Smile killer is online'],v:['V sign so cute!!','✌️ back at you','✌️✌️✌️','Making this V my profile pic','Your hands are so pretty'],heart:['A finger heart!!! I’m fainting','Caught it caught it 💗','Shot right in the heart','🫶 heart back to you','That heart was for me right'],bigheart:['A BIG heart!!! everyone screaming','Two-hand heart is illegal','💗💗💗 caught your big heart','Heart received! We love you too'],wave:['Are you waving at us!! hiii','Waving back 👋','Hi hi hi I see you!','The wave is so cute','Waving from far away~'],thumb:['Got a thumbs up!','👍 right back','Teacher approves!','Being praised makes me so happy'],love:['Is that an I-love-you sign!!','🤟 received','Love you too 🤟'],wow:['Your mouth is wide open lol','Your surprised face is so cute','What happened??'],wink:['A WINK!! help','That wink killed me','One-eye charm attack success'],away:['Where did you go??','Empty screen~','We’ll wait for you','Getting some water?'],back:['You’re back!!','Welcome back~','Finally! Missed you'],dark:['It’s a bit dark~ turn on a light','A little brighter and it’d be perfect','So dark! Ghost story time?'],bright:['The lighting is so good today, your skin is glowing','Lighting looks like a photoshoot','So bright, like an angel'],color:['The {c} tones suit you today','Love the {c} background','The {c} vibe is perfect','Everything’s {c} and so aesthetic'],cn:{red:'red',warm:'warm yellow',green:'green',blue:'blue',purple:'purple',pink:'pink'}},
+visL:{smile:'Smile',v:'V sign',heart:'Finger heart',bigheart:'Big heart',wave:'Wave',thumb:'Thumbs up',love:'I love you',wow:'Surprised',wink:'Wink'},
+vsg:{smile:['You smiled!! I’ll remember this forever'],v:['You did a V! ✌️ me too'],wave:['You’re waving at me!! hiii'],wow:['What happened? Did I say something weird haha'],wink:['Did you just wink?? I’m dizzy'],thumb:['You gave me a thumbs up!!'],love:['🤟 I love you too!!']},
+likes:'{a} likes · {b} comments',defFan:'Starlight',ai:'英文'
 },
 ja:{
 cols:['パールブルー','応援パープル','さくらピンク','ローズゴールド','ネオンライム','サンセットオレンジ'],tags:['メインボーカル','メインダンサー','ビジュアル','バラエティ','作曲担当','ラッパー'],
@@ -736,7 +820,73 @@ siteCap:['デビュー物料の神画像','つい加工しちゃった一枚','�
 dataLive:'今夜の配信、最高{p}人・コメント{c}件！明日も頑張ろう！',
 hot:{debut:'#新人{n}デビュー',bubble:'#{n}バブル更新',flip:'#{n}質問回答',live:'#{n}配信名場面',sign:'#{n}神対応'},
 hotGen:['#冬アニメ','#週末の予定','#今日のコーデ','#新曲ランキング','#ライブチケット','#年末の音楽祭','#新作スイーツ','#ドラマ視聴率'],
-fcm:['神画像ありがとう','保存しました','HD版ほしい','ファンサイトさん神','拡散します','美しすぎる'],okR:{name:['名前呼んでくれた！！一生聴く','私の名前がこんなに素敵に…'],heart:['指ハート！！心臓止まった','一生の宝物にする'],cheer:['応援してくれたから満点取る！','ありがとう、がんばる！'],bday:['最高の誕生日プレゼント！！','一生忘れない誕生日'],korean:['韓国語上手すぎる！！','溶けた…'],sign:['To付きサイン！額に入れる','大事にするね'],talk:['本当に答えてくれた','優しすぎる…']},c4cm:['同じの撮った！証拠写真','おそろい嬉しい','このフレーム可愛すぎ','もう3回撮った'],likes:'いいね {a} · コメント {b}',defFan:'スターライト',ai:'日文'
+fcm:['神画像ありがとう','保存しました','HD版ほしい','ファンサイトさん神','拡散します','美しすぎる'],okR:{name:['名前呼んでくれた！！一生聴く','私の名前がこんなに素敵に…'],heart:['指ハート！！心臓止まった','一生の宝物にする'],cheer:['応援してくれたから満点取る！','ありがとう、がんばる！'],bday:['最高の誕生日プレゼント！！','一生忘れない誕生日'],korean:['韓国語上手すぎる！！','溶けた…'],sign:['To付きサイン！額に入れる','大事にするね'],talk:['本当に答えてくれた','優しすぎる…']},c4cm:['同じの撮った！証拠写真','おそろい嬉しい','このフレーム可愛すぎ','もう3回撮った'],rc:{
+mood_tired:['{when}「{mood}」って言ってたけど、今日はちゃんとご飯食べた？','{when}「{mood}」って見てからずっと心配。今日は早く寝てね'],
+mood_sick:['{when}「{mood}」って言ってたけど、もう大丈夫？薬飲んだ？','{when}「{mood}」って聞いたよ、無理しないでね'],
+mood_sad:['{when}「{mood}」って言ってたね…今日は少し元気になった？','{when}「{mood}」って見て心が痛かった。私たちがいるよ'],
+mood_happy:['{when}「{mood}」って言ってて、私まで一日中幸せだった','{when}「{mood}」って、何があったの？こっそり教えて'],
+mood_any:['{when}「{mood}」って言ってたよね、私たちもだよ！！','{when}「{mood}」って聞いて、配信が始まった瞬間に飛んできた'],
+food:['{when}{food}って言ってたから、私も同じの買っちゃった！','今日も{food}？たまには違うのもどう？','{food}のお店、最近指名で頼む人が多いって。あなたのおかげかな'],
+qa:['{when}「{a}」って答えてたよね、私も！！','「{q}」の答え「{a}」、スクショ保存した','「{a}」って答え、もう覚えたよ'],
+prom:['「{p}」って約束したよね、みんな覚えてるよ！','急かさないけど…「{p}」待ってるね'],
+promDone:['有言実行！「{p}」本当に叶った…','「{p}」覚えててくれた！さすが私たちの推し'],
+streak:['{k}日連続で会えた、出席！','{k}日連続、一日も欠かしてないよ'],
+live:['{when}の配信は{p}人！今日は記録更新しよう','{when}の配信、2回見返した'],
+win:['もう{w}回も1位！もっと欲しい','{w}冠おめでとう！私の目に狂いはなかった']},
+evt:{
+airport:['空港ファッション','夜明けの空港、ファンサイトの望遠レンズがもうあなたを狙ってる。今日の私服も丸見え！',[
+['カメラに手を振る','{n}、早朝の空港で手を振る　神写真が10分で1万RT','手を振るとファンサイトさんが絶叫、神写真は10分で1万RT超え。','空港で{n}が手を振ってくれた！！神写真アップしました','#{n}空港で手振り#'],
+['マスクで足早に','{n}、完全防備で空港に　謎のスケジュールに憶測','控えめな姿がかえってミステリアス。ファンは撮影先を予想中。','{n}のスケジュールは非公開、空港の追っかけはやめよう。距離も愛','#{n}謎のスケジュール#'],
+['立ち止まってサイン','{n}、空港でファンにサイン　マネージャーは時計を…','3人にサインする間マネージャーは時計を気にしてたけど、ファンは感動で涙。','空港で{n}にサインもらった、まだ震えてる','#{n}神対応#']]],
+rumor:['トレンドの誤解','深夜に謎の人物と夜食をとる姿が撮られ「#{n}深夜デート#」がトレンド入り…実はマネージャーさん。',[
+['バブルでユーモラスに否定','{n}本人が否定「あれはマネージャー、本人は光栄だって」','マネージャーとの面白ツーショットを投稿、トレンドが大喜利会場に。','マネージャーさんお疲れさま、夜食はほどほどにね笑','#{n}マネージャーさん#'],
+['反応せず事務所に任せる','{n}所属事務所「仕事の会食です」','事務所の短いコメントで沈静化。でも少しそっけなかった。','事務所が否定済み、流されずに再生回そう','#{n}事務所コメント#'],
+['今夜の配信で説明','{n}が今夜の配信を予告、ファン「信じてる」','今夜配信で説明すると予告、「信じてる」の声が殺到。配信を忘れずに！','今夜絶対配信するって、{n}が直接話してくれる','#{n}今夜配信#','今夜の配信で直接説明する']]],
+lightbox:['駅の誕生日広告','ファンが駅に誕生日広告を出してくれて、写真がファンの間で拡散中。',[
+['本人が広告前で記念撮影','{n}本人が広告にサプライズ訪問、通りがかりのファン絶叫','帽子姿でこっそり広告前でピース、気づいたファンの悲鳴が止まらない。','{n}本人が広告に来た！！！見逃して泣いてる','#{n}広告訪問#'],
+['バブルで感謝','{n}、広告に感謝「一文字残らず読んだ」','応援メッセージを全部読んだと伝えると、ファンの間は涙の嵐。','{n}が広告の文字を全部読んだって！来年もやろう','#{n}誕生日広告#'],
+['手紙でお返し','{n}、直筆の手紙でお返し　筆跡公開','直筆の手紙をファンクラブに。字が可愛いと話題に。','手紙で泣いた、字まで優しい','#{n}直筆の手紙#']]],
+meme:['バラエティの一場面がミームに','バラエティで驚いて飛び上がった場面がミームになって拡散中。',[
+['自分でリポストして自虐','{n}が自分のミームをリポスト「これ私？」','「これ私？」と添えてリポスト、自虐力でファン急増。','{n}が自分のミームをリポストしてて笑った、これでハマった','#{n}ミーム#'],
+['まねっこチャレンジを始める','{n}がジャンプチャレンジ開始、ファン続々参加','チャレンジを始めるとファンのジャンプ動画が100本超え。','チャレンジ動画100本突破！タグ忘れずに','#{n}ジャンプチャレンジ#'],
+['見なかったふり','{n}「見てない」→ファン「いいね押したの見たよ」','見てないふりをしたら、こっそりいいねがバレてまたトレンド入り。','見てないって言ってたけど、いいねしたの誰かな','#{n}こっそりいいね#']]],
+practice:['練習動画が公開','公式アカウントが、練習室で汗だくのあなたの動画をアップ。',[
+['もっとかっこいいテイクを撮る','{n}の練習動画がさらに進化、ダンス実力を証明','さらにキレのある版を撮影、実力は隠せないとファン。練習室でもっと練習しよう！','練習動画50万再生突破、メインダンサーの実力','#{n}練習室#'],
+['練習の思いを綴る','{n}「毎日1時間多く練習」','毎日1時間多く練習していると明かし、ファンも刺激を受けた。','こんな遅くまで練習、ヘルシーな夜食食べてね','#{n}努力家#'],
+['汗だく自撮りを投稿','{n}の汗だく自撮りで掲示板が大騒ぎ','汗だく自撮り1枚で掲示板が大騒ぎ、ファンサイトは徹夜で編集。','汗だく自撮りの加工完了、取り扱い注意','#{n}汗だく自撮り#']]],
+hater:['掲示板のアンチ投稿','生歌が不安定だという投稿が人気上位に。',[
+['もっと頑張ると答える','{n}「次のステージで証明します」','次のステージで証明すると答え、ファンは「待ってる」。','だから{n}が好き、器が大きい','#{n}実力で勝負#','次のステージで自分を証明する'],
+['無視して練習室へ','{n}沈黙、練習室の明かりは明け方まで','反応せず、練習室の明かりが明け方までついている姿だけが撮られた。','反応しなくていい、実力が語る','#{n}明け方まで練習#'],
+['ユーモアでかわす','{n}「高音、届くまで練習します」','ユーモアのある返しで、アンチ投稿がみんなの笑いのネタに。','{n}の返し、笑いすぎてお腹痛い','#{n}神返し#']]],
+brand:['ドリンクのCMオファー','新しいドリンクブランドからCMのオファー。マネージャーが意見を聞いてきた。',[
+['引き受ける','{n}がドリンクCMに抜擢、ファン買いだめ開始','引き受けると、ファンはコンビニを買い占める勢い。','もう3店舗で完売、節度ある購入を','#{n}CM#'],
+['まずファンに聞く','{n}がファン投票、10万票','バブルで投票すると10万人参加、みんな「受けて！」。','何をしても応援するよ','#{n}ファン投票#'],
+['断って音楽に集中','{n}、CMを辞退「音楽に集中したい」','音楽に集中したいと伝え、新曲への期待がさらに高まった。','音楽に集中する{n}かっこいい、新曲いつ！','#{n}音楽に集中#','いい新曲を作ることに集中する']]],
+rival:['同期があなたの話を','同期のシア・ユーが配信で「実は{n}がうらやましい」と発言。',[
+['返事をしてコラボ配信を約束','{n}とシア・ユーの同期愛、次はコラボ配信','あなたもシア・ユーを尊敬していると返し、両ファンが感動。','同期愛に泣いた、両ファン仲良く','#{n}シアユー#','シア・ユーとコラボ配信する'],
+['練習生時代の写真を投稿','{n}、練習生時代の写真公開　初々しい姿','練習生時代のツーショットでみんな思い出に浸る。','練習生時代かわいすぎ、加工する','#{n}練習生時代#'],
+['コーヒーカーを差し入れ','{n}がシア・ユーの撮影現場にコーヒーカー','コーヒーカーを差し入れ、業界でも気配り上手と評判。','うちの子はこういう優しさなの','#{n}コーヒーカー#']]],
+rain:['雨の中の出待ち','収録が終わると大雨。外ではファンが傘をさして待っている。',[
+['レインコートとココアを差し入れ','{n}が雨の日にココア、ファン「手も心も温かい」','スタッフがレインコートとココアを配り、ファンは心まで温まった。','{n}がくれたココア、もったいなくて飲めない','#{n}ココア#'],
+['外に出て挨拶','{n}、雨の中で手を振る「早く帰って」','雨の中に出て手を振り、早く帰るよう伝えた。後ろでマネージャーが傘を。','雨の中の{n}、今年一番の一枚','#{n}雨の中#'],
+['バブルで帰宅を気遣う','{n}「家に着いたら報告してね」','家に着いたら報告してと伝え、ファンが一人ずつ報告。','帰宅報告！あなたも早く休んでね','#{n}帰宅報告#']]],
+letter:['長いファンレター','あなたの歌のおかげでどん底から抜け出せた、という手紙が届いた。',[
+['直筆で返事','{n}が直筆で返信「あなたも私を照らしてくれた」','直筆で返事を書くと、ファンが掲示板に投稿してみんな号泣。','{n}って本当に手紙を読んでくれてるんだ','#{n}お返事#'],
+['配信で読み上げる','{n}が配信でファンレター朗読、全員静まる','次の配信で手紙を読むと約束。配信で忘れずに！','次の配信でファンレター朗読！時間厳守で','#{n}手紙朗読#','次の配信でファンの手紙を読む'],
+['サイン入りチェキを返す','{n}がサイン入りチェキを返送、ファン「一生の宝物」','サイン入りチェキを送ると、一生の宝物だと喜ばれた。','こんなに心がこもってて、私も欲しい','#{n}チェキのお返し#']]],
+outfit:['衣装がいじられる','今回のステージ衣装に「スタイリストに嫌われてる？」との声。',[
+['次は衣装を変える','{n}が新衣装に、ファン「ついに！」','次のステージで新しい衣装に、ファンは「スタイリストがやっと分かった」と大喜び。','新衣装の加工完了、前のは忘れよう','#{n}新衣装#'],
+['理由を説明して貫く','{n}が衣装を解説「コンセプトの一部」','衣装のコンセプトを説明すると、みんなこの衣装を見直し始めた。','コンセプトがあったんだ！冷静に話そう','#{n}衣装コンセプト#'],
+['次の衣装をファン投票に','{n}がステージ衣装をファン投票、10万票突破','次の衣装を投票で決めることにして、一瞬で10万票。','3番に入れた！絶対3番','#{n}衣装投票#','ファンが選んだ衣装を着る']]],
+birthday:['ファンの誕生日会','ファンクラブが入院中のファンのために小さな誕生日会を開いている。',[
+['お祝い動画を撮る','{n}が入院中のファンに動画「早く元気になって」','お祝い動画を撮ると、最高のプレゼントだとファンが喜んだ。','優しすぎる、あの子はきっと良くなる','#{n}温かいお祝い#'],
+['サイン入りアルバムを送る','{n}が病院にサイン入りアルバム','「退院したらステージを見に来てね」と添えてアルバムを送った。','退院したらステージ見に来てって、泣いた','#{n}サインアルバム#','あのファンに退院後ステージを見てもらう'],
+['退院後に会う約束','{n}、入院中のファンと退院後の再会を約束','退院後にサイン会で会おうと約束し、ファンたちが応援中。','みんなでエールを！サイン会で会おう','#{n}サイン会で会おう#','あのファンとサイン会で会う']]]},
+moodc:[['😴 疲れた','今日は疲れた…'],['🤒 体調不良','ちょっと風邪気味、'],['🥺 落ち込み','今日はちょっと落ち込んでる…'],['🥰 会いたい','みんなに会いたい！'],['😆 嬉しい','今日すごく嬉しい！'],['✨ 楽しみ','楽しみ！']],
+vis:{smile:['笑った！！やられた','この笑顔なら一日中見てられる','口角が上がった瞬間、心臓止まった','スクショした！笑顔が反則','スマイルキラー降臨'],v:['ピース可愛い！！','✌️ 私もピース','✌️✌️✌️','このピースをアイコンにする','手がきれい'],heart:['指ハート！！！倒れる','受け取った受け取った💗','心臓撃ち抜かれた','🫶 ハート返し','今のハート私にだよね'],bigheart:['大きいハート！！！全員絶叫','両手ハートは反則','💗💗💗 大きいハート受け取った','ハート届いた！私たちも大好き'],wave:['手振ってくれてる！！やっほー','私も手振ってる👋','見えてるよー！','手振り可愛い','遠くから手振ってます～'],thumb:['いいねされた！','👍 お返し','先生のお墨付き！','褒められて嬉しい'],love:['今のアイラブユーサイン！！','🤟 受け取りました','私も大好き🤟'],wow:['口あいてて笑った','驚いた顔かわいい','どうしたの？？'],wink:['ウインク！！無理','今のウインクでやられた','片目ビーム成功'],away:['どこ行ったの？？','画面が空っぽ～','待ってるね','お水取りに行った？'],back:['戻ってきた！！','おかえり～','やっと戻った、会いたかった'],dark:['ちょっと暗いかも～電気つけて','もう少し明るいと完璧','暗い！怪談はじまる？'],bright:['今日の光きれい、肌が輝いてる','グラビア撮影みたいな照明','明るくて天使みたい'],color:['今日の{c}系がよく似合う','{c}色の背景すてき','{c}の雰囲気が最高','画面全体が{c}でエモい'],cn:{red:'赤',warm:'暖色',green:'緑',blue:'青',purple:'紫',pink:'ピンク'}},
+visL:{smile:'笑顔',v:'ピース',heart:'指ハート',bigheart:'大きいハート',wave:'手を振る',thumb:'いいね',love:'アイラブユー',wow:'びっくり',wink:'ウインク'},
+vsg:{smile:['笑ってくれた！！この瞬間一生忘れない'],v:['ピースしてくれた！私も✌️'],wave:['手振ってくれてる！！やっほー'],wow:['どうしたの？変なこと言った？笑'],wink:['今ウインクした？？くらくらする'],thumb:['いいねしてもらえた！！'],love:['🤟 私も大好き！！']},
+likes:'いいね {a} · コメント {b}',defFan:'スターライト',ai:'日文'
 },
 ko:{
 cols:['펄 블루','응원 퍼플','벚꽃 핑크','로즈 골드','네온 라임','선셋 오렌지'],tags:['메인보컬','메인댄서','비주얼','예능캐','작곡돌','래퍼'],
@@ -767,7 +917,73 @@ siteCap:['데뷔 자료 레전드 짤','참지 못하고 보정한 한 장','바
 dataLive:'오늘 라이브 최고 {p}명, 댓글 {c}개! 내일도 화이팅!',
 hot:{debut:'#신인{n}데뷔',bubble:'#{n}버블',flip:'#{n}질문답변',live:'#{n}라이브명장면',sign:'#{n}팬싸'},
 hotGen:['#겨울신작','#주말계획','#오늘의코디','#신곡차트','#콘서트티켓팅','#연말시상식','#신상디저트','#드라마시청률'],
-fcm:['홈마님 감사해요','저장 완료','고화질 원해요','레전드다','퍼가요','미쳤다'],okR:{name:['제 이름 불러 줬어!! 평생 들을래','제 이름이 이렇게 예쁜 줄…'],heart:['손하트!! 심장 멈춤','평생 간직할게요'],cheer:['응원 받았으니 만점 받을게요!!','고마워요, 열심히 할게요!'],bday:['최고의 생일 선물!!','평생 기억할 생일'],korean:['한국어 너무 잘해요!!','녹아버렸어'],sign:['To 사인!! 액자에 걸래','소중히 간직할게요'],talk:['진짜 대답해 줬어','너무 다정해…']},c4cm:['똑같이 찍었어요! 인증샷','같이 찍은 기분','프레임 너무 귀여워','벌써 세 번 찍음'],likes:'좋아요 {a} · 댓글 {b}',defFan:'스타라이트',ai:'韓文'
+fcm:['홈마님 감사해요','저장 완료','고화질 원해요','레전드다','퍼가요','미쳤다'],okR:{name:['제 이름 불러 줬어!! 평생 들을래','제 이름이 이렇게 예쁜 줄…'],heart:['손하트!! 심장 멈춤','평생 간직할게요'],cheer:['응원 받았으니 만점 받을게요!!','고마워요, 열심히 할게요!'],bday:['최고의 생일 선물!!','평생 기억할 생일'],korean:['한국어 너무 잘해요!!','녹아버렸어'],sign:['To 사인!! 액자에 걸래','소중히 간직할게요'],talk:['진짜 대답해 줬어','너무 다정해…']},c4cm:['똑같이 찍었어요! 인증샷','같이 찍은 기분','프레임 너무 귀여워','벌써 세 번 찍음'],rc:{
+mood_tired:['{when} {mood}고 했잖아요, 오늘은 밥 잘 챙겨 먹었어요?','{when} {mood}고 해서 계속 걱정했어요, 오늘은 일찍 자요'],
+mood_sick:['{when} {mood}고 했는데 이제 괜찮아요? 약 먹었어요?','{when} {mood}고 들었어요, 무리하지 마요'],
+mood_sad:['{when} {mood}고 했잖아요… 오늘은 좀 나아졌어요?','{when} {mood}고 해서 마음 아팠어요, 우리가 있어요'],
+mood_happy:['{when} {mood}고 해서 저도 하루 종일 행복했어요','{when} {mood}고 했는데 무슨 좋은 일 있었어요?'],
+mood_any:['{when} {mood}고 했죠? 우리도요!!','{when} {mood}고 해서 방송 켜자마자 달려왔어요'],
+food:['{when} {food} 먹었다고 해서 저도 똑같은 거 샀어요!','오늘도 {food}? 가끔은 다른 것도 어때요','{food} 가게에 요즘 찾는 사람이 많대요, 혹시 덕분?'],
+qa:['{when} “{a}”라고 했죠, 저도요!!','“{q}” 답변 “{a}” 캡처해 뒀어요','“{a}” 답변 벌써 외웠어요'],
+prom:['“{p}” 약속했죠, 다 기억해요!','재촉은 아니지만… “{p}” 기다릴게요'],
+promDone:['약속 지켰다! “{p}” 진짜 이뤄졌어','“{p}” 기억해 줬어! 역시 우리 최애'],
+streak:['{k}일 연속 만났어요, 출석!','{k}일 연속, 하루도 안 빠졌어요'],
+live:['{when} 방송 {p}명! 오늘은 기록 깨자','{when} 방송 두 번 다시 봤어요'],
+win:['벌써 {w}번 1위, 더 갖고 싶어요!','{w}관왕! 내 눈이 틀리지 않았어']},
+evt:{
+airport:['공항 패션','새벽 공항, 홈마들의 대포가 이미 당신을 겨누고 있어요. 오늘 사복이 다 찍혔어요!',[
+['카메라에 손 흔들기','{n}, 새벽 공항 손인사… 홈마 사진 10분 만에 1만 RT','손을 흔들자 홈마가 비명, 사진은 10분 만에 리트윗 1만 회를 넘었어요.','공항에서 {n}이(가) 나한테 손 흔들어 줬어!! 고화질 사이트에 올림','#{n}공항손인사#'],
+['마스크 쓰고 빠르게','{n}, 완전 무장으로 공항 등장… 비밀 스케줄 추측','조용히 지나가니 오히려 더 신비로워요. 팬들은 촬영지를 추측 중.','{n} 스케줄은 비공개, 공항 따라가지 말자. 거리두기도 사랑','#{n}비밀스케줄#'],
+['멈춰서 팬에게 사인','{n}, 공항에서 멈춰 사인… 매니저는 시계를','팬 세 명에게 사인하는 동안 매니저는 시계를 봤지만, 팬들은 감동해서 울었어요.','공항에서 {n} 사인 받았어, 아직도 떨려','#{n}팬서비스#']]],
+rumor:['실검 해프닝','심야에 미스터리한 사람과 야식 먹는 사진이 찍혀 ‘#{n}심야데이트#’가 실검에… 사실 매니저예요.',[
+['버블로 유쾌하게 해명','{n} 직접 해명 “우리 매니저예요, 본인은 영광이래요”','매니저와 웃긴 투샷을 올리자 실검이 개그 현장이 됐어요.','매니저님 고생 많아요, 야식은 조금만 ㅋㅋ','#{n}매니저#'],
+['대응 없이 회사에 맡기기','{n} 소속사 “업무 식사였다”','소속사가 짧은 입장을 냈고 잠잠해졌지만, 조금 차가웠어요.','소속사 해명 완료, 휩쓸리지 말고 스밍 집중','#{n}소속사입장#'],
+['오늘 밤 라이브에서 설명','{n} 오늘 밤 라이브 예고, 팬들 “믿어요”','오늘 밤 라이브로 직접 말하겠다고 하자 “믿어요” 댓글이 쏟아졌어요. 꼭 방송하세요!','오늘 밤 꼭 라이브 한대, {n}이(가) 직접 말해 준대','#{n}오늘밤라이브#','오늘 밤 라이브에서 직접 설명하기']]],
+lightbox:['지하철 생일 광고','팬들이 지하철역에 생일 광고를 걸어 줬고, 사진이 팬들 사이에 퍼지고 있어요.',[
+['직접 광고 앞에서 인증','{n} 본인 생일 광고 깜짝 방문, 지나가던 팬 비명','모자를 쓰고 몰래 광고 앞에서 브이, 알아본 팬들의 비명이 끊이지 않아요.','{n} 본인이 광고 보러 왔대!!! 놓쳐서 울어','#{n}광고인증#'],
+['버블로 감사 인사','{n} “광고 글자 하나하나 다 읽었어요”','응원 문구를 다 읽었다고 하자 팬들은 눈물바다.','{n}이(가) 광고 글자 다 읽었대! 내년에도 하자','#{n}생일광고#'],
+['손편지로 답례','{n}, 손편지로 답례… 필체 공개','팬클럽에 손편지를 전했고, 글씨가 귀엽다고 화제예요.','손편지 보고 울었어, 글씨까지 다정해','#{n}손편지#']]],
+meme:['예능 장면이 밈으로','예능에서 놀라서 펄쩍 뛴 장면이 밈으로 퍼지고 있어요.',[
+['직접 리포스트하며 셀프 디스','{n}, 자기 밈 리포스트 “이거 나야?”','“이거 나야?”라며 리포스트, 셀프 디스로 입덕 대량 발생.','{n} 자기 밈 리포스트한 거 웃겨, 나 이걸로 입덕함','#{n}밈#'],
+['따라하기 챌린지 시작','{n} 점프 챌린지 시작, 팬들 줄줄이 참여','챌린지를 시작하자 팬들의 점프 영상이 백 개를 넘었어요.','챌린지 영상 100개 돌파! 태그 잊지 마','#{n}점프챌린지#'],
+['못 본 척하기','{n} “못 봤어요” → 팬 “좋아요 누른 거 봤어”','못 본 척했는데 몰래 누른 좋아요가 들켜 또 실검에.','못 봤다더니 좋아요는 누가 눌렀을까','#{n}몰래좋아요#']]],
+practice:['연습 영상 공개','공식 계정이 연습실에서 땀에 흠뻑 젖은 당신의 영상을 올렸어요.',[
+['더 멋진 버전 찍기','{n} 연습 영상 업그레이드, 춤 실력 인증','더 날카로운 버전을 찍자 팬들은 실력은 숨길 수 없대요. 연습실에서 더 연습해요!','연습 영상 50만 뷰 돌파, 메인댄서 실력 인증','#{n}연습실#'],
+['연습 소감 남기기','{n} “매일 한 시간씩 더 연습해요”','매일 한 시간 더 연습한다고 밝히자 팬들도 자극받았어요.','이렇게 늦게까지 연습하다니, 건강한 야식 먹어요','#{n}노력파#'],
+['땀범벅 셀카 올리기','{n} 땀범벅 셀카에 커뮤 난리','셀카 한 장에 커뮤가 난리 나고, 홈마들은 밤새 보정.','땀 셀카 보정 완료, 조심히 가져가세요','#{n}땀셀카#']]],
+hater:['커뮤의 악플 글','라이브가 불안하다는 글이 인기글에 올랐어요.',[
+['더 노력하겠다고 답하기','{n} “다음 무대로 증명할게요”','다음 무대로 증명하겠다고 하자 팬들은 “기다릴게”.','이래서 {n}을(를) 좋아해, 그릇이 커','#{n}실력으로증명#','다음 무대에서 실력으로 증명하기'],
+['무시하고 연습실로','{n} 침묵, 연습실 불은 새벽까지','대응하지 않고, 연습실 불이 새벽까지 켜진 모습만 찍혔어요.','대응할 필요 없어, 실력이 말해 줄 거야','#{n}새벽연습#'],
+['유머로 넘기기','{n} “고음 들릴 때까지 연습할게요”','재치 있는 답에 악플 글이 오히려 모두의 웃음 포인트가 됐어요.','{n} 답변 보고 숨넘어가게 웃었어','#{n}재치답변#']]],
+brand:['음료 광고 제안','새 음료 브랜드가 모델 제안을 했어요. 매니저가 의견을 물어요.',[
+['광고 수락','{n} 음료 광고 발탁, 팬들 사재기 시작','광고를 수락하자 팬들은 편의점을 싹쓸이하겠대요.','벌써 세 곳 품절, 적당히 사요','#{n}광고#'],
+['먼저 팬들에게 묻기','{n} 팬 투표, 10만 명 참여','버블 투표에 10만 명 참여, 모두 “해!”.','뭘 하든 응원해','#{n}팬투표#'],
+['거절하고 음악에 집중','{n} 광고 고사 “음악에 집중하고 싶어요”','음악에 집중하겠다고 하자 신곡 기대감이 더 커졌어요.','음악에 집중하는 {n} 멋있어, 신곡 언제!','#{n}음악집중#','좋은 신곡 만드는 데 집중하기']]],
+rival:['동기가 당신 이야기를','동기 샤위가 라이브에서 “사실 {n}이(가) 부러워요”라고 말했어요.',[
+['답하고 합방 약속','{n}·샤위 동기 우정, 다음엔 합방','당신도 샤위를 존경한다고 답하자 양쪽 팬 모두 감동.','동기 우정에 울었어, 양 팬덤 평화','#{n}샤위#','샤위와 합동 라이브 하기'],
+['연습생 시절 사진 공개','{n}, 연습생 시절 사진 공개… 풋풋한 모습','연습생 시절 투샷에 모두 추억 소환.','연습생 시절 너무 귀여워, 보정할래','#{n}연습생시절#'],
+['커피차 보내기','{n}, 샤위 촬영장에 커피차','샤위 촬영장에 커피차를 보내 업계에서도 배려심 칭찬.','우리 애는 원래 이렇게 따뜻해','#{n}커피차#']]],
+rain:['빗속의 기다림','녹화가 끝나자 폭우가 쏟아지는데, 밖에서 팬들이 우산을 쓰고 기다리고 있어요.',[
+['우비와 핫초코 보내기','{n} 비 오는 날 핫초코, 팬들 “손도 마음도 따뜻”','스태프가 우비와 핫초코를 나눠 주자 팬들 마음까지 따뜻해졌어요.','{n}이(가) 준 핫초코 아까워서 못 마셔','#{n}핫초코#'],
+['밖으로 나가 인사','{n} 빗속 손인사 “얼른 집에 가요”','빗속으로 나와 손을 흔들며 얼른 가라고 했어요. 뒤에서 매니저가 우산을.','빗속의 {n}, 올해 최고의 한 장','#{n}빗속손인사#'],
+['버블로 귀가 당부','{n} “집에 도착하면 알려 줘요”','집에 도착하면 알려 달라고 하자 팬들이 하나둘 귀가 인증.','집 도착! {n}도 얼른 쉬어요','#{n}귀가인증#']]],
+letter:['긴 팬레터','당신의 노래 덕분에 힘든 시기를 이겨 냈다는 편지가 왔어요.',[
+['손으로 답장','{n} 손편지 답장 “당신도 나를 비춰 줬어요”','손편지로 답장하자 팬이 커뮤에 올려 모두 울었어요.','{n} 진짜 우리 편지 읽는구나','#{n}답장#'],
+['라이브에서 읽기','{n} 라이브에서 팬레터 낭독, 모두 숙연','다음 라이브에서 편지를 읽겠다고 약속했어요. 꼭 지켜요!','다음 라이브에서 팬레터 읽는대! 시간 맞춰','#{n}편지낭독#','다음 라이브에서 팬의 편지 읽기'],
+['사인 폴라로이드 보내기','{n} 사인 폴라 답례, 팬 “평생 보물”','사인 폴라로이드를 보내자 평생 보물이라며 기뻐했어요.','이렇게 정성이라니, 나도 갖고 싶다','#{n}폴라답례#']]],
+outfit:['무대 의상 논란','이번 무대 의상에 “스타일리스트가 싫어하나?”라는 반응이.',[
+['다음엔 의상 바꾸기','{n} 새 무대 의상, 팬들 “드디어!”','다음 무대에서 새 의상, 팬들은 “코디가 드디어 정신 차렸다”.','새 의상 보정 완료, 지난 건 잊자','#{n}새의상#'],
+['이유를 설명하고 고수','{n} 의상 해설 “콘셉트의 일부예요”','의상 콘셉트를 설명하자 다들 이 옷을 다시 보기 시작했어요.','콘셉트가 있었구나! 차분히 얘기해요','#{n}의상콘셉트#'],
+['다음 의상을 팬 투표로','{n} 무대 의상 팬 투표, 10만 표 돌파','다음 의상을 투표로 정하자 순식간에 10만 표.','3번 찍었어! 무조건 3번','#{n}의상투표#','팬들이 뽑은 의상 입기']]],
+birthday:['팬의 생일 파티','팬클럽이 입원 중인 팬을 위해 작은 생일 파티를 열고 있어요.',[
+['축하 영상 찍기','{n} 입원 중인 팬에게 영상 “얼른 나아요”','축하 영상을 찍자 팬들은 최고의 선물이라며 기뻐했어요.','너무 착해, 그 팬은 꼭 나을 거야','#{n}따뜻한축하#'],
+['사인 앨범 보내기','{n} 병원에 사인 앨범 전달','“퇴원하면 무대 보러 와요”라는 메모와 함께 앨범을 보냈어요.','퇴원하면 무대 보러 오라니, 울었어','#{n}사인앨범#','그 팬이 퇴원 후 무대 보러 오게 하기'],
+['퇴원 후 만나기로 약속','{n}, 입원 중인 팬과 퇴원 후 재회 약속','퇴원하면 팬싸에서 만나자고 약속했고, 팬들이 함께 응원 중.','다 같이 응원해! 팬싸에서 만나','#{n}팬싸에서만나#','그 팬과 팬싸인회에서 만나기']]]},
+moodc:[['😴 피곤','오늘 너무 피곤해…'],['🤒 아파','좀 아파요, '],['🥺 우울','오늘 좀 우울해…'],['🥰 보고 싶어','다들 보고 싶어!'],['😆 행복','오늘 너무 행복해!'],['✨ 설레','너무 설레!']],
+vis:{smile:['웃었다!!! 심장 멎음','이 미소 하루 종일 볼 수 있어','입꼬리 올라가는 순간 기절','캡처했어! 미소 반칙','미소 킬러 등장'],v:['브이 너무 귀여워!!','✌️ 나도 브이','✌️✌️✌️','이 브이 프사로 할래','손 너무 예쁘다'],heart:['손하트!!! 쓰러짐','받았다 받았다💗','심장 저격당함','🫶 하트 돌려줄게','지금 하트 나한테 준 거 맞지'],bigheart:['큰 하트!!! 다들 비명','두 손 하트 반칙','💗💗💗 큰 하트 받았어','하트 도착! 우리도 사랑해'],wave:['우리한테 손 흔드는 거야!! 안녕','나도 손 흔드는 중👋','보여요 보여요!','손 흔드는 거 귀여워','멀리서 손 흔들어요~'],thumb:['따봉 받았다!','👍 나도 따봉','선생님 인정!','칭찬받아서 행복해'],love:['방금 사랑해 사인이지!!','🤟 잘 받았어요','나도 사랑해🤟'],wow:['입 크게 벌린 거 웃겨','놀란 표정 귀여워','왜 왜 무슨 일이야??'],wink:['윙크!!! 살려줘','이 윙크에 죽었다','한쪽 눈 공격 성공'],away:['어디 갔어??','화면 비었어~','기다릴게요','물 가지러 갔나?'],back:['돌아왔다!!','어서 와~','드디어 왔다 보고 싶었어'],dark:['좀 어두워요~ 불 켜 줘요','조금만 더 밝으면 완벽','어두워! 무서운 얘기 하는 거야?'],bright:['오늘 조명 너무 좋다, 피부 빛나','화보 찍는 것 같은 조명','너무 밝아 천사 같아'],color:['오늘 {c} 톤 너무 잘 어울려','{c} 배경 예쁘다','{c} 분위기 최고','화면 전체가 {c}라 감성 미쳤다'],cn:{red:'빨간',warm:'따뜻한 노란',green:'초록',blue:'파란',purple:'보라',pink:'핑크'}},
+visL:{smile:'미소',v:'브이',heart:'손하트',bigheart:'큰 하트',wave:'손 흔들기',thumb:'따봉',love:'사랑해',wow:'놀람',wink:'윙크'},
+vsg:{smile:['웃었다!! 이 순간 평생 기억할게'],v:['브이 해 줬다! 나도 ✌️'],wave:['나한테 손 흔들어 줬어!! 안녕'],wow:['왜요? 내가 이상한 말 했나 ㅋㅋ'],wink:['방금 윙크했어?? 어지러워'],thumb:['따봉 받았다!!'],love:['🤟 나도 사랑해!!']},
+likes:'좋아요 {a} · 댓글 {b}',defFan:'스타라이트',ai:'韓文'
 }};
 const INTL=['사랑해요!!','오늘도 수고했어요','진짜 너무 예뻐요','Notice me pls!!','Come to Bangkok please!!','I love you so much!!','You look amazing today','かわいい！','大好き！','รักนะ!!','น่ารักมากกก','สู้ๆ นะคะ','Love from Thailand','好想你！！','台灣粉報到！'];
 const FANS=['Ploy_th','minji_love','Emily_US','Nong_Mint','jiwoo♡','sakura_99','星星的小月亮','Mina♡','小葡萄','阿柚不睡覺','sora_jp','Bella','奶茶去冰','Yuki','koala_tw','桃桃','夜貓子小晴','Jenny','Hana_kr','Coco','Pim_bkk','haru☆','Olivia_UK','seoyeon'];
@@ -928,7 +1144,7 @@ function applyLang(){
   $('#g-staffm').textContent=t('staff');
   if($('#s-main').classList.contains('on')){renderHead();const on=$('#nav .on');go(on?on.dataset.p:'today',1)}
 }
-function setLang(l){if(!CP[l])return;LG=l;try{localStorage.setItem('yiri-lang',l)}catch(e){}QL=null;applyLang()}
+function setLang(l){if(!CP[l])return;LG=l;try{localStorage.setItem('yiri-lang',l)}catch(e){}QL=null;applyLang();try{renderMood();renderVisSet()}catch(e){}}
 ['#o-lang','#m-lang'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(b)setLang(b.dataset.l)}));
 
 /* onboarding */
@@ -1117,7 +1333,7 @@ function startLive(){
 function vwText(){const e=$('#l-vwt');if(e)e.textContent=S.skin==='idol'||S.skin==='concert'?t('watching',{x:fmt(L.vw)}):fmtS(L.vw)}
 function rankText(){const e=$('#l-rank');if(e)e.textContent=S.skin==='dy'?'小时榜 第'+L.rank+'名':t('daily',{r:L.rank})}
 function runLive(){
-  dm('',fill(t('dmStart')),'sys');buzz();vwText();rankText();const pd=promDone('live');if(pd)setTimeout(()=>{toast('💌 '+pd.t);addSubs(rnd(500,1200))},1500);L.rc=recalls().slice(0,3);
+  dm('',fill(t('dmStart')),'sys');buzz();vwText();rankText();const pd=promDone('live');if(pd)setTimeout(()=>{toast('💌 '+pd.t);addSubs(rnd(500,1200))},1500);L.rc=recalls().slice(0,3);L.vis={};if(S.mode==='cam')visStart($('#l-vid'),visLive);
   L.i1=setInterval(()=>{if(Math.random()<.16)dm(pick(FANS),joinTxt(pick(FANS)),'join');else dm(pick(FANS),liveLine());if(Math.random()<.35)hearts(rnd(1,3))},rnd(450,650));
   L.i2=setInterval(()=>{L.t++;const g=L.t<8?.45:.08;L.vw+=(L.tgt-L.vw)*g+(Math.random()-.4)*L.tgt*.03;L.vw=Math.max(50,L.vw);L.tgt*=1.004;if(L.t%6===3&&L.rc&&L.rc.length){const r=L.rc.shift();dm(r.n,r.x,'mem');hearts(3)}
     vwText();if(L.vw>L.peak)L.peak=L.vw;if(L.peak>=10000&&!L.w1){L.w1=1;buzz();dm('',t('w10k'),'sys');ach('w1')}
@@ -1152,7 +1368,7 @@ $('#s-live').addEventListener('click',e=>{const b=e.target.closest('[data-a]');i
   if(a==='tp'){const e2=$('#tp');if(e2.classList.toggle('on'))e2.innerHTML=t('tp',{n:esc(S.name)})}
   if(a==='goods'){dm('',t('goodsOn'),'sys');for(let i=0;i<6;i++)setTimeout(()=>dm(pick(FANS),pick(CP.zh.skx.xhs)),i*200+300)}
 });
-function endLive(){clearInterval(L.i1);clearInterval(L.i2);L.off=1;MM().lastLive={d:today(),p:Math.round(L.peak)};L.snap=snapURL();stopCam();$('#l-vid').pause();
+function endLive(){clearInterval(L.i1);clearInterval(L.i2);L.off=1;visStop();$('#l-vis').hidden=true;{const vk=Object.keys(L.vis||{}).filter(k=>(P('visL')||CP.zh.visL)[k]);if(vk.length)feed(t('fVis',{x:vk.map(k=>(P('visL')||CP.zh.visL)[k]).join('、')}))}MM().lastLive={d:today(),p:Math.round(L.peak)};L.snap=snapURL();stopCam();$('#l-vid').pause();
   const add=Math.round(L.peak*.12+L.cm*4+L.hs),shown=fmt(add*COS[S.co][1]);S.lives++;S.peak=Math.max(S.peak,Math.round(L.peak));S.done[3]=1;ach('live');checkKPI();
   $('#s-live').classList.remove('on');$('#s-main').classList.add('on');
   const quote=L.said.length?pick(L.said):t('defQuote');
@@ -1235,7 +1451,7 @@ function startSign(){
    if(rc)G.q[0]=Object.assign(G.q[0],{n:rc.n,req:rc.x,type:'talk',mem:1})}
   G.i=-1;G.signed=0;
   const sf=$('#g-self');if(PHOTO)sf.style.backgroundImage='url('+PHOTO+')';else{sf.style.backgroundImage='';sf.style.background='linear-gradient(160deg,var(--c),#000)'}
-  nextFan(true);fan3dStart();
+  nextFan(true);fan3dStart();if(S.mode==='cam')setTimeout(()=>visStart($('#g-vid'),visSign),600);
 }
 function say(x){G.speakUntil=performance.now()+Math.min(4200,Math.max(900,String(x).length*130));const e=$('#g-sub');e.style.animation='none';void e.offsetWidth;e.style.animation='';e.innerHTML='<b style="color:var(--c)">'+esc(G.f.n)+'</b>'+esc(x)}
 function nextFan(first){
@@ -1275,7 +1491,7 @@ const sayBack=()=>{const v=$('#g-say').value.trim();if(!v)return;memCapture(v,'s
   ai(`一對一視訊簽售會，你只扮演其中一位粉絲「${f.n}」，你剛才對偶像說「${f.req}」，現在偶像回應你。請只寫這位粉絲聽完後的一句激動回應（1 則，用${P('ai')}）`,v,1,null).then(r=>{if(G.f!==f)return;say(r&&r.fans[0]?clean(r.fans[0].text,60):fill(pick(a)))})};
 $('#g-mic').addEventListener('click',e=>micListen($('#g-say'),sayBack,e.currentTarget));$('#g-send').addEventListener('click',sayBack);$('#g-say').addEventListener('keydown',e=>{if(e.key==='Enter')sayBack()});
 function endSign(){
-  fan3dStop();stopCam();$('#g-vid').pause();$('#s-sign').classList.remove('on');$('#s-main').classList.add('on');S.signs+=G.signed;S.done[4]=1;if(G.signed)ach('sign');checkKPI();
+  visStop();$('#g-vis').hidden=true;fan3dStop();stopCam();$('#g-vid').pause();$('#s-sign').classList.remove('on');$('#s-main').classList.add('on');S.signs+=G.signed;S.done[4]=1;if(G.signed)ach('sign');checkKPI();
   const add=900+G.signed*400;
   G.q.slice(0,3).forEach(f=>post(f.n,'fsr',pick(P('fsr'))));
   hot('sign');feed(t('fSign',{n:G.q.length,s:G.signed}));
@@ -1516,8 +1732,8 @@ $('#rg-go').addEventListener('click',rgStart);$('#rg-x').addEventListener('click
 const dayNum=d=>{const[a,b,c]=String(d).split('-').map(Number);return Math.floor(new Date(a,b-1,c)/864e5)};
 const ago=d=>dayNum(today())-dayNum(d);
 const MM=()=>{const m=S.mem=S.mem||{};m.qa=m.qa||{};m.prom=m.prom||[];m.bond=m.bond||{};m.streak=m.streak||{n:0,last:''};const st=m.streak,td=today();if(st.last!==td){st.n=st.last&&ago(st.last)===1?st.n+1:1;st.last=td;save()}return m};
-const MOODRE=[['tired',/累|疲|沒睡|好睏|想睡|忙翻|tired|exhausted|疲れ|피곤/i],['sick',/感冒|生病|頭痛|不舒服|發燒|sick|風邪|아파/i],['sad',/難過|心情不好|低落|哭了|委屈|sad|悲し|슬퍼/i],['miss',/想你們|想念|好想|miss you|会いたい|보고 싶/i],['happy',/開心|快樂|幸福|好棒|超讚|happy|嬉し|행복/i],['excited',/期待|興奮|緊張|excited|楽しみ|설레/i]];
-const FOODS=['牛肉麵','珍珠奶茶','珍奶','拉麵','火鍋','炸雞','咖啡','奶茶','壽司','披薩','漢堡','沙拉','便當','泡麵','甜點','蛋糕','冰淇淋','炒飯','烤肉','韓式烤肉','辣炒年糕','部隊鍋','拌飯','炸醬麵','鹹酥雞','滷肉飯','小籠包','水餃','鬆餅','草莓','芒果','豆花','雞排','咖哩','義大利麵','麻辣燙','pizza','ramen','burger','sushi','coffee'];
+const MOODRE=[['tired',/累|疲|沒睡|好睏|想睡|忙翻|tired|exhausted|疲れ|피곤/i],['sick',/感冒|生病|頭痛|不舒服|發燒|sick|風邪|아파/i],['sad',/難過|心情不好|低落|哭了|委屈|sad|feeling down|feeling low|悲し|落ち込|슬퍼|우울/i],['miss',/想你們|想念|好想|miss you|会いたい|보고 싶/i],['happy',/開心|快樂|幸福|好棒|超讚|happy|嬉し|행복/i],['excited',/期待|興奮|緊張|excited|楽しみ|설레/i]];
+const FOODS=['牛肉麵','珍珠奶茶','珍奶','拉麵','火鍋','炸雞','咖啡','奶茶','壽司','披薩','漢堡','沙拉','便當','泡麵','甜點','蛋糕','冰淇淋','炒飯','烤肉','韓式烤肉','辣炒年糕','部隊鍋','拌飯','炸醬麵','鹹酥雞','滷肉飯','小籠包','水餃','鬆餅','草莓','芒果','豆花','雞排','咖哩','義大利麵','麻辣燙','pizza','ramen','burger','sushi','coffee','bubble tea','boba','milk tea','fried chicken','tteokbokki','bibimbap','kimchi','pasta','salad','sandwich','noodles','curry','ice cream','ラーメン','寿司','カレー','たこ焼き','うどん','そば','焼肉','コーヒー','カフェラテ','タピオカ','떡볶이','라면','치킨','비빔밥','김밥','삼겹살','커피','아이스크림','버블티'];
 function memCapture(x,src){if(!x)return;const td=today();let hit=false;
   for(const[k,re]of MOODRE)if(re.test(x)){MM().mood={v:k,d:td,src};hit=true;break}
   let f=FOODS.find(w=>x.toLowerCase().includes(w.toLowerCase()));
@@ -1532,8 +1748,8 @@ const fresh=m=>m&&ago(m.d)<=6;
 const whenTx=d=>{const a=ago(d);return a<=0?t('wNow'):a===1?t('wYday'):t('wAgo')};
 const roleOf=n=>(CORE.find(c=>c[0]===n)||[0,'new'])[1];
 function recalls(){const R=[],L=P('rc')||CP.zh.rc,mf={tired:t('mTired'),sick:t('mSick'),sad:t('mSad'),miss:t('mMiss'),happy:t('mHappy'),excited:t('mExcited')};
-  if(fresh(MM().mood))R.push({_k:'mood',n:'阿珍媽媽粉',c:'mom',x:fill(pick(L['mood_'+MM().mood.v]||L.mood_tired)).replace('{when}',whenTx(MM().mood.d)).replace('{mood}',mf[MM().mood.v])});
-  if(fresh(MM().food)){const fn=pick(['Luna_站','剛入坑的小蔡','阿珍媽媽粉']);R.push({n:fn,c:roleOf(fn),x:fill(pick(L.food)).replace('{when}',whenTx(MM().food.d)).replace(/\{food\}/g,MM().food.v).replace(/\{eat\}/g,/咖啡|奶茶|珍奶|茶|coffee|可可|果汁/i.test(MM().food.v)?'喝':'吃')})}
+  if(fresh(MM().mood))R.push({_k:'mood',n:'阿珍媽媽粉',c:'mom',x:fill(pick(L['mood_'+MM().mood.v]||L.mood_any||L.mood_tired)).replace('{when}',whenTx(MM().mood.d)).replace('{mood}',mf[MM().mood.v])});
+  if(fresh(MM().food)){const fn=pick(['Luna_站','剛入坑的小蔡','阿珍媽媽粉']);R.push({n:fn,c:roleOf(fn),x:fill(pick(L.food)).replace('{when}',whenTx(MM().food.d)).replace(/\{food\}/g,MM().food.v).replace(/\{eat\}/g,/咖啡|奶茶|珍奶|茶|coffee|tea|boba|可可|果汁|コーヒー|ラテ|タピオカ|커피|버블티/i.test(MM().food.v)?'喝':'吃')})}
   const qa=Object.entries(MM().qa).filter(([q,v])=>fresh(v));if(qa.length){const[q,v]=pick(qa);R.push({n:v.who||'Alex_KR',c:roleOf(v.who),x:pick(L.qa).replace('{when}',whenTx(v.d)).replace('{a}',v.a.slice(0,16)).replace('{q}',q)})}
   const pr=MM().prom.find(p=>!p.done&&ago(p.d)<=14);if(pr)R.push({n:pr.who||'剛入坑的小蔡',c:roleOf(pr.who),x:pick(L.prom).replace('{p}',pr.t)});
   const pd=MM().prom.find(p=>p.done&&ago(p.done)<=1);if(pd)R.push({_k:'promDone',n:pd.who||'數據組小林',c:roleOf(pd.who||'數據組小林'),x:pick(L.promDone).replace('{p}',pd.t)});
@@ -1552,7 +1768,8 @@ function renderMemBook(){const e=$('#m-mem');if(!e)return;const mf={tired:t('mTi
 $('#m-mem').addEventListener('click',e=>{const b=e.target.closest('[data-forget]');if(!b)return;const id=b.dataset.forget;if(id==='mood')delete MM().mood;else if(id==='food')delete MM().food;else if(id.startsWith('qa:'))delete MM().qa[id.slice(3)];else if(id.startsWith('p:'))MM().prom.splice(+id.slice(2),1);save();renderMemBook()});
 
 /* --- 每日微劇情 --- */
-function todayEvent(){const evs=P('events')||CP.zh.events;const h=dayNum(today())*7919+String(S.name).length*31;return evs[h%evs.length]}
+function todayEvent(){const evs=CP.zh.events;const h=dayNum(today())*7919+String(S.name).length*31;const ev=evs[h%evs.length],x=(P('evt')||{})[ev.id];if(!x||LG==='zh')return ev;
+  return Object.assign({},ev,{t:x[0],d:x[1],c:ev.c.map((c,i)=>{const y=x[2][i]||[];return Object.assign({},c,{l:y[0]||c.l,h:y[1]||c.h,o:y[2]||c.o,post:c.post?[c.post[0],c.post[1],y[3]||c.post[2]]:null,hot:y[4]||c.hot,prom:c.prom?(y[5]||c.prom):undefined})})})}
 function renderEvent(){const e=$('#t-ev');if(!e)return;const ev=todayEvent(),done=S.ev&&S.ev.d===today();
   e.innerHTML=`<div class="evh"><span>${t('evTag')}</span><small>${today()}</small></div><b>${esc(fill(ev.t))}</b><p>${esc(fill(ev.d))}</p>`+(done?`<div class="evd">${esc(t('evDone'))}：${esc(fill(ev.c[S.ev.c].o))}</div><small class="note">${t('evTomorrow')}</small>`:`<div class="evc">${ev.c.map((c,i)=>`<button class="ghost" data-c="${i}">${esc(fill(c.l))}</button>`).join('')}</div>`)}
 $('#t-ev').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const ev=todayEvent(),ci=+b.dataset.c,c=ev.c[ci];if(S.ev&&S.ev.d===today())return;
@@ -1563,6 +1780,70 @@ $('#t-ev').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(
   modal(`<div class="newsc"><small>${t('news')}</small><div class="hl">${esc(head)}</div><p>${esc(fill(c.o))}</p><span>${esc(t('newsFake'))} · ${today()}</span></div><div class="row" style="margin-top:12px;justify-content:center"><b style="color:var(--c)">${t('rgFans',{x:fmt(c.f*COS[S.co][1])})}</b></div><button class="btn" id="ev-ok" style="width:100%;margin-top:12px">${t('cool')}</button>`);
   $('#ev-ok').onclick=()=>{closeM();addSubs(c.f);renderToday()};buzz()});
 
+/* ===== 端側視覺：MediaPipe 手勢＋臉部，全部在手機上跑，不上傳任何畫面 ===== */
+const MPV='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14',MPM='https://storage.googleapis.com/mediapipe-models/';
+const VIS={on:0,ld:null,gr:null,fl:null,vid:null,cb:null,to:0,n:0,cd:{},wx:[],hf:0,face:1,noF:0,sm:0,cv:null,lastC:0};
+function visLoad(){if(VIS.ld)return VIS.ld;
+  VIS.ld=(async()=>{let m;try{m=await import(MPV+'/vision_bundle.mjs')}catch(e){m=await import(MPV+'/+esm')}
+    const fs=await m.FilesetResolver.forVisionTasks(MPV+'/wasm');
+    const mk=async(C,path,o)=>{for(const d of['GPU','CPU']){try{return await C.createFromOptions(fs,Object.assign({baseOptions:{modelAssetPath:MPM+path,delegate:d},runningMode:'VIDEO'},o))}catch(e){if(d==='CPU')throw e}}};
+    VIS.gr=await mk(m.GestureRecognizer,'gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task',{numHands:2});
+    try{VIS.fl=await mk(m.FaceLandmarker,'face_landmarker/face_landmarker/float16/1/face_landmarker.task',{numFaces:1,outputFaceBlendshapes:true})}catch(e){console.warn('face',e)}
+    return true})().catch(e=>{console.warn('vision',e);VIS.ld=null;return false});
+  return VIS.ld}
+function visStart(v,cb){visStop();if(S.vision===false)return;Object.assign(VIS,{on:1,vid:v,cb,n:0,cd:{},wx:[],hf:0,face:1,noF:0,sm:0,lastC:performance.now()-1500});cb('status','load');
+  visLoad().then(ok=>{if(VIS.on&&VIS.cb===cb)cb('status',ok?'on':'lite')});VIS.to=setTimeout(visTick,400)}
+function visStop(){VIS.on=0;clearTimeout(VIS.to);VIS.cb=null}
+function visEmit(k,d,cool=5000){const now=performance.now();if((VIS.cd[k]||0)>now)return;VIS.cd[k]=now+cool;VIS.cb&&VIS.cb(k,d)}
+const vd=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+function visHands(r,now){const G=r.gestures||[],H=r.landmarks||[];let heartHand=false,open=null;
+  if(H.length===2){const[a,b]=H;const s=(vd(a[0],a[9])+vd(b[0],b[9]))/2;if(vd(a[4],b[4])<s*.7&&vd(a[8],b[8])<s*.7&&Math.abs(a[8].y-a[4].y)>s*.3){VIS.bh=(VIS.bh||0)+1;if(VIS.bh>=2)visEmit('bigheart',0,7000)}else VIS.bh=0}
+  H.forEach((L,i)=>{const g=G[i]&&G[i][0],nm=g&&g.score>.6?g.categoryName:'',hs=vd(L[0],L[9])||.1;
+    const fold=j=>vd(L[j],L[0])<vd(L[j-2],L[0])*1.08;
+    if(nm==='Victory')visEmit('v',0,6000);else if(nm==='Thumb_Up')visEmit('thumb',0,6000);else if(nm==='ILoveYou')visEmit('love',0,7000);
+    else if(nm==='Open_Palm')open=L[0].x;
+    if(nm!=='Open_Palm'&&nm!=='Victory'&&vd(L[4],L[8])<hs*.32&&fold(12)&&fold(16)&&fold(20)&&Math.min(L[4].y,L[8].y)<L[5].y)heartHand=true});
+  VIS.hf=heartHand?VIS.hf+1:0;if(VIS.hf>=2)visEmit('heart',0,6000);
+  if(open!=null){VIS.wx.push([now,open]);VIS.wx=VIS.wx.filter(p=>now-p[0]<1600);const xs=VIS.wx.map(p=>p[1]);let turns=0;for(let i=2;i<xs.length;i++)if((xs[i]-xs[i-1])*(xs[i-1]-xs[i-2])<0&&Math.abs(xs[i]-xs[i-1])>.012)turns++;
+    if(xs.length>=4&&Math.max(...xs)-Math.min(...xs)>.1&&turns>=1){visEmit('wave',0,6000);VIS.wx=[]}}else VIS.wx=[]}
+function visFace(r,now){const B=r.faceBlendshapes&&r.faceBlendshapes[0];
+  if(!r.faceLandmarks||!r.faceLandmarks.length){if(VIS.face){VIS.noF=now;VIS.face=0}else if(now-VIS.noF>4500&&!VIS.gone){VIS.gone=1;visEmit('away',0,15000)}return}
+  if(!VIS.face){VIS.face=1;if(VIS.gone){VIS.gone=0;visEmit('back',0,10000)}}if(!B)return;
+  const c={};B.categories.forEach(x=>c[x.categoryName]=x.score);
+  const sm=((c.mouthSmileLeft||0)+(c.mouthSmileRight||0))/2;VIS.sm=sm>.5?VIS.sm+1:0;if(VIS.sm>=2)visEmit('smile',0,9000);
+  if((c.jawOpen||0)>.55&&sm<.3)visEmit('wow',0,9000);
+  const bl=c.eyeBlinkLeft||0,br=c.eyeBlinkRight||0;if(Math.abs(bl-br)>.5&&Math.max(bl,br)>.6)visEmit('wink',0,9000)}
+function visColor(v){const c=VIS.cv||(VIS.cv=document.createElement('canvas'));c.width=c.height=24;const x=c.getContext('2d',{willReadFrequently:true});
+  try{x.drawImage(v,0,0,24,24)}catch(e){return}const d=x.getImageData(0,0,24,24).data;let lum=0,n=0;const hb={red:0,warm:0,green:0,blue:0,purple:0,pink:0};
+  for(let i=0;i<d.length;i+=4){const r=d[i]/255,g=d[i+1]/255,b=d[i+2]/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b);lum+=.299*d[i]+.587*d[i+1]+.114*d[i+2];n++;
+    const s=mx?(mx-mn)/mx:0;if(s<.35||mx<.25)continue;let h=mx===mn?0:mx===r?((g-b)/(mx-mn))%6:mx===g?(b-r)/(mx-mn)+2:(r-g)/(mx-mn)+4;h=(h*60+360)%360;
+    hb[h<15||h>=345?'red':h<70?'warm':h<165?'green':h<255?'blue':h<290?'purple':'pink']++}
+  lum/=n;if(lum<45)visEmit('dark',0,30000);else if(lum>205)visEmit('bright',0,40000);
+  const top=Object.entries(hb).sort((a,b)=>b[1]-a[1])[0];if(top[1]/n>.28)visEmit('color',top[0],45000);return{lum,top}}
+function visTick(){if(!VIS.on)return;const v=VIS.vid,now=performance.now();
+  try{if(v&&v.videoWidth&&!v.paused&&v.readyState>=2){
+    if(now-VIS.lastC>2500){VIS.lastC=now;visColor(v)}
+    VIS.n++;if(VIS.gr&&(VIS.n%2||!VIS.fl))visHands(VIS.gr.recognizeForVideo(v,now),now);else if(VIS.fl)visFace(VIS.fl.detectForVideo(v,now),now)}}catch(e){console.warn(e)}
+  VIS.to=setTimeout(visTick,VIS.gr?110:600)}
+function visBadge(el,st){if(!el)return;el.hidden=!st;el.textContent=st?t('vis_'+st):''}
+function visPop(el,k){if(!el)return;const em={smile:'😊',v:'✌️',heart:'🫶',bigheart:'💗',wave:'👋',thumb:'👍',love:'🤟',wow:'😮',wink:'😉'}[k];if(!em)return;
+  el.innerHTML=`<b>${em}</b><small>${esc(t('visGot',{x:(P('visL')||CP.zh.visL)[k]}))}</small>`;el.classList.remove('on');void el.offsetWidth;el.classList.add('on')}
+function visLive(k,d){if(L.off)return;if(k==='status'){visBadge($('#l-vis'),d);return}
+  const V=P('vis')||CP.zh.vis;let pool=V[k];if(!pool)return;
+  if(k==='color')pool=pool.map(x=>x.replace('{c}',(V.cn||CP.zh.vis.cn)[d]||d));
+  visPop($('#l-pop'),k);L.vis=L.vis||{};L.vis[k]=(L.vis[k]||0)+1;
+  const n=/smile|heart|bigheart|wave|v|love|wink/.test(k)?rnd(4,7):rnd(2,3);for(let i=0;i<n;i++)setTimeout(()=>{if(!L.off)dm(pick(FANS),fill(pick(pool)))},i*260);
+  if(/heart|bigheart|love/.test(k))hearts(10);else if(/smile|wink|v|wave/.test(k))hearts(5);
+  if(!/dark|away|color|bright|back/.test(k)){L.hs+=n*3;L.tgt*=1.03;buzz()}}
+function visSign(k,d){if(k==='status'){visBadge($('#g-vis'),d);return}if(!G.f)return;visPop($('#g-pop'),k);
+  if(/heart|bigheart|love/.test(k)){if(taskMet(G.f,'heart'))return doneTask();G.joyUntil=performance.now()+2600;say(pick(P('reH')));buzz();return}
+  const V=P('vsg')||CP.zh.vsg;if(V[k]){G.joyUntil=performance.now()+2600;say(pick(V[k]))}}
+
+function renderMood(){const e=$('#b-mood');if(e)e.innerHTML=(P('moodc')||CP.zh.moodc).map((m,i)=>`<button class="chip" data-m="${i}">${esc(m[0])}</button>`).join('')}
+$('#b-mood').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=(P('moodc')||CP.zh.moodc)[+b.dataset.m],i=$('#b-txt');i.value=m[1]+(i.value&&!i.value.startsWith(m[1])?i.value:'');i.focus()});
+function renderVisSet(){const b=$('#m-vis');if(b)b.textContent=(S.vision===false?'⚪ ':'🟢 ')+t(S.vision===false?'visOffB':'visOnB')}
+$('#m-vis').addEventListener('click',()=>{S.vision=S.vision===false;save();renderVisSet();buzz()});
+renderMood();renderVisSet();
 ['#t-4c','#f-4c'].forEach(id=>$(id).addEventListener('click',open4c));
 applyLang();avaStyle($('#o-ava'));drawThumbs();
 if(S.name){$('#s-onb').classList.remove('on');$('#s-main').classList.add('on');renderHead();go('today')}
