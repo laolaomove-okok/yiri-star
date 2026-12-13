@@ -17,6 +17,7 @@ button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;min-height:44px}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--c);outline-offset:2px}
 input,textarea{font-size:16px;width:100%;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:11px 14px}
+[hidden]{display:none!important}
 .num{font-variant-numeric:tabular-nums;font-weight:900}
 .btn{background:var(--c);color:#fff;border-radius:999px;padding:12px 22px;font-weight:700}
 .ghost{border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-weight:500}
@@ -129,6 +130,8 @@ nav .live span{position:absolute;top:-18px;left:50%;transform:translateX(-50%);w
   <div class="hd"><div class="ava hava"></div><div><h2 class="hname"></h2><span class="lv hlv"></span></div></div>
   <div class="big"><small data-t="subs"></small><span class="num sn">0</span><small id="t-today"></small></div>
   <button class="card unl" id="t-unl"></button>
+  <button class="card c4e" id="t-4c"><b data-t="c4Entry"></b><small class="t4ct"></small></button>
+  <div class="sec" data-t="kpiT"></div><div id="t-kpi"></div>
   <div class="sec" data-t="sched"></div>
   <div id="t-sch"></div>
   <div class="sec" data-t="feedT"></div>
@@ -225,6 +228,7 @@ nav .live span{position:absolute;top:-18px;left:50%;transform:translateX(-50%);w
 .sgn div{flex:1}.sgn b{font-size:18px;display:block}.sgn small{opacity:.75}
 </style>
 <div class="pane" id="p-fans">
+  <button class="card c4e" id="f-4c" style="margin-bottom:8px"><b data-t="c4Entry"></b><small class="t4ct"></small></button>
   <div class="sgn"><div><b data-t="signT"></b><small data-t="signD"></small></div><button class="btn" id="f-sign" data-t="start"></button></div>
   <div class="sec" data-t="hotT"></div>
   <div id="f-hot"></div>
@@ -248,6 +252,8 @@ nav .live span{position:absolute;top:-18px;left:50%;transform:translateX(-50%);w
   <div class="sec" data-t="achT"></div>
   <div id="m-ach"></div>
   <div id="m-sigw" hidden><div class="sec" data-t="lastSig"></div><img id="m-sig" alt=""></div>
+  <div class="sec" data-t="binderT"></div><button class="btn" id="m-claim" hidden data-t="claimBtn" style="margin-bottom:8px"></button><div class="binder" id="m-binder"></div>
+  <div class="sec" data-t="tierT"></div><div id="m-tier"></div>
   <div class="sec" data-t="settings"></div>
   <div class="lbl" data-t="lang"></div><div class="chips" id="m-lang" style="margin-bottom:14px"></div>
   <button class="ghost" id="m-reset" data-t="reset"></button>
@@ -266,6 +272,17 @@ nav .live span{position:absolute;top:-18px;left:50%;transform:translateX(-50%);w
 
 <style>
 
+.c4e{display:block;width:100%;text-align:left;border:0;color:#fff;background:linear-gradient(120deg,var(--c),color-mix(in srgb,var(--c) 40%,#ff9ab8));margin-bottom:8px}.c4e b{display:block;font-size:16px}.c4e small{opacity:.9}
+.kpi .kh,.tier .kh{display:flex;justify-content:space-between;gap:8px}.kpi .kh span{font-size:13px;color:var(--mute);font-weight:700}.kpi small{font-size:12px;color:var(--mute)}.kpi.ok{outline:2px solid var(--c)}.kpi.ok .kh span{color:var(--c)}
+.binder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;perspective:600px}
+.pc{position:relative;aspect-ratio:54/85;border-radius:10px;overflow:hidden;padding:0;min-height:0;background:#ddd;box-shadow:0 2px 8px #0002;transition:transform .15s}.pc img{width:100%;height:100%;object-fit:cover;display:block}.pc img:not([src]){visibility:hidden}
+.pc .rk{position:absolute;top:5px;left:5px;font-size:10px;font-weight:900;background:#fff;color:#16161a;border-radius:4px;padding:0 5px}.pc.sr .rk{background:#7bdff2}.pc.ssr .rk{background:linear-gradient(90deg,#f7d774,#ff9ab8,#9ad1f5)}
+.pc small{position:absolute;left:0;right:0;bottom:0;background:#000a;color:#fff;font-size:10px;padding:3px 4px;line-height:1.25}
+.pc.locked{background:repeating-linear-gradient(45deg,#c9c9d1 0 8px,#bdbdc6 8px 16px)}.pc.locked::before{content:'?';position:absolute;inset:0;display:grid;place-items:center;font-size:40px;font-weight:900;color:#fff8}
+.holo{position:absolute;inset:0;pointer-events:none;display:none;background:linear-gradient(115deg,transparent 20%,#ff7ad966 35%,#7afcff66 45%,#fff27a66 55%,#a07aff66 65%,transparent 80%);background-size:250% 250%;background-position:var(--x,50%) var(--y,50%);mix-blend-mode:color-dodge}.pc.ssr .holo{display:block}
+.pcv{text-align:center}.pc.big{width:70%;margin:0 auto 10px;box-shadow:0 10px 30px #0005}
+.polaw{position:relative}.polaw img,.polaw canvas{width:100%;display:block;border-radius:6px}.polaw canvas{position:absolute;inset:0;touch-action:none}
+.tier ul{margin:6px 0;padding-left:18px;font-size:13px}.tier.on{outline:2px solid var(--c)}.tier .cur{color:var(--c);font-weight:900}.tier .ghost{min-height:36px;padding:6px 14px;font-size:13px}
 .unl{display:block;width:100%;text-align:left;border:0;margin-bottom:6px;color:inherit}.unl b{display:block;font-size:15px}.unl small{color:var(--mute);font-size:12px}
 .pb{height:8px;border-radius:99px;background:var(--line);margin:8px 0;overflow:hidden}.pb i{display:block;height:100%;background:var(--c);border-radius:99px}
 .ul{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.ul span{font-size:12px;font-weight:700;border:1px solid var(--c);color:var(--c);border-radius:999px;padding:2px 9px}
@@ -409,6 +426,24 @@ nav .live span{position:absolute;top:-18px;left:50%;transform:translateX(-50%);w
   <div id="mir"><div><span data-th="mirror"></span><br><span class="num" id="mir-n" style="font-size:40px">3</span></div></div>
 </section>
 
+<style>
+#s-4c{overflow:auto;padding:0 0 24px}.c4top{display:flex;align-items:center;gap:10px;padding:10px 12px}.c4top b{flex:1}.c4top .xb{color:#fff}
+#c4-cam{padding:0 16px;display:flex;flex-direction:column;gap:12px;align-items:center}.c4v{position:relative;width:100%;max-width:380px;aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:#222}
+#c4-vid{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}#c4-cd{position:absolute;inset:0;display:none;place-items:center;font-size:120px;font-weight:900;color:#fff;text-shadow:0 4px 30px #000a}#c4-cd.on{display:grid}
+#c4-fl{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}#c4-fl.on{animation:flash .45s}@keyframes flash{0%{opacity:1}100%{opacity:0}}
+#c4-go{width:100%;max-width:380px;padding:15px;font-size:18px}#c4-go:disabled{opacity:.5}
+#c4-edit{padding:0 14px}.c4r{background:#000;border-radius:14px;padding:8px;text-align:center}#c4-res{max-width:100%;max-height:52vh;object-fit:contain}
+.c4th{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0}.c4th button{position:relative;padding:0;border-radius:10px;overflow:hidden;min-height:0}.c4th img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}.c4th small{position:absolute;left:0;right:0;bottom:0;background:#000a;font-size:11px;color:#fff}
+#c4-opt .lbl{color:#fff;margin:10px 0 6px}#c4-opt .chip{background:#ffffff1a;border-color:#ffffff33;color:#fff}#c4-opt .chip.on{background:var(--c);border-color:var(--c)}.chip.lk{opacity:.45}.c4b{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:8px}.c4b .btn{grid-column:1/-1;padding:14px}.c4b .ghost{color:#fff;border-color:#ffffff55}.c4b .btn{flex:1}
+</style>
+<section id="s-4c" class="scr imm">
+  <div class="c4top"><button class="xb" id="c4-x" data-tl="end"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:22px;height:22px"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b data-t="c4T"></b><span class="num" id="c4-n"></span></div>
+  <div id="c4-cam"><div class="c4v"><video id="c4-vid" playsinline muted autoplay></video><div id="c4-cd"></div><div id="c4-fl"></div></div>
+    <p class="note" id="c4-nocam" hidden style="color:#fffc"><span data-t="c4NoCam"></span> <label class="ghost" style="cursor:pointer;color:#fff"><span data-t="album"></span><input type="file" accept="image/*" multiple id="c4-file" hidden></label></p>
+    <button class="btn" id="c4-go" data-t="c4Go"></button></div>
+  <div id="c4-edit" hidden><div class="c4r"><img id="c4-res" alt=""></div><div class="c4th" id="c4-th"></div><div id="c4-opt"></div>
+    <div class="row c4b"><button class="ghost" id="c4-pola" data-t="mkPola"></button><button class="ghost" id="c4-save" data-t="saveBtn"></button><button class="btn" id="c4-post" data-t="postBtn"></button></div></div>
+</section>
 <div id="modal"><div class="box" id="m-box"></div></div>
 <div id="toast"></div>
 </div>
@@ -444,6 +479,7 @@ nextUnlock:['下一級「{l}」還差 {x} 粉絲','{x} more fans to reach “{l}
 task:['粉絲請求：','Fan request: ','ファンのお願い：','팬 요청: '],taskHow:['完成後粉絲會特別開心，還會多漲粉','Fulfil it for a special reaction and bonus fans','叶えると特別な反応＋ファン増加','들어주면 특별 반응 + 팬 증가'],taskDone:['已滿足粉絲請求！粉絲數增加','Request fulfilled! Bonus fans','お願い達成！ファン増加','요청 완료! 팬 증가'],
 tk_name:['叫出 {n} 的名字（按「叫名字」或用麥克風說出來）','Say {n}’s name (tap “Say name” or say it)','{n}の名前を呼ぶ（「名前を呼ぶ」かマイクで）','{n}의 이름 부르기 (버튼 또는 마이크)'],tk_heart:['比心給 {n}（按「比心」）','Give {n} a finger heart (tap “Finger heart”)','{n}に指ハート（「指ハート」）','{n}에게 손하트 (손하트 버튼)'],tk_cheer:['幫 {n} 加油打氣（說「加油」）','Cheer {n} on (say “fighting” / “good luck”)','{n}を応援（「がんばって」）','{n} 응원하기 (“화이팅”)'],tk_bday:['祝 {n} 生日快樂','Wish {n} happy birthday','{n}に誕生日おめでとう','{n}에게 생일 축하'],tk_korean:['用韓文跟 {n} 說一句話','Say something to {n} in Korean','{n}に韓国語で一言','{n}에게 한국어로 한마디'],tk_sign:['在簽名板寫「To. {n}」','Write “To. {n}” on the signing pad','サインボードに「To. {n}」','사인판에 “To. {n}” 쓰기'],tk_talk:['回答 {n} 的問題（打字或按麥克風）','Answer {n} (type or use the mic)','{n}に答える（入力かマイク）','{n}에게 대답하기 (입력 또는 마이크)'],
 mic:['麥克風','Microphone','マイク','마이크'],listening:['聆聽中…說完會自動送出','Listening… sends when you stop','聞いています…話し終わると送信','듣는 중… 말을 멈추면 전송'],noMic:['這個瀏覽器不支援語音輸入，請用打字','Voice input isn’t available here, please type','音声入力が使えません。入力してください','음성 입력을 사용할 수 없어요. 입력해 주세요'],micDenied:['麥克風權限被拒絕，請到設定 → Safari → 麥克風允許','Microphone blocked: allow it in Settings → Safari → Microphone','マイクが拒否されました。設定→Safari→マイクで許可','마이크가 차단됨: 설정 → Safari → 마이크에서 허용'],
+kpiT:['偶像營業指標', 'Idol KPIs', 'Idol KPIs', 'Idol KPIs'],kpiHit:['🎉 達成營業指標！解鎖新福利小卡，快去「我的 → 小卡收集冊」領取', '🎉 KPI reached! New photocard unlocked in My → Binder', '🎉 KPI reached! New photocard unlocked in My → Binder', '🎉 KPI reached! New photocard unlocked in My → Binder'],kpiDone:['已達成', 'Done', 'Done', 'Done'],kpi_fans:['寵粉指標', 'Fan service', 'Fan service', 'Fan service'],kpi_live:['陪伴指標', 'Companionship', 'Companionship', 'Companionship'],kpi_stage:['舞台指標', 'Stage power', 'Stage power', 'Stage power'],kpi_sign:['簽售指標', 'Fansign', 'Fansign', 'Fansign'],kpiD_fans:['在提問箱回覆 5 題', 'Answer 5 questions in the Q box', 'Answer 5 questions in the Q box', 'Answer 5 questions in the Q box'],kpiD_live:['累計完成 2 場直播', 'Finish 2 lives', 'Finish 2 lives', 'Finish 2 lives'],kpiD_stage:['單場直播在線破 10,000 人', 'Reach 10,000 live viewers', 'Reach 10,000 live viewers', 'Reach 10,000 live viewers'],kpiD_sign:['完成一場簽售會並簽名', 'Sign at a fansign', 'Sign at a fansign', 'Sign at a fansign'],unl_peach:['蜜桃微醺腮紅濾鏡', 'Peach blush filter', 'Peach blush filter', 'Peach blush filter'],unl_cat:['貓耳髮箍限定相框', 'Cat-ear headband frame', 'Cat-ear headband frame', 'Cat-ear headband frame'],cd_r1:['日常自拍卡', 'Daily selfie card', 'Daily selfie card', 'Daily selfie card'],cd_r2:['膠片 CCD 卡', 'Film CCD card', 'Film CCD card', 'Film CCD card'],cd_r3:['蜜桃心情卡', 'Peach mood card', 'Peach mood card', 'Peach mood card'],cd_sr_sign:['親簽拍立得', 'Signed polaroid', 'Signed polaroid', 'Signed polaroid'],cd_sr_peace:['寵粉比耶拍立得', 'Peace-sign polaroid', 'Peace-sign polaroid', 'Peace-sign polaroid'],cd_sr_pj:['深夜晚安睡衣小卡', 'Good-night pajama card', 'Good-night pajama card', 'Good-night pajama card'],cd_sr_subway:['地鐵燈箱應援認證卡', 'Subway lightbox card', 'Subway lightbox card', 'Subway lightbox card'],cd_ssr_rank:['打歌一位彩帶神圖閃卡', 'No.1 ribbon holo card', 'No.1 ribbon holo card', 'No.1 ribbon holo card'],cd_ssr_member:['巨星會員專屬全息閃卡', 'Superstar member holo card', 'Superstar member holo card', 'Superstar member holo card'],dropR:['掉落 R 卡：{c}！到「我的 → 小卡收集冊」看看', 'R card dropped: {c}!', 'R card dropped: {c}!', 'R card dropped: {c}!'],lk_r:['發星泡或完成通告機率掉落', 'Random drop from Bubble posts or schedule', 'Random drop from Bubble posts or schedule', 'Random drop from Bubble posts or schedule'],lk_sign:['用人生四格或直播抓拍製作', 'Make one from 4-cut or a live snapshot', 'Make one from 4-cut or a live snapshot', 'Make one from 4-cut or a live snapshot'],lk_member:['巨星會員專屬', 'Superstar members only', 'Superstar members only', 'Superstar members only'],tiltHint:['傾斜手機或用手指滑過卡片，看彩虹雷射光澤', 'Tilt your phone or swipe across the card for the holo shine', 'Tilt your phone or swipe across the card for the holo shine', 'Tilt your phone or swipe across the card for the holo shine'],polaCount:['你已經簽了 {x} 張拍立得', 'You have signed {x} polaroids', 'You have signed {x} polaroids', 'You have signed {x} polaroids'],shareCard:['曬卡到粉絲圈', 'Show it off in the forum', 'Show it off in the forum', 'Show it off in the forum'],postCard:['曬卡！我的「{c}」', 'Showing off my “{c}”!', 'Showing off my “{c}”!', 'Showing off my “{c}”!'],posted:['已發布到粉絲論壇', 'Posted to the fan forum', 'Posted to the fan forum', 'Posted to the fan forum'],polaLimit:['本期親簽拍立得額度用完了，升級會員可以做更多', 'Signed polaroid quota used up; upgrade for more', 'Signed polaroid quota used up; upgrade for more', 'Signed polaroid quota used up; upgrade for more'],polaT:['親簽拍立得', 'Signed polaroid', 'Signed polaroid', 'Signed polaroid'],polaHint:['用手指在照片上簽下藝名或畫愛心', 'Sign your name or draw a heart with your finger', 'Sign your name or draw a heart with your finger', 'Sign your name or draw a heart with your finger'],polaSave:['完成簽名', 'Done', 'Done', 'Done'],polaDone:['親簽拍立得已收進小卡收集冊（1/1 僅此一張）', 'Signed polaroid added to your binder (1 of 1)', 'Signed polaroid added to your binder (1 of 1)', 'Signed polaroid added to your binder (1 of 1)'],retake:['重拍', 'Retake', 'Retake', 'Retake'],lay_grid:['應援色 2×2', '2×2 color frame', '2×2 color frame', '2×2 color frame'],lay_strip:['經典雙條 1×4', 'Classic 1×4 strips', 'Classic 1×4 strips', 'Classic 1×4 strips'],lay_pola:['單張拍立得', 'Single polaroid', 'Single polaroid', 'Single polaroid'],fr_white:['基礎白框', 'Basic white', 'Basic white', 'Basic white'],fr_color:['應援色框', 'Fan-color frame', 'Fan-color frame', 'Fan-color frame'],fr_theme:['本期限定：{x}', 'Limited: {x}', 'Limited: {x}', 'Limited: {x}'],fl_clear:['首爾清透冷白皮', 'Seoul clear', 'Seoul clear', 'Seoul clear'],fl_ccd:['復古 CCD 膠片', 'Retro CCD', 'Retro CCD', 'Retro CCD'],needStar:['星光會員以上解鎖', 'Star members and up', 'Star members and up', 'Star members and up'],needSuper:['巨星會員專屬', 'Superstar members only', 'Superstar members only', 'Superstar members only'],c4lay:['版型', 'Layout', 'Layout', 'Layout'],c4fr:['相框', 'Frame', 'Frame', 'Frame'],c4fl:['濾鏡', 'Filter', 'Filter', 'Filter'],c4ov:['跨次元合拍', 'Cross-dimension', 'Cross-dimension', 'Cross-dimension'],ovOn:['和虛擬粉絲合拍（比半顆愛心）', 'Pose with a virtual fan (half heart)', 'Pose with a virtual fan (half heart)', 'Pose with a virtual fan (half heart)'],wm:['一日巨星 FREE · 升級會員去除浮水印', 'One-Day Superstar FREE', 'One-Day Superstar FREE', 'One-Day Superstar FREE'],saveT:['人生四格完成！', 'Your 4-cut is ready!', 'Your 4-cut is ready!', 'Your 4-cut is ready!'],saveHint:['如果沒有自動下載，長按圖片選「加入照片」就能存到相簿', 'If it didn’t download, long-press the image to save it', 'If it didn’t download, long-press the image to save it', 'If it didn’t download, long-press the image to save it'],post4c:['{n} 最新人生四格相框上線，大家快去拍同款！', '{n}’s new 4-cut frame is live, go take a matching one!', '{n}’s new 4-cut frame is live, go take a matching one!', '{n}’s new 4-cut frame is live, go take a matching one!'],tierT:['會員方案', 'Membership', 'Membership', 'Membership'],tier_free:['練習生（免費）', 'Trainee (free)', 'Trainee (free)', 'Trainee (free)'],tier_star:['星光會員', 'Star member', 'Star member', 'Star member'],tier_super:['巨星會員', 'Superstar member', 'Superstar member', 'Superstar member'],tierP_free:['NT$0', 'NT$0', 'NT$0', 'NT$0'],tierP_star:['NT$150 / 月', 'NT$150 / mo', 'NT$150 / mo', 'NT$150 / mo'],tierP_super:['NT$390 / 月', 'NT$390 / mo', 'NT$390 / mo', 'NT$390 / mo'],tierB_free:['基礎白框人生四格（帶浮水印）|首日體驗 1 張親簽拍立得', 'Basic white 4-cut (watermarked)|1 free signed polaroid', 'Basic white 4-cut (watermarked)|1 free signed polaroid', 'Basic white 4-cut (watermarked)|1 free signed polaroid'],tierB_star:['全部應援色與本期限定相框|無浮水印保存|每週 3 張親簽拍立得|每月領 3 張主題電子小卡', 'All color & limited frames|No watermark|3 signed polaroids a week|3 themed e-cards a month', 'All color & limited frames|No watermark|3 signed polaroids a week|3 themed e-cards a month', 'All color & limited frames|No watermark|3 signed polaroids a week|3 themed e-cards a month'],tierB_super:['跨次元粉絲合拍框|無限製作親簽拍立得|專屬 SSR 全息閃卡|連續訂閱滿 3 個月可兌換實體小卡組', 'Cross-dimension frame|Unlimited signed polaroids|Exclusive SSR holo card|Physical card set after 3 months', 'Cross-dimension frame|Unlimited signed polaroids|Exclusive SSR holo card|Physical card set after 3 months', 'Cross-dimension frame|Unlimited signed polaroids|Exclusive SSR holo card|Physical card set after 3 months'],curPlan:['目前方案', 'Current plan', 'Current plan', 'Current plan'],switchSim:['切換到這個方案（試玩模擬）', 'Switch (simulation)', 'Switch (simulation)', 'Switch (simulation)'],physical:['實體紀念小卡組進度：{x} / 3 個月', 'Physical card set: {x} / 3 months', 'Physical card set: {x} / 3 months', 'Physical card set: {x} / 3 months'],simNote:['目前是試玩模擬，切換方案不會收費；正式版需要接上 App Store 或金流才能付款。', 'This is a simulation; switching plans doesn’t charge anything.', 'This is a simulation; switching plans doesn’t charge anything.', 'This is a simulation; switching plans doesn’t charge anything.'],tierOk:['已切換為「{x}」（試玩模擬）', 'Switched to “{x}” (simulation)', 'Switched to “{x}” (simulation)', 'Switched to “{x}” (simulation)'],claimed:['已領取本月 3 張主題電子小卡', 'Claimed this month’s 3 e-cards', 'Claimed this month’s 3 e-cards', 'Claimed this month’s 3 e-cards'],c4T:['韓式人生四格拍貼機', 'Idol 4-Cut Studio', 'Idol 4-Cut Studio', 'Idol 4-Cut Studio'],c4Go:['開始連拍 4 張', 'Start 4 shots', 'Start 4 shots', 'Start 4 shots'],c4NoCam:['這裡打不開鏡頭，可以改從相簿選 4 張照片：', 'Camera unavailable here; pick 4 photos instead:', 'Camera unavailable here; pick 4 photos instead:', 'Camera unavailable here; pick 4 photos instead:'],c4Entry:['拍攝韓式人生四格', 'Take an idol 4-cut', 'Take an idol 4-cut', 'Take an idol 4-cut'],c4EntryD:['本期限定主題框：{x}', 'Limited theme: {x}', 'Limited theme: {x}', 'Limited theme: {x}'],binderT:['小卡收集冊', 'Photocard binder', 'Photocard binder', 'Photocard binder'],claimBtn:['領取本月主題電子小卡', 'Claim this month’s e-cards', 'Claim this month’s e-cards', 'Claim this month’s e-cards'],mkPola:['製作親簽拍立得', 'Make a signed polaroid', 'Make a signed polaroid', 'Make a signed polaroid'],saveBtn:['一鍵保存圖片', 'Save image', 'Save image', 'Save image'],postBtn:['發布至粉絲圈', 'Post to fandom', 'Post to fandom', 'Post to fandom'],
 goLive:['開始直播','Go live','配信開始','방송 시작'],
 signT:['視訊簽售會','Video fansign','ビデオサイン会','영상통화 팬사인회'],signD:['新專輯發行中，抽中的粉絲正在排隊等你。','New album out: the lucky winners are lining up.','新アルバム発売中。当選したファンが待っています。','새 앨범 발매 중! 당첨된 팬들이 기다려요.'],start:['開始','Start','開始','시작'],
 hotT:['即時熱搜','Trending now','トレンド','실시간 검색어'],forum:['粉絲論壇','Fan forum','ファン掲示板','팬 커뮤니티'],
@@ -495,7 +531,7 @@ excited:['（激動到說不出話…）','(too excited to speak…)','（感動
 youSent:['你傳的照片','your photo','送った写真','보낸 사진'],sigAlt:['你的簽名','your signature','あなたのサイン','내 사인'],fsAlt:['站姐修圖','fansite edit','ファンサイト加工','홈마 보정']
 };
 
-const ROLES={site:['站姐','Fansite','ファンサイト','홈마'],data:['數據組','Data team','データ班','총공팀'],mom:['媽媽粉','Mom fan','ママファン','이모팬'],intl:['海外粉','Global fan','海外ファン','해외팬'],new:['新粉','New fan','新規','입덕팬'],flip:['被翻牌','Got answered','返信もらった','답장받음'],fsr:['簽售後記','Fansign review','サイン会レポ','팬싸 후기']};
+const ROLES={idolr:['本人','Official','本人','본인'],site:['站姐','Fansite','ファンサイト','홈마'],data:['數據組','Data team','データ班','총공팀'],mom:['媽媽粉','Mom fan','ママファン','이모팬'],intl:['海外粉','Global fan','海外ファン','해외팬'],new:['新粉','New fan','新規','입덕팬'],flip:['被翻牌','Got answered','返信もらった','답장받음'],fsr:['簽售後記','Fansign review','サイン会レポ','팬싸 후기']};
 const CP={
 zh:{
 cols:['珍珠水藍','應援紫','櫻花粉','玫瑰金','螢光萊姆','日落橘'],tags:['主唱','舞擔','門面','綜藝感','創作才子','Rapper'],
@@ -526,7 +562,7 @@ siteCap:['出道物料神圖，請輕拿輕放','私心修了一張，美到失�
 dataLive:'今晚直播峰值 {p} 人，彈幕 {c} 條！大家明天繼續做數據！',
 hot:{debut:'#新人{n}出道#',bubble:'#{n}星泡更新#',flip:'#{n}翻牌回答#',live:'#{n}直播名場面#',sign:'#{n}簽售寵粉#'},
 hotGen:['#冬季新番開播#','#週末去哪玩#','#今日穿搭#','#新歌排行榜#','#演唱會搶票#','#年末頒獎典禮#','#手搖飲新品#','#偶像劇收視#'],
-fcm:['站姐辛苦了！','神圖！！','已存','求原圖','救命好好看','轉發了','站姐神仙','謝謝站姐','這張我可以','封神'],okR:{name:['你叫我名字了！！我要錄下來聽一百遍','我的名字從你嘴裡說出來好好聽…'],heart:['比心了！！我心臟停了','我要截圖設成桌布一輩子'],cheer:['有你的加油我一定考滿分！！','嗚嗚我會加油的，謝謝你！'],bday:['這是我收過最棒的生日禮物！！','今年生日我要記一輩子'],korean:['韓文好標準！！我融化了','你說韓文的樣子太帥了'],sign:['To 簽！！我要裱框掛在床頭','字好好看，我會好好珍藏'],talk:['嗚嗚你真的回答我了','你怎麼這麼溫柔…']},likes:'{a} 個讚 · {b} 則留言',defFan:'星光',ai:'繁體中文（台灣用語）'
+fcm:['站姐辛苦了！','神圖！！','已存','求原圖','救命好好看','轉發了','站姐神仙','謝謝站姐','這張我可以','封神'],okR:{name:['你叫我名字了！！我要錄下來聽一百遍','我的名字從你嘴裡說出來好好聽…'],heart:['比心了！！我心臟停了','我要截圖設成桌布一輩子'],cheer:['有你的加油我一定考滿分！！','嗚嗚我會加油的，謝謝你！'],bday:['這是我收過最棒的生日禮物！！','今年生日我要記一輩子'],korean:['韓文好標準！！我融化了','你說韓文的樣子太帥了'],sign:['To 簽！！我要裱框掛在床頭','字好好看，我會好好珍藏'],talk:['嗚嗚你真的回答我了','你怎麼這麼溫柔…']},c4cm:['拍了同款！認證照在這','跟你一起拍到了嗚嗚','這個框太可愛了吧','已經拍了三次','我的認證照～','明天帶朋友一起拍'],likes:'{a} 個讚 · {b} 則留言',defFan:'星光',ai:'繁體中文（台灣用語）'
 },
 en:{
 cols:['Pearl blue','Cheer purple','Sakura pink','Rose gold','Neon lime','Sunset orange'],tags:['Main vocal','Main dancer','Visual','Variety','Songwriter','Rapper'],
@@ -557,7 +593,7 @@ siteCap:['Debut content god shot, handle with care','Couldn’t resist editing t
 dataLive:'Tonight’s live peaked at {p} viewers with {c} comments! Keep streaming tomorrow!',
 hot:{debut:'#Rookie{n}Debut',bubble:'#{n}BubbleUpdate',flip:'#{n}Answers',live:'#{n}LiveMoment',sign:'#{n}Fansign'},
 hotGen:['#WinterAnime','#WeekendPlans','#OOTD','#NewMusicFriday','#ConcertTickets','#YearEndAwards','#BubbleTea','#DramaRatings'],
-fcm:['Thank you for this!','Saved!!','God tier pic','Fansite queen','Reposting','Need the HD','Stunning','Crying'],okR:{name:['You said my name!! Replaying it forever','My name sounds so good from you…'],heart:['A finger heart!! My heart stopped','Saving this moment forever'],cheer:['With your cheer I’ll ace it!!','Thank you, I’ll do my best!'],bday:['Best birthday gift ever!!','I’ll remember this birthday forever'],korean:['Your Korean is perfect!!','I melted'],sign:['My To-sign!! Framing it','It’s beautiful, I’ll treasure it'],talk:['You really answered me','You’re so kind…']},likes:'{a} likes · {b} comments',defFan:'Starlight',ai:'英文'
+fcm:['Thank you for this!','Saved!!','God tier pic','Fansite queen','Reposting','Need the HD','Stunning','Crying'],okR:{name:['You said my name!! Replaying it forever','My name sounds so good from you…'],heart:['A finger heart!! My heart stopped','Saving this moment forever'],cheer:['With your cheer I’ll ace it!!','Thank you, I’ll do my best!'],bday:['Best birthday gift ever!!','I’ll remember this birthday forever'],korean:['Your Korean is perfect!!','I melted'],sign:['My To-sign!! Framing it','It’s beautiful, I’ll treasure it'],talk:['You really answered me','You’re so kind…']},c4cm:['Took the same one! Proof here','We matched!!','This frame is too cute','Already did it 3 times','My proof shot~'],likes:'{a} likes · {b} comments',defFan:'Starlight',ai:'英文'
 },
 ja:{
 cols:['パールブルー','応援パープル','さくらピンク','ローズゴールド','ネオンライム','サンセットオレンジ'],tags:['メインボーカル','メインダンサー','ビジュアル','バラエティ','作曲担当','ラッパー'],
@@ -588,7 +624,7 @@ siteCap:['デビュー物料の神画像','つい加工しちゃった一枚','�
 dataLive:'今夜の配信、最高{p}人・コメント{c}件！明日も頑張ろう！',
 hot:{debut:'#新人{n}デビュー',bubble:'#{n}バブル更新',flip:'#{n}質問回答',live:'#{n}配信名場面',sign:'#{n}神対応'},
 hotGen:['#冬アニメ','#週末の予定','#今日のコーデ','#新曲ランキング','#ライブチケット','#年末の音楽祭','#新作スイーツ','#ドラマ視聴率'],
-fcm:['神画像ありがとう','保存しました','HD版ほしい','ファンサイトさん神','拡散します','美しすぎる'],okR:{name:['名前呼んでくれた！！一生聴く','私の名前がこんなに素敵に…'],heart:['指ハート！！心臓止まった','一生の宝物にする'],cheer:['応援してくれたから満点取る！','ありがとう、がんばる！'],bday:['最高の誕生日プレゼント！！','一生忘れない誕生日'],korean:['韓国語上手すぎる！！','溶けた…'],sign:['To付きサイン！額に入れる','大事にするね'],talk:['本当に答えてくれた','優しすぎる…']},likes:'いいね {a} · コメント {b}',defFan:'スターライト',ai:'日文'
+fcm:['神画像ありがとう','保存しました','HD版ほしい','ファンサイトさん神','拡散します','美しすぎる'],okR:{name:['名前呼んでくれた！！一生聴く','私の名前がこんなに素敵に…'],heart:['指ハート！！心臓止まった','一生の宝物にする'],cheer:['応援してくれたから満点取る！','ありがとう、がんばる！'],bday:['最高の誕生日プレゼント！！','一生忘れない誕生日'],korean:['韓国語上手すぎる！！','溶けた…'],sign:['To付きサイン！額に入れる','大事にするね'],talk:['本当に答えてくれた','優しすぎる…']},c4cm:['同じの撮った！証拠写真','おそろい嬉しい','このフレーム可愛すぎ','もう3回撮った'],likes:'いいね {a} · コメント {b}',defFan:'スターライト',ai:'日文'
 },
 ko:{
 cols:['펄 블루','응원 퍼플','벚꽃 핑크','로즈 골드','네온 라임','선셋 오렌지'],tags:['메인보컬','메인댄서','비주얼','예능캐','작곡돌','래퍼'],
@@ -619,7 +655,7 @@ siteCap:['데뷔 자료 레전드 짤','참지 못하고 보정한 한 장','바
 dataLive:'오늘 라이브 최고 {p}명, 댓글 {c}개! 내일도 화이팅!',
 hot:{debut:'#신인{n}데뷔',bubble:'#{n}버블',flip:'#{n}질문답변',live:'#{n}라이브명장면',sign:'#{n}팬싸'},
 hotGen:['#겨울신작','#주말계획','#오늘의코디','#신곡차트','#콘서트티켓팅','#연말시상식','#신상디저트','#드라마시청률'],
-fcm:['홈마님 감사해요','저장 완료','고화질 원해요','레전드다','퍼가요','미쳤다'],okR:{name:['제 이름 불러 줬어!! 평생 들을래','제 이름이 이렇게 예쁜 줄…'],heart:['손하트!! 심장 멈춤','평생 간직할게요'],cheer:['응원 받았으니 만점 받을게요!!','고마워요, 열심히 할게요!'],bday:['최고의 생일 선물!!','평생 기억할 생일'],korean:['한국어 너무 잘해요!!','녹아버렸어'],sign:['To 사인!! 액자에 걸래','소중히 간직할게요'],talk:['진짜 대답해 줬어','너무 다정해…']},likes:'좋아요 {a} · 댓글 {b}',defFan:'스타라이트',ai:'韓文'
+fcm:['홈마님 감사해요','저장 완료','고화질 원해요','레전드다','퍼가요','미쳤다'],okR:{name:['제 이름 불러 줬어!! 평생 들을래','제 이름이 이렇게 예쁜 줄…'],heart:['손하트!! 심장 멈춤','평생 간직할게요'],cheer:['응원 받았으니 만점 받을게요!!','고마워요, 열심히 할게요!'],bday:['최고의 생일 선물!!','평생 기억할 생일'],korean:['한국어 너무 잘해요!!','녹아버렸어'],sign:['To 사인!! 액자에 걸래','소중히 간직할게요'],talk:['진짜 대답해 줬어','너무 다정해…']},c4cm:['똑같이 찍었어요! 인증샷','같이 찍은 기분','프레임 너무 귀여워','벌써 세 번 찍음'],likes:'좋아요 {a} · 댓글 {b}',defFan:'스타라이트',ai:'韓文'
 }};
 const INTL=['사랑해요!!','오늘도 수고했어요','진짜 너무 예뻐요','Notice me pls!!','Come to Bangkok please!!','I love you so much!!','You look amazing today','かわいい！','大好き！','รักนะ!!','น่ารักมากกก','สู้ๆ นะคะ','Love from Thailand','好想你！！','台灣粉報到！'];
 const FANS=['Ploy_th','minji_love','Emily_US','Nong_Mint','jiwoo♡','sakura_99','星星的小月亮','Mina♡','小葡萄','阿柚不睡覺','sora_jp','Bella','奶茶去冰','Yuki','koala_tw','桃桃','夜貓子小晴','Jenny','Hana_kr','Coco','Pim_bkk','haru☆','Olivia_UK','seoyeon'];
@@ -651,7 +687,7 @@ const ACHK=['bub','live','w1','sign','f5','f30'];
 const SCHB=[['10:00',600],['14:00',900],['17:00',0,'bubble'],['20:00',0,'prep'],['21:30',0,'sign'],['16:00',1500,null,50000],['18:30',4000,null,300000]];
 
 let S;
-const blank=()=>({name:'',fan:'',col:'#8A5CF6',tags:[],co:1,subs:0,todayAdd:0,date:today(),done:{},feed:[],hot:[],posts:[],ach:{},lives:0,signs:0,peak:0,skin:'idol',mode:'cam',debut:Date.now()});
+const blank=()=>({name:'',fan:'',col:'#8A5CF6',tags:[],co:1,subs:0,todayAdd:0,date:today(),done:{},feed:[],hot:[],posts:[],ach:{},lives:0,signs:0,peak:0,skin:'idol',mode:'cam',debut:Date.now(),cards:{},kpi:{},unl:{},tier:'free',qAns:0,polaFree:0});
 try{S=JSON.parse(localStorage.getItem('yiri-star'))}catch(e){}
 if(!S)S=blank();
 if(!['idol','tt','dy','ig','xhs','concert'].includes(S.skin))S.skin='idol';
@@ -819,14 +855,14 @@ function unlockCard(){const i=lvIdx(S.subs);const el=$('#t-unl');if(!el)return;i
   el.innerHTML=`<b>${esc(t('nextUnlock',{l:P('lv')[i+1],x:fmt(b-S.subs)}))}</b><div class="pb"><i style="width:${pct}%"></i></div><div class="ul">${unlocks(i+1).map(x=>`<span>${esc(x)}</span>`).join('')}</div><small>${t('tapRoad')}</small>`}
 function renderHead(){$$('.hava').forEach(avaStyle);$$('.hname').forEach(e=>e.textContent=S.name);$$('.hlv').forEach(e=>e.textContent=lvName(S.subs));$$('.sn').forEach(e=>e.textContent=fmt(S.subs));$('#t-today').textContent=t('todayPlus',{x:fmt(S.todayAdd)});$('#b-of').textContent=t('bubbleOf',{n:S.name});$('#b-subs').textContent=t('subing',{x:fmt(S.subs)})}
 function renderToday(){
-  unlockCard();
+  unlockCard();renderKPI();$$('.t4ct').forEach(e=>e.textContent=t('c4EntryD',{x:theme()[0]}));
   $('#t-sch').innerHTML=SCHB.map((x,i)=>[x,i]).sort((a,b)=>a[0][0].localeCompare(b[0][0])).map(([[tm,p,g,need],i])=>{const[k,d]=P('sch')[i];const lk=need&&S.subs<need;const li=LVT.indexOf(need);return `<div class="card sch${S.done[i]?' done':''}${lk?' lock':''}"><span class="t">${tm}</span><div class="d"><b>${esc(k)}</b><span>${lk?esc(t('reqLv',{l:P('lv')[li]})):esc(d)}</span></div><button data-i="${i}" ${lk?'disabled':''}>${lk?'—':S.done[i]?t('done'):g?t('goBtn'):t('doneP',{p})}</button></div>`}).join('');
   $('#t-feed').innerHTML=S.feed.map(h=>`<div class="card feed">${h}</div>`).join('');
 }
 $('#t-unl').addEventListener('click',roadmap);
 $('#t-sch').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,it=SCHB[i];if(S.done[i]||(it[3]&&S.subs<it[3]))return;
   if(it[2]==='sign'){startSign();return}if(it[2]){go(it[2]);return}
-  S.done[i]=1;addSubs(it[1]);buzz();feed(t('fSch',{k:esc(P('sch')[i][0])}));renderToday()});
+  S.done[i]=1;addSubs(it[1]);dropR();buzz();feed(t('fSch',{k:esc(P('sch')[i][0])}));renderToday()});
 function go(p,keep){if(!keep&&p!=='prep')stopCam();$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));$$('.pane').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));
   if(p==='today')renderToday();if(p==='fans')renderFans();if(p==='me')renderMe();if(p==='prep')renderPrep();if(p==='bubble'){$('#b-chat').scrollTop=1e6;if(!$('#b-qs').hidden)renderQs()}}
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.p)});
@@ -875,7 +911,7 @@ function sendBubble(){
   setTimeout(()=>tween(rdEl,base*.4,base*rnd(70,86)/100,5000),4500);
   let k=0;const per=Math.max(2,Math.ceil(target/16));const iv=setInterval(()=>{add(per);if(++k>17||total>=target){clearInterval(iv);add(target-total)}},1000);
   setTimeout(core,9000);setTimeout(core,15000);
-  addSubs(rnd(120,420)+(img?200:0));ach('bub');S.done[2]=1;
+  addSubs(rnd(120,420)+(img?200:0));ach('bub');dropR();S.done[2]=1;
   feed(t('fBubble',{w:esc(pick(FANS)),t:esc(fanLine(txt,img))}));
   if(Math.random()<.5)hot('bubble');
   if(img){TMPIMG[key]=img;post('Luna_站','site',fill(P('siteBubble')),key)}
@@ -892,7 +928,7 @@ function renderQs(){
 $('#b-qs').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const x=QL[+b.dataset.i];
   modal(`<h3>${esc(x.q)}</h3><p class="note">${esc(t('qAsked',{w:x.who,x:fmt(x.likes)}))}</p><textarea id="qa" rows="3" placeholder="${t('ansPh')}"></textarea><div class="row" style="margin-top:12px"><button class="ghost" id="qc0">${t('cancel')}</button><button class="btn" id="qc1" style="flex:1">${t('sendAns')}</button></div>`);
   $('#qa').focus();$('#qc0').onclick=closeM;
-  $('#qc1').onclick=()=>{const a=$('#qa').value.trim();if(!a)return;x.ans=a;closeM();renderQs();buzz();toast(t('screaming',{w:x.who}));addSubs(rnd(300,900));
+  $('#qc1').onclick=()=>{const a=$('#qa').value.trim();if(!a)return;x.ans=a;S.qAns=(S.qAns||0)+1;closeM();renderQs();checkKPI();buzz();toast(t('screaming',{w:x.who}));addSubs(rnd(300,900));
     fanReact(x.who,x.q,a,re=>{x.re=re;if(!$('#b-qs').hidden)renderQs()});
     const stamp=Date.now();post(x.who,'flip',t('postFlip',{n:S.name,q:x.q,a}),null);S.posts[0][4]=stamp;
     ai(`粉絲「${x.who}」在提問箱問偶像「${x.q}」，偶像翻牌回答了。請只寫這位粉絲在論壇發的炫耀貼文（1 則，20 到 50 字，用${P('ai')}），要具體提到偶像的回答`,a,1,null).then(r=>{const p=S.posts.find(p=>p[4]===stamp);if(r&&r.fans[0]&&p){p[2]=clean(r.fans[0].text,90);save()}});
@@ -980,6 +1016,7 @@ function gift(){const g=$('#gift'),w=pick(FANS),k=rnd(1,99),gn=S.skin==='dy'?pic
   g.classList.add('on');hearts(6);if(S.skin==='tt')L.pk+=6;setTimeout(()=>g.classList.remove('on'),2600)}
 function askQ(){const q=pick(P('qs')),w=pick(FANS);const qc=$('#qc');qc.innerHTML=`<small>${esc(t('qcHead',{w,x:fmt(rnd(200,3000))}))}</small><p>${esc(q)}</p><div class="row"><input id="qa2" placeholder="${t('ansPh2')}"><button style="background:var(--c);color:#fff" id="qy">${t('answer')}</button><button style="background:#eee" id="qn">${t('skip')}</button></div>`;qc.className='on';
   $('#qn').onclick=()=>qc.className='';const ans=()=>{const a=$('#qa2').value.trim();qc.className='';dm('',t('youAns',{q}),'sys');react(a||t('smileAns'),true,q)};$('#qy').onclick=ans;$('#qa2').addEventListener('keydown',e=>{if(e.key==='Enter')ans()})}
+function snapURL(){const v=$('#l-vid');try{if(v.classList.contains('on')&&v.videoWidth){const c=document.createElement('canvas');c.width=600;c.height=Math.round(600*v.videoHeight/v.videoWidth);const x=c.getContext('2d');x.translate(c.width,0);x.scale(-1,1);x.drawImage(v,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.88)}}catch(e){}return PHOTO||null}
 function frame(){const v=$('#l-vid');if(v.classList.contains('on')&&v.videoWidth){const c=document.createElement('canvas'),k=512/Math.max(v.videoWidth,v.videoHeight);c.width=v.videoWidth*k;c.height=v.videoHeight*k;const x=c.getContext('2d');x.translate(c.width,0);x.scale(-1,1);x.drawImage(v,0,0,c.width,c.height);try{return d2b(c.toDataURL('image/jpeg',.7))}catch(e){return null}}return PHOTO&&vidMode()?d2b(PHOTO):null}
 async function aiLive(ctx,x,n){if(L.busy||!SMP)return false;L.busy=1;const v=await ai(ctx,x,n,frame());L.busy=0;if(!v||L.off)return !!v;v.fans.slice(0,n).forEach((f,i)=>setTimeout(()=>{if(!L.off)dm(clean(f.name,14)||pick(FANS),clean(f.text,50))},i*420));return true}
 function react(x,ansQ,q){L.said.push(x);let pool=P('react').concat(kwPool(x));if(ansQ)pool=pool.concat(P('reactQ'));
@@ -997,15 +1034,16 @@ $('#s-live').addEventListener('click',e=>{const b=e.target.closest('[data-a]');i
   if(a==='tp'){const e2=$('#tp');if(e2.classList.toggle('on'))e2.innerHTML=t('tp',{n:esc(S.name)})}
   if(a==='goods'){dm('',t('goodsOn'),'sys');for(let i=0;i<6;i++)setTimeout(()=>dm(pick(FANS),pick(CP.zh.skx.xhs)),i*200+300)}
 });
-function endLive(){clearInterval(L.i1);clearInterval(L.i2);L.off=1;stopCam();$('#l-vid').pause();
-  const add=Math.round(L.peak*.12+L.cm*4+L.hs),shown=fmt(add*COS[S.co][1]);S.lives++;S.peak=Math.max(S.peak,Math.round(L.peak));S.done[3]=1;ach('live');
+function endLive(){clearInterval(L.i1);clearInterval(L.i2);L.off=1;L.snap=snapURL();stopCam();$('#l-vid').pause();
+  const add=Math.round(L.peak*.12+L.cm*4+L.hs),shown=fmt(add*COS[S.co][1]);S.lives++;S.peak=Math.max(S.peak,Math.round(L.peak));S.done[3]=1;ach('live');checkKPI();
   $('#s-live').classList.remove('on');$('#s-main').classList.add('on');
   const quote=L.said.length?pick(L.said):t('defQuote');
   hot('live');post('數據組小林','data',P('dataLive').replace('{p}',fmt(L.peak)).replace('{c}',fmt(L.cm)));feed(t('fLive',{p:fmt(L.peak),s:shown}));
   modal(`<h3>${t('report')}</h3><div class="st" style="margin:10px 0"><div><b class="num">${fmt(L.peak)}</b><small>${t('peak')}</small></div><div><b class="num">${fmt(L.cm*rnd(30,60))}</b><small>${t('cmts')}</small></div><div><b class="num">${fmt(L.hs*rnd(20,50))}</b><small>${t('hrts')}</small></div><div><b class="num">+${shown}</b><small>${t('newSubs')}</small></div></div>
   <div style="background:#16161a;color:#fff;border-radius:16px;padding:16px;margin:12px 0"><small style="color:var(--c);font-weight:700">${t('news')}</small><div style="font-size:20px;font-weight:900;line-height:1.3;margin-top:4px">${esc(t('headline',{n:S.name,q:quote.slice(0,24)}))}</div><small style="opacity:.7">${t('witness',{x:fmt(L.peak)})}</small></div>
-  <div class="row"><button class="ghost" id="cp">${t('copyShare')}</button><button class="btn" id="ok" style="flex:1">${t('gotIt')}</button></div>`);
+  <div class="row" style="margin-bottom:8px"><button class="ghost" id="r4c" style="flex:1">${t('c4Entry')}</button><button class="ghost" id="rpola" style="flex:1">${t('mkPola')}</button></div><div class="row"><button class="ghost" id="cp">${t('copyShare')}</button><button class="btn" id="ok" style="flex:1">${t('gotIt')}</button></div>`);
   $('#ok').onclick=()=>{closeM();addSubs(add);renderToday()};
+  $('#r4c').onclick=()=>{closeM();addSubs(add);open4c()};$('#rpola').onclick=()=>{const sn=L.snap||PHOTO;closeM();addSubs(add);makePola(sn)};
   $('#cp').onclick=()=>{navigator.clipboard.writeText(t('share',{x:fmt(L.peak)})).then(()=>toast(t('copied')),()=>toast(t('copyFail')))};
 }
 $('#pr-go').addEventListener('click',startLive);
@@ -1116,12 +1154,12 @@ const sayBack=()=>{const v=$('#g-say').value.trim();if(!v)return;$('#g-say').val
   ai(`一對一視訊簽售會，你只扮演其中一位粉絲「${f.n}」，你剛才對偶像說「${f.req}」，現在偶像回應你。請只寫這位粉絲聽完後的一句激動回應（1 則，用${P('ai')}）`,v,1,null).then(r=>{if(G.f!==f)return;say(r&&r.fans[0]?clean(r.fans[0].text,60):fill(pick(a)))})};
 $('#g-mic').addEventListener('click',e=>micListen($('#g-say'),sayBack,e.currentTarget));$('#g-send').addEventListener('click',sayBack);$('#g-say').addEventListener('keydown',e=>{if(e.key==='Enter')sayBack()});
 function endSign(){
-  fan3dStop();stopCam();$('#g-vid').pause();$('#s-sign').classList.remove('on');$('#s-main').classList.add('on');S.signs+=G.signed;S.done[4]=1;if(G.signed)ach('sign');
+  fan3dStop();stopCam();$('#g-vid').pause();$('#s-sign').classList.remove('on');$('#s-main').classList.add('on');S.signs+=G.signed;S.done[4]=1;if(G.signed)ach('sign');checkKPI();
   const add=900+G.signed*400;
   G.q.slice(0,3).forEach(f=>post(f.n,'fsr',pick(P('fsr'))));
   hot('sign');feed(t('fSign',{n:G.q.length,s:G.signed}));
-  modal(`<h3>${t('signEnd')}</h3><p>${t('signEndP',{n:G.q.length,s:G.signed})}</p>${SIG?`<img src="${SIG}" alt="${t('sigAlt')}" style="width:100%;background:#fff;border-radius:14px">`:''}<button class="btn" id="ok2" style="width:100%;margin-top:14px">${t('home')}</button>`);
-  $('#ok2').onclick=()=>{closeM();addSubs(add);renderToday()};
+  modal(`<h3>${t('signEnd')}</h3><p>${t('signEndP',{n:G.q.length,s:G.signed})}</p>${SIG?`<img src="${SIG}" alt="${t('sigAlt')}" style="width:100%;background:#fff;border-radius:14px">`:''}<button class="ghost" id="s4c" style="width:100%;margin-top:14px">${t('c4Entry')}</button><button class="btn" id="ok2" style="width:100%;margin-top:8px">${t('home')}</button>`);
+  $('#ok2').onclick=()=>{closeM();addSubs(add);renderToday()};$('#s4c').onclick=()=>{closeM();addSubs(add);open4c()};
 }
 const cv=$('#g-cv'),ctx=cv.getContext('2d');let inked=false,drawing=false;
 function clearPad(){const r=cv.getBoundingClientRect();cv.width=r.width*2;cv.height=r.height*2;ctx.lineWidth=5;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--c').trim()||'#8A5CF6';inked=false}
@@ -1141,7 +1179,7 @@ function renderFans(){
   PL=S.posts.concat(base).slice(0,12);
   PL.forEach(p=>{if(!p[5])p[5]=rnd(12,48);if(!p[6])p[6]=rnd(300,9000)});save();
   $('#f-post').innerHTML=PL.map(([w,r,b,p,,c,l],i)=>`<div class="card post" data-pi="${i}"><b>${esc(w)} <span class="tag">${esc(R(r))}</span></b><p>${esc(b)}</p>${p!=null?`<img class="fsimg" data-k="${esc(p)}" data-s="${esc(w)}" alt="${t('fsAlt')}">`:''}<small>${esc(P('likes').replace('{a}',fmt(l)).replace('{b}',fmt(c)))} · <u>${t('comments')}</u></small></div>`).join('');
-  $$('#f-post .fsimg').forEach(im=>{const k=im.dataset.k,key=/^\d+$/.test(k)?+k:k;fansite(key,im.dataset.s).then(u=>{if(u)im.src=u;else im.remove()})});
+  $$('#f-post .fsimg').forEach(im=>{const k=im.dataset.k;if(/^r\d/.test(k)){if(TMPIMG[k])im.src=TMPIMG[k];else im.remove();return}const key=/^\d+$/.test(k)?+k:k;fansite(key,im.dataset.s).then(u=>{if(u)im.src=u;else im.remove()})});
 }
 function postComments(i){const p=PL[i];if(!p)return;const id=p[0]+p[2];
   if(!PCM[id]){const pool=P('fcm').concat(P('photo'),P('gen'));PCM[id]=Array.from({length:p[5]},()=>({n:pick(FANS),x:Math.random()<.2?pick(INTL):fill(pick(pool))+pick(SUF)}))}
@@ -1153,7 +1191,7 @@ function postComments(i){const p=PL[i];if(!p)return;const id=p[0]+p[2];
   draw()}
 $('#f-post').addEventListener('click',e=>{const c=e.target.closest('.post[data-pi]');if(c)postComments(+c.dataset.pi)});
 
-function renderMe(){
+function renderMe(){renderBinder();renderTier();
   renderHead();const days=Math.floor((Date.now()-S.debut)/864e5)+1;
   $('#m-sub').textContent=t('meSub',{co:P('cos')[S.co][0],f:S.fan,tags:S.tags.length?' · '+S.tags.join(' / '):'',d:days});
   $('#m-st').innerHTML=[[fmt(S.subs),t('subs')],[S.lives,t('stLives')],[fmt(S.peak),t('stPeak')],[S.signs,t('stSigns')]].map(([v,k])=>`<div><b class="num">${v}</b><small>${k}</small></div>`).join('');
@@ -1162,6 +1200,133 @@ function renderMe(){
 }
 $('#m-reset').addEventListener('click',()=>{modal(`<h3>${t('rTitle')}</h3><p>${t('rBody')}</p><div class="row"><button class="ghost" id="r0">${t('cancel')}</button><button class="btn" id="r1" style="flex:1;background:#e5484d">${t('rOk')}</button></div>`);$('#r0').onclick=closeM;$('#r1').onclick=()=>{try{localStorage.removeItem('yiri-star')}catch(e){}S=blank();closeM();$('#s-main').classList.remove('on');$('#s-onb').classList.add('on')}});
 
+/* ===== 會員、營業指標、小卡、人生四格 ===== */
+S.cards=S.cards||{};S.kpi=S.kpi||{};S.unl=S.unl||{};S.tier=S.tier||'free';S.qAns=S.qAns||0;S.polaFree=S.polaFree||0;
+let POLAS=[];try{POLAS=JSON.parse(localStorage.getItem('yiri-polas'))||[]}catch(e){}
+const savePolas=()=>{try{localStorage.setItem('yiri-polas',JSON.stringify(POLAS.slice(0,6)))}catch(e){}};
+const TIERS=['free','star','super'];const tierN=()=>TIERS.indexOf(S.tier);
+const loadImg=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src});
+function cover(x,img,dx,dy,w,h){const k=Math.max(w/img.width,h/img.height),sw=w/k,sh=h/k;x.drawImage(img,(img.width-sw)/2,(img.height-sh)/2,sw,sh,dx,dy,w,h)}
+const colC=()=>getComputedStyle(document.documentElement).getPropertyValue('--c').trim()||'#8A5CF6';
+const ymd=()=>{const d=new Date();return d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0')};
+function pf(x,X,Y,w,h,f){const d=x.getImageData(X,Y,w,h),a=d.data,cl=v=>v<0?0:v>255?255:v;
+  for(let i=0;i<a.length;i+=4){let r=a[i],g=a[i+1],b=a[i+2];const l=.3*r+.59*g+.11*b;
+    if(f==='bw'){const v=cl((l-128)*1.12+132);r=g=b=v}
+    else if(f==='clear'){r=r*1.06+20;g=g*1.07+22;b=b*1.1+30;const m=.3*r+.59*g+.11*b;r=m+(r-m)*.88;g=m+(g-m)*.88;b=m+(b-m)*.88}
+    else if(f==='ccd'){r=(r-128)*1.06+138;g=(g-128)*1.04+130;b=(b-128)*1.02+112;const s=.18;r=r*(1-s)+(l*1.07+20)*s;g=g*(1-s)+(l*.95+12)*s;b=b*(1-s)+(l*.78)*s}
+    else if(f==='peach'){r=r*1.07+16;g=g*1.0+6;b=b*1.03+12;const m=.3*r+.59*g+.11*b;r=m+(r-m)*1.12;g=m+(g-m)*1.12;b=m+(b-m)*1.12}
+    a[i]=cl(r);a[i+1]=cl(g);a[i+2]=cl(b)}x.putImageData(d,X,Y)}
+function pfx(x,X,Y,w,h,f){if(f==='ccd'){const g=x.createRadialGradient(X+w/2,Y+h/2,h*.25,X+w/2,Y+h/2,h*.75);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(40,20,0,.38)');x.fillStyle=g;x.fillRect(X,Y,w,h);x.save();x.font=`700 ${Math.round(h*.045)}px monospace`;x.fillStyle='#ff9a3c';x.textAlign='right';x.shadowColor='#ff6a00';x.shadowBlur=6;const d=new Date();x.fillText(`'${String(d.getFullYear()).slice(2)} ${d.getMonth()+1} ${d.getDate()}`,X+w-h*.04,Y+h-h*.04);x.restore()}
+  if(f==='peach'){for(const cx of[.36,.64]){const g=x.createRadialGradient(X+w*cx,Y+h*.56,0,X+w*cx,Y+h*.56,w*.16);g.addColorStop(0,'rgba(255,120,150,.32)');g.addColorStop(1,'rgba(255,120,150,0)');x.fillStyle=g;x.fillRect(X,Y,w,h)}}
+  if(f==='clear'){const g=x.createLinearGradient(X,Y,X,Y+h);g.addColorStop(0,'rgba(255,255,255,.14)');g.addColorStop(.5,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(X,Y,w,h)}}
+let STICK=null;
+async function sticker(){if(STICK)return STICK;const svg=qAva(3,false).replace(/var\(--c\)/g,colC()).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ');try{STICK=await loadImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg))}catch(e){STICK=null}return STICK}
+function heart(x,cx,cy,s,half){x.save();if(half){x.beginPath();x.rect(cx-s,cy-s,s,s*2.2);x.clip()}x.fillStyle='#ff4f87';x.beginPath();x.moveTo(cx,cy+s*.9);x.bezierCurveTo(cx-s*1.3,cy,cx-s*.7,cy-s*.95,cx,cy-s*.35);x.bezierCurveTo(cx+s*.7,cy-s*.95,cx+s*1.3,cy,cx,cy+s*.9);x.fill();x.restore()}
+function catEars(x,X,Y,w){const s=w*.13;for(const cx of[X+w*.3,X+w*.7]){x.fillStyle='#1d1d22';x.beginPath();x.moveTo(cx-s,Y+s*.3);x.lineTo(cx,Y-s*.9);x.lineTo(cx+s,Y+s*.3);x.fill();x.fillStyle='#ff9ab8';x.beginPath();x.moveTo(cx-s*.55,Y+s*.15);x.lineTo(cx,Y-s*.5);x.lineTo(cx+s*.55,Y+s*.15);x.fill()}}
+
+/* --- 營業指標 --- */
+const KPIS=[['fans',()=>S.qAns,5,['sr_peace']],['live',()=>S.lives,2,['sr_pj'],'peach'],['stage',()=>S.peak,10000,['ssr_rank','sr_subway']],['sign',()=>S.signs,1,[],'cat']];
+function grant(id){if(!S.cards[id])S.cards[id]={no:rnd(1000,9999),n:0};S.cards[id].n++;delete CA[id]}
+function checkKPI(){let hit=false;KPIS.forEach(([k,f,goal,cards,unl])=>{if(!S.kpi[k]&&f()>=goal){S.kpi[k]=1;cards.forEach(grant);if(unl)S.unl[unl]=1;hit=true}});if(hit){save();setTimeout(()=>toast(t('kpiHit')),900);buzz()}return hit}
+function renderKPI(){const e=$('#t-kpi');if(!e)return;e.innerHTML=KPIS.map(([k,f,goal,cards,unl])=>{const v=Math.min(goal,f()),ok=S.kpi[k];const rw=cards.map(c=>cardName(c)).concat(unl?[t('unl_'+unl)]:[]).join('、');return `<div class="card kpi${ok?' ok':''}"><div class="kh"><b>${esc(t('kpi_'+k))}</b><span>${ok?t('kpiDone'):fmt(v)+' / '+fmt(goal)}</span></div><div class="pb"><i style="width:${v/goal*100}%"></i></div><small>${esc(t('kpiD_'+k))} → ${esc(rw)}</small></div>`}).join('')}
+
+/* --- 小卡 --- */
+const CARDS=[['r1','R'],['r2','R'],['r3','R'],['sr_sign','SR'],['sr_peace','SR'],['sr_pj','SR'],['sr_subway','SR'],['ssr_rank','SSR'],['ssr_member','SSR']];
+const cardName=id=>t('cd_'+id);const CA={};
+function dropR(){if(Math.random()>.35)return;const id=pick(['r1','r2','r3']);grant(id);save();setTimeout(()=>toast(t('dropR',{c:cardName(id)})),1400)}
+async function cardArt(id){if(CA[id])return CA[id];if(id==='sr_sign')return POLAS[0]||'';
+  const W=540,H=830,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');const col=colC();
+  const src=PICS.length?PICS[{r1:0,r2:1,r3:2,sr_peace:0,sr_pj:1,sr_subway:0,ssr_rank:0,ssr_member:1}[id]%PICS.length]:null;let im=null;try{if(src)im=await loadImg(src)}catch(e){}
+  const ph=(X,Y,w,h,f)=>{if(im){cover(x,im,X,Y,w,h);if(f){pf(x,X,Y,w,h,f);pfx(x,X,Y,w,h,f)}}else{const g=x.createLinearGradient(X,Y,X+w,Y+h);g.addColorStop(0,col);g.addColorStop(1,'#000');x.fillStyle=g;x.fillRect(X,Y,w,h)}};
+  const txt=(s,X,Y,sz,c2,al='center',wt=900,ft='"Noto Sans TC",sans-serif')=>{x.font=`${wt} ${sz}px ${ft}`;x.fillStyle=c2;x.textAlign=al;x.fillText(s,X,Y)};
+  if(id[0]==='r'){ph(0,0,W,H,['clear','ccd','peach'][+id[1]-1]);const g=x.createLinearGradient(0,H*.6,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.65)');x.fillStyle=g;x.fillRect(0,0,W,H);txt(S.name,30,H-70,44,'#fff','left');txt(cardName(id),30,H-30,22,'#ffffffcc','left',500)}
+  else if(id==='sr_peace'||id==='sr_pj'){x.fillStyle=id==='sr_pj'?'#1b2140':'#fff6f8';x.fillRect(0,0,W,H);ph(36,36,W-72,W-72,id==='sr_pj'?'clear':'peach');
+    if(id==='sr_pj'){x.fillStyle='#ffe9a8';x.beginPath();x.arc(W-90,100,34,0,7);x.fill();x.fillStyle='#1b2140';x.beginPath();x.arc(W-76,88,30,0,7);x.fill();for(let i=0;i<14;i++){x.fillStyle='#fff';x.globalAlpha=rr(.5,1);x.beginPath();x.arc(rr(40,W-40),rr(40,W*.6),rr(1.5,3.5),0,7);x.fill()}x.globalAlpha=1}
+    else{heart(x,W-110,W-140,46,false);x.save();x.translate(W-150,110);x.rotate(-.2);x.strokeStyle='#ff4f87';x.lineWidth=5;x.strokeRect(-70,-30,140,60);txt('PEACE',0,14,38,'#ff4f87');x.restore()}
+    txt(id==='sr_pj'?'Good night':'Thank you',W/2,W+80,58,id==='sr_pj'?'#ffe9a8':col,'center',700,'"Brush Script MT",cursive');txt(S.name,W/2,W+140,32,id==='sr_pj'?'#fff':'#333');txt('1/1  No.'+(S.cards[id]?S.cards[id].no:'----'),W/2,H-40,18,id==='sr_pj'?'#ffffff99':'#999','center',600)}
+  else if(id==='sr_subway'){x.fillStyle='#2b2f36';x.fillRect(0,0,W,H);x.fillStyle='#111';x.fillRect(24,90,W-48,H-200);ph(40,106,W-80,H-232,'clear');const g=x.createLinearGradient(0,106,0,H-126);g.addColorStop(0,'rgba(255,255,255,.18)');g.addColorStop(.3,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(40,106,W-80,H-232);
+    x.fillStyle=col;x.fillRect(0,0,W,70);txt('STATION 7 · 星光站',W/2,46,28,'#fff');txt('HAPPY '+String(S.name).toUpperCase()+' DAY',W/2,H-70,34,'#fff');txt('FROM '+String(S.fan).toUpperCase(),W/2,H-32,20,'#ffffffaa','center',600)}
+  else{let bg=null;if(id==='ssr_rank'){try{const u=await fansite(0,'Rank No.1');if(u)bg=await loadImg(u)}catch(e){}}if(bg)cover(x,bg,0,0,W,H);else ph(0,0,W,H,'clear');
+    x.strokeStyle='#e8c25a';x.lineWidth=14;x.strokeRect(7,7,W-14,H-14);x.fillStyle='#e8c25a';x.fillRect(W-150,24,126,52);txt('SSR',W-87,62,36,'#2a1d00');
+    txt(id==='ssr_rank'?'No.1':'SUPERSTAR',36,H-90,id==='ssr_rank'?84:54,'#fff','left');txt(id==='ssr_rank'?t('cd_ssr_rank'):'MEMBER ONLY',36,H-44,24,'#fff','left',600)}
+  CA[id]=c.toDataURL('image/jpeg',.88);return CA[id]}
+function renderBinder(){const e=$('#m-binder');if(!e)return;
+  const lockTxt={r1:t('lk_r'),r2:t('lk_r'),r3:t('lk_r'),sr_sign:t('lk_sign'),sr_peace:t('kpiD_fans'),sr_pj:t('kpiD_live'),sr_subway:t('kpiD_stage'),ssr_rank:t('kpiD_stage'),ssr_member:t('lk_member')};
+  e.innerHTML=CARDS.map(([id,rk])=>{const got=id==='sr_sign'?POLAS.length:S.cards[id];return `<button class="pc ${rk.toLowerCase()}${got?'':' locked'}" data-id="${id}"><img alt=""><i class="holo"></i><span class="rk">${rk}</span><small>${esc(got?cardName(id):lockTxt[id])}</small></button>`}).join('');
+  $$('#m-binder .pc:not(.locked)').forEach(b=>cardArt(b.dataset.id).then(u=>{if(u)b.querySelector('img').src=u}));
+  const cm=$('#m-claim');const mon=new Date().getFullYear()+'-'+new Date().getMonth();if(cm){cm.hidden=!(tierN()>=1&&S.claimM!==mon)}}
+function holoOn(el){const set=(gx,gy)=>{el.style.setProperty('--x',(50+gx)+'%');el.style.setProperty('--y',(50+gy)+'%');el.style.transform=`rotateY(${gx/3}deg) rotateX(${-gy/3}deg)`};
+  const mv=e=>{const r=el.getBoundingClientRect(),p=e.touches?e.touches[0]:e;set(((p.clientX-r.left)/r.width-.5)*60,((p.clientY-r.top)/r.height-.5)*60)};el.addEventListener('pointermove',mv);el.addEventListener('touchmove',mv,{passive:true});
+  const ori=e=>{if(e.gamma!=null)set(Math.max(-30,Math.min(30,e.gamma)),Math.max(-30,Math.min(30,(e.beta||45)-45)))};
+  const go=()=>window.addEventListener('deviceorientation',ori);
+  try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)DeviceOrientationEvent.requestPermission().then(s=>{if(s==='granted')go()}).catch(()=>{});else go()}catch(e){}
+  HOLOOFF=()=>window.removeEventListener('deviceorientation',ori)}
+let HOLOOFF=()=>{};
+function viewCard(id){const rk=CARDS.find(c=>c[0]===id)[1];modal(`<div class="pcv"><div class="pc big ${rk.toLowerCase()}" id="pcv"><img alt="${esc(cardName(id))}"><i class="holo"></i><span class="rk">${rk}</span></div><h3>${esc(cardName(id))}</h3><p class="note">${rk==='SSR'?t('tiltHint'):id==='sr_sign'?t('polaCount',{x:POLAS.length}):''}</p><div class="row"><button class="ghost" id="pc-x">${t('cancel')}</button><button class="btn" id="pc-sh" style="flex:1">${t('shareCard')}</button></div></div>`);
+  cardArt(id).then(u=>{$('#pcv img').src=u});if(rk==='SSR')holoOn($('#pcv'));
+  $('#pc-x').onclick=()=>{HOLOOFF();closeM()};$('#pc-sh').onclick=async()=>{const u=await cardArt(id);if(!u)return;const k='r'+Date.now();TMPIMG[k]=u;post(S.name,'idolr',t('postCard',{c:cardName(id)}),k);seedCm(S.posts[0],P('c4cm'));HOLOOFF();closeM();toast(t('posted'))}}
+
+/* --- 親簽拍立得 --- */
+function canPola(){const n=tierN();if(n===2)return true;if(n===1){const wk=Math.floor(Date.now()/6048e5);if(S.polaWk!==wk){S.polaWk=wk;S.polaN=0}return S.polaN<3}return S.polaFree<1}
+function usePola(){const n=tierN();if(n===1)S.polaN++;if(n===0)S.polaFree++;save()}
+async function makePola(src){if(!src){toast(t('needPhoto'));return}if(!canPola()){toast(t('polaLimit'));return}
+  const im=await loadImg(src);const W=540,H=680,base=document.createElement('canvas');base.width=W;base.height=H;const x=base.getContext('2d');x.fillStyle='#fdfdfb';x.fillRect(0,0,W,H);cover(x,im,30,30,W-60,W-60);
+  modal(`<h3>${t('polaT')}</h3><p class="note">${t('polaHint')}</p><div class="polaw"><img src="${base.toDataURL()}" alt=""><canvas id="pl-cv" width="${W}" height="${H}"></canvas></div><div class="row" style="margin-top:10px"><button class="ghost" id="pl-c">${t('clear')}</button><button class="btn" id="pl-ok" style="flex:1">${t('polaSave')}</button></div>`);
+  const cv2=$('#pl-cv'),c2=cv2.getContext('2d');c2.lineWidth=7;c2.lineCap='round';c2.lineJoin='round';c2.strokeStyle='#1a1a1a';let dr=false;const P2=e=>{const r=cv2.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
+  cv2.addEventListener('pointerdown',e=>{dr=true;cv2.setPointerCapture(e.pointerId);c2.beginPath();c2.moveTo(...P2(e))});cv2.addEventListener('pointermove',e=>{if(dr){c2.lineTo(...P2(e));c2.stroke()}});cv2.addEventListener('pointerup',()=>dr=false);
+  $('#pl-c').onclick=()=>c2.clearRect(0,0,W,H);
+  $('#pl-ok').onclick=()=>{x.drawImage(cv2,0,0);const no=rnd(1000,9999);x.font='600 16px monospace';x.fillStyle='#999';x.textAlign='right';x.fillText('1/1  No.'+no+'  '+ymd(),W-30,H-22);
+    const th=document.createElement('canvas');th.width=360;th.height=Math.round(360*H/W);th.getContext('2d').drawImage(base,0,0,th.width,th.height);POLAS.unshift(th.toDataURL('image/jpeg',.82));savePolas();usePola();grant('sr_sign');save();closeM();toast(t('polaDone'));renderBinder()}}
+
+/* --- 人生四格拍貼機 --- */
+const C4={shots:[],lay:'grid',fr:'white',fl:'clear',ov:false,busy:false};
+const THEMES=[['新年煙火','#ffd84d'],['情人節','#ff6f91'],['櫻花季','#ffb7c5'],['春日野餐','#9be29b'],['初夏蘇打','#7bdff2'],['夏日海灘','#4cc9f0'],['夏夜祭典','#ff9f1c'],['夏末晚霞','#f4845f'],['中秋月光','#ffe08a'],['萬聖派對','#9d4edd'],['秋日咖啡','#c08552'],['冬日雪花','#a2d2ff']];
+const theme=()=>THEMES[new Date().getMonth()];
+function shutter(){try{const a=new (window.AudioContext||window.webkitAudioContext)(),n=a.createBufferSource(),b=a.createBuffer(1,a.sampleRate*.12,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);n.buffer=b;const g=a.createGain();g.gain.value=.6;n.connect(g).connect(a.destination);n.start()}catch(e){}}
+function grab(){const v=$('#c4-vid');if(!v.videoWidth)return null;const W=600,H=800,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.translate(W,0);x.scale(-1,1);const k=Math.max(W/v.videoWidth,H/v.videoHeight),sw=W/k,sh=H/k;x.drawImage(v,(v.videoWidth-sw)/2,(v.videoHeight-sh)/2,sw,sh,0,0,W,H);return c.toDataURL('image/jpeg',.9)}
+async function open4c(){go('today',1);$('#s-main').classList.remove('on');$('#s-4c').classList.add('on');C4.shots=[];C4.busy=false;$('#c4-edit').hidden=true;$('#c4-cam').hidden=false;$('#c4-n').textContent='0 / 4';
+  const s=await getCam();const v=$('#c4-vid');if(s){v.srcObject=s;v.play().catch(()=>{});$('#c4-nocam').hidden=true}else{$('#c4-nocam').hidden=false;toast(t('camBlocked'))}}
+function close4c(){stopCam();$('#s-4c').classList.remove('on');$('#s-main').classList.add('on');renderToday()}
+function countdown(){return new Promise(res=>{const e=$('#c4-cd');let c=5;e.textContent=c;e.classList.add('on');const iv=setInterval(()=>{c--;if(c>0)e.textContent=c;else{clearInterval(iv);e.classList.remove('on');const f=$('#c4-fl');f.classList.remove('on');void f.offsetWidth;f.classList.add('on');shutter();buzz();res(grab())}},1000)})}
+async function shoot(){if(C4.busy)return;C4.busy=true;$('#c4-go').disabled=true;for(let i=0;i<4;i++){$('#c4-n').textContent=(i+1)+' / 4';const u=await countdown();if(u)C4.shots[i]=u;await new Promise(r=>setTimeout(r,500))}C4.busy=false;$('#c4-go').disabled=false;if(C4.shots.length===4)edit4c()}
+async function retake(i){$('#c4-edit').hidden=true;$('#c4-cam').hidden=false;$('#c4-n').textContent=t('retake')+' '+(i+1);const u=await countdown();if(u)C4.shots[i]=u;edit4c()}
+$('#c4-file').addEventListener('change',e=>{const fs=[...e.target.files].slice(0,4);if(!fs.length)return;let n=0;fs.forEach((f,i)=>resize(f,d=>{C4.shots[i]=d;if(++n===fs.length){for(let j=0;j<4;j++)C4.shots[j]=C4.shots[j]||C4.shots[0];edit4c()}}));e.target.value=''});
+function opts4c(){const n=tierN();const L=[['grid',t('lay_grid')],['strip',t('lay_strip')],['pola',t('lay_pola')]],F=[['white',t('fr_white')],['color',t('fr_color'),n<1,t('needStar')],['theme',t('fr_theme',{x:theme()[0]}),n<1,t('needStar')],['cat',t('unl_cat'),!S.unl.cat,t('kpiD_sign')]],FL=[['clear',t('fl_clear')],['ccd',t('fl_ccd')],['peach',t('unl_peach'),!S.unl.peach,t('kpiD_live')]];
+  const ch=(g,arr,cur)=>arr.map(([k,nm,lk,why])=>`<button class="chip${cur===k?' on':''}${lk?' lk':''}" data-g="${g}" data-k="${k}" ${lk?`data-why="${esc(why)}"`:''}>${esc(nm)}</button>`).join('');
+  $('#c4-opt').innerHTML=`<div class="lbl">${t('c4lay')}</div><div class="chips">${ch('lay',L,C4.lay)}</div><div class="lbl">${t('c4fr')}</div><div class="chips">${ch('fr',F,C4.fr)}</div><div class="lbl">${t('c4fl')}</div><div class="chips">${ch('fl',FL,C4.fl)}</div><div class="lbl">${t('c4ov')}</div><div class="chips"><button class="chip${C4.ov?' on':''}${n<2?' lk':''}" data-g="ov" data-k="1" ${n<2?`data-why="${esc(t('needSuper'))}"`:''}>${t('ovOn')}</button></div>`}
+$('#c4-opt').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b)return;if(b.classList.contains('lk')){toast(b.dataset.why);return}const g=b.dataset.g;if(g==='ov')C4.ov=!C4.ov;else C4[g]=b.dataset.k;edit4c()});
+$('#c4-th').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)retake(+b.dataset.i)});
+async function compose(){const n=tierN(),col=C4.fr==='white'||C4.fr==='cat'?'#ffffff':C4.fr==='theme'?theme()[1]:colC();const ims=await Promise.all(C4.shots.map(loadImg));const stk=C4.ov?await sticker():null;
+  let W,H,cells=[];const M=30,G=18;
+  if(C4.lay==='grid'){const pw=400,ph=533;W=M*2+pw*2+G;H=M*2+ph*2+G+150;cells=[0,1,2,3].map(i=>[M+(i%2)*(pw+G),M+Math.floor(i/2)*(ph+G),pw,ph,i,C4.fl])}
+  else if(C4.lay==='strip'){const pw=300,ph=400,cw=pw+40;W=cw*2+10;H=20+4*ph+3*14+150;for(let c=0;c<2;c++)for(let i=0;i<4;i++)cells.push([c*(cw+10)+20,20+i*(ph+14),pw,ph,i,c?'bw':C4.fl])}
+  else{W=680;H=900;cells=[[40,40,600,600,0,C4.fl]]}
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle=col;x.fillRect(0,0,W,H);
+  if(C4.fr==='theme'){for(let i=0;i<60;i++){x.fillStyle='rgba(255,255,255,.75)';x.beginPath();x.arc(rr(0,W),rr(0,H),rr(2,6),0,7);x.fill()}}
+  const ink=col==='#ffffff'?'#16161a':'#ffffff';
+  for(const[X,Y,w,h,i,f]of cells){cover(x,ims[i],X,Y,w,h);pf(x,X,Y,w,h,f);pfx(x,X,Y,w,h,f==='bw'?'':f);
+    if(stk){const sh=h*.42,sw=sh*200/240;x.drawImage(stk,X+w-sw-6,Y+h-sh,sw,sh);heart(x,X+w-sw-6,Y+h-sh*.55,h*.07,true)}
+    if(C4.fr==='cat')catEars(x,X,Y+8,w)}
+  x.textAlign='center';x.fillStyle=ink;
+  if(C4.lay==='strip'){for(let k=0;k<2;k++){const cx=k*(W/2+5)+(W/2-5)/2;x.font='italic 900 34px "Noto Sans TC",sans-serif';x.fillText(S.name,cx,H-92);x.font='600 18px sans-serif';x.fillText(ymd(),cx,H-60)}}
+  else{x.font='italic 900 '+(C4.lay==='pola'?54:48)+'px "Noto Sans TC",sans-serif';x.fillText(S.name+(C4.lay==='pola'?'':' × '+S.fan),W/2,H-(C4.lay==='pola'?170:86));x.font='600 20px sans-serif';x.fillText(ymd()+(C4.fr==='theme'?' · '+theme()[0]:''),W/2,H-(C4.lay==='pola'?128:50))}
+  if(n<1){x.save();x.globalAlpha=.55;x.font='700 18px sans-serif';x.fillStyle=ink;x.fillText(t('wm'),W/2,H-16);x.restore()}
+  return c.toDataURL('image/png')}
+async function edit4c(){$('#c4-n').textContent='4 / 4';$('#c4-cam').hidden=true;$('#c4-edit').hidden=false;opts4c();$('#c4-th').innerHTML=C4.shots.map((u,i)=>`<button data-i="${i}"><img src="${u}" alt="${i+1}"><small>${t('retake')}</small></button>`).join('');$('#c4-res').src='';C4.out=await compose();$('#c4-res').src=C4.out}
+$('#c4-go').addEventListener('click',shoot);$('#c4-x').addEventListener('click',close4c);
+$('#c4-save').addEventListener('click',()=>{if(!C4.out)return;const a=document.createElement('a');a.href=C4.out;a.download='yiri-4cut-'+Date.now()+'.png';document.body.appendChild(a);a.click();a.remove();modal(`<h3>${t('saveT')}</h3><p class="note">${t('saveHint')}</p><img src="${C4.out}" alt="" style="width:100%;border-radius:12px"><button class="btn" id="sv-ok" style="width:100%;margin-top:10px">${t('cool')}</button>`);$('#sv-ok').onclick=closeM});
+$('#c4-post').addEventListener('click',()=>{if(!C4.out)return;const k='r'+Date.now();TMPIMG[k]=C4.out;post(S.name,'idolr',t('post4c',{n:S.name}),k);seedCm(S.posts[0],P('c4cm'));hot('bubble');addSubs(rnd(300,800));toast(t('posted'))});
+$('#c4-pola').addEventListener('click',()=>{const i=C4.lay==='pola'?0:rnd(0,3);makePola(C4.shots[i])});
+function seedCm(p,pool){const n=rnd(3,5);p[5]=n;PCM[p[0]+p[2]]=Array.from({length:n},()=>({n:pick(FANS),x:pick(pool)}));save()}
+
+/* --- 會員 --- */
+function renderTier(){const e=$('#m-tier');if(!e)return;const n=tierN();const mon=Math.floor((Date.now()-(S.tierSince||Date.now()))/2592e6);
+  e.innerHTML=TIERS.map((k,i)=>`<div class="card tier${i===n?' on':''}"><div class="kh"><b>${esc(t('tier_'+k))}</b><span>${esc(t('tierP_'+k))}</span></div><ul>${t('tierB_'+k).split('|').map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${i===n?`<small class="cur">${t('curPlan')}</small>`:`<button class="ghost" data-tier="${k}">${t('switchSim')}</button>`}${k==='super'&&n===2?`<div class="pb"><i style="width:${Math.min(100,mon/3*100)}%"></i></div><small>${esc(t('physical',{x:Math.min(3,mon)}))}</small>`:''}</div>`).join('')+`<p class="note">${t('simNote')}</p>`}
+$('#m-tier').addEventListener('click',e=>{const b=e.target.closest('[data-tier]');if(!b)return;S.tier=b.dataset.tier;S.tierSince=Date.now();if(S.tier==='super')grant('ssr_member');save();renderTier();renderBinder();toast(t('tierOk',{x:t('tier_'+S.tier)}))});
+$('#m-claim').addEventListener('click',()=>{const mon=new Date().getFullYear()+'-'+new Date().getMonth();S.claimM=mon;['r1','r2','r3'].forEach(grant);save();renderBinder();toast(t('claimed'))});
+$('#m-binder').addEventListener('click',e=>{const b=e.target.closest('.pc');if(!b)return;if(b.classList.contains('locked')){toast(b.querySelector('small').textContent);return}viewCard(b.dataset.id)});
+
+['#t-4c','#f-4c'].forEach(id=>$(id).addEventListener('click',open4c));
 applyLang();avaStyle($('#o-ava'));drawThumbs();
 if(S.name){$('#s-onb').classList.remove('on');$('#s-main').classList.add('on');renderHead();go('today')}
 
