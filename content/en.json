@@ -596,7 +596,14 @@
   "con_editT": "Custom fan chant",
   "con_editD": "The whole stadium will shout what you write (max 20 chars)",
   "con_editPh": "e.g. Starlight forever!",
-  "con_save": "Save"
+  "con_save": "Save",
+  "vw_t": "Live viewers",
+  "vw_free": "Free: viewers stay under 300. Upgrade to set your own number.",
+  "vw_star": "Member: set it yourself, up to 20,000",
+  "vw_super": "Superstar: 3.5 million to 45 billion watching at once",
+  "vw_up": "Upgrade to unlock",
+  "vw_cur": "Target: {x} viewers",
+  "num100m": ""
  },
  "lines": {
   "profile": {
