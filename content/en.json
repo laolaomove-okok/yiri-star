@@ -1440,7 +1440,1391 @@
      "You really answered me",
      "You’re so kind…"
     ]
-   }
+   },
+   "farch": {
+    "student": {
+     "role": "new",
+     "open": [
+      "I s-skipped evening study hall to be here…",
+      "I ran here straight after my mock exam!",
+      "Your photo is taped above my desk!"
+     ],
+     "req": [
+      {
+       "t": "My university entrance exam is next week, can you cheer me on?",
+       "task": "cheer"
+      },
+      {
+       "t": "Can you say my name once? I’ll use it as my alarm",
+       "task": "name"
+      },
+      {
+       "t": "Can you write “To. {me}, ace the exam” on my album?",
+       "task": "sign"
+      },
+      {
+       "t": "A finger heart for me? I’ll look at it before tests",
+       "task": "heart"
+      },
+      {
+       "t": "What was your favorite subject in school?",
+       "task": "talk"
+      }
+     ],
+     "mid": [
+      "My classmates didn’t believe I won the ticket",
+      "Mom said no idols until exams are over, so I snuck out haha"
+     ],
+     "ok": [
+      "With your cheer I’ll definitely pass!!",
+      "I’m recording this to listen every day",
+      "Best day of high school"
+     ]
+    },
+    "office": {
+     "role": "new",
+     "open": [
+      "I took half a day off for this!",
+      "Just got out of a meeting, still in my suit",
+      "I listen to your songs during overtime"
+     ],
+     "req": [
+      {
+       "t": "Can you tell me “you worked hard today”?",
+       "task": "talk"
+      },
+      {
+       "t": "Can you say my name? I need some energy",
+       "task": "name"
+      },
+      {
+       "t": "I’m presenting to my boss tomorrow, cheer me on?",
+       "task": "cheer"
+      },
+      {
+       "t": "Can you sign “To. {me}, leave work on time”?",
+       "task": "sign"
+      },
+      {
+       "t": "How do you relax when you’re tired?",
+       "task": "talk"
+      }
+     ],
+     "mid": [
+      "My boss thinks I’m at the dentist haha",
+      "Your songs get me through my one-hour commute"
+     ],
+     "ok": [
+      "Totally worth going to work today!",
+      "I’ll nail tomorrow’s presentation",
+      "Better than a raise"
+     ]
+    },
+    "mom": {
+     "role": "mom",
+     "open": [
+      "Sweetie~ auntie is here to see you",
+      "My daughter won this for me, she’s more excited than I am",
+      "I brought a photo of my homemade chicken soup to show you"
+     ],
+     "req": [
+      {
+       "t": "Have you been eating well? Tell auntie",
+       "task": "talk"
+      },
+      {
+       "t": "Can you call me auntie once?",
+       "task": "name"
+      },
+      {
+       "t": "A finger heart for my daughter? She’s waiting outside",
+       "task": "heart"
+      },
+      {
+       "t": "It’s my birthday today, will you wish auntie a happy birthday?",
+       "task": "bday"
+      },
+      {
+       "t": "Will you sign “To. {me}, stay healthy”?",
+       "task": "sign"
+      }
+     ],
+     "mid": [
+      "It’s getting cold, dress warmly",
+      "Don’t get too thin, it worries me"
+     ],
+     "ok": [
+      "Auntie is so happy, I’m going to brag to everyone",
+      "You really are a good kid",
+      "Auntie will always support you"
+     ]
+    },
+    "site": {
+     "role": "site",
+     "open": [
+      "I’m a fansite master! I took that airport god shot",
+      "My big lens is waiting right outside",
+      "I’ve already memorized today’s styling"
+     ],
+     "req": [
+      {
+       "t": "Can you look at my lens and say something?",
+       "task": "talk"
+      },
+      {
+       "t": "Can you say my fansite name?",
+       "task": "name"
+      },
+      {
+       "t": "A finger heart so I can take a photo?",
+       "task": "heart"
+      },
+      {
+       "t": "Can you sign “To. {me}” on my photobook?",
+       "task": "sign"
+      },
+      {
+       "t": "Which angle should I shoot you from next stage?",
+       "task": "talk"
+      }
+     ],
+     "mid": [
+      "The lighting on your face today is perfect",
+      "I’ll be editing till sunrise"
+     ],
+     "ok": [
+      "Photo of the year right here",
+      "My site updates tonight!",
+      "My hands were shaking but I got it"
+     ]
+    },
+    "data": {
+     "role": "data",
+     "open": [
+      "I’m on the data team! I streamed for you till 3 a.m.",
+      "I’ve played your new song 500 times",
+      "My data report is ready, want to hear it?"
+     ],
+     "req": [
+      {
+       "t": "Can you cheer on the data team? Everyone’s exhausted",
+       "task": "cheer"
+      },
+      {
+       "t": "Can you say my name? I’ll use it to motivate the team",
+       "task": "name"
+      },
+      {
+       "t": "Do you know your chart rank this week?",
+       "task": "talk"
+      },
+      {
+       "t": "Can you sign “To. {me}, data team No.1”?",
+       "task": "sign"
+      },
+      {
+       "t": "A finger heart for the whole data team?",
+       "task": "heart"
+      }
+     ],
+     "mid": [
+      "This week’s goal is the top 10",
+      "Everyone says you deserve better charts"
+     ],
+     "ok": [
+      "Data team goes full power tonight!",
+      "This clip goes in our streaming guide",
+      "Worth every sleepless night"
+     ]
+    },
+    "kr": {
+     "role": "intl",
+     "open": [
+      "안녕하세요! I came from Seoul!",
+      "My Chinese is only a little, please be kind",
+      "진짜 보고 싶었어요!"
+     ],
+     "req": [
+      {
+       "t": "Can you say “thank you” in Korean?",
+       "task": "korean"
+      },
+      {
+       "t": "Can you say “사랑해요”?",
+       "task": "korean"
+      },
+      {
+       "t": "Can you say my name?",
+       "task": "name"
+      },
+      {
+       "t": "Will you come to Seoul next time?",
+       "task": "talk"
+      },
+      {
+       "t": "Can you sign “To. {me}”? I’m taking it back to Korea",
+       "task": "sign"
+      }
+     ],
+     "mid": [
+      "Korean fans miss you so much",
+      "I learned Chinese just to talk to you"
+     ],
+     "ok": [
+      "대박!! Perfect Korean",
+      "I’m bragging to my Korean friends",
+      "감사합니다!! I’ll come again"
+     ]
+    },
+    "jp": {
+     "role": "intl",
+     "open": [
+      "こんにちは! I flew in from Tokyo",
+      "My Japanese name is hard to say, it’s okay",
+      "Tokyo fans are all waiting for you"
+     ],
+     "req": [
+      {
+       "t": "Can you say my name?",
+       "task": "name"
+      },
+      {
+       "t": "A finger heart? In Japan we call it 指ハート",
+       "task": "heart"
+      },
+      {
+       "t": "Will you hold a concert in Japan next time?",
+       "task": "talk"
+      },
+      {
+       "t": "Cheer me on? I’m studying for a language exam",
+       "task": "cheer"
+      },
+      {
+       "t": "Can you sign “To. {me}”?",
+       "task": "sign"
+      }
+     ],
+     "mid": [
+      "Japanese fans made so many fan fans",
+      "Tokyo has been so cold lately"
+     ],
+     "ok": [
+      "ありがとう!! The best",
+      "A lifelong treasure",
+      "My friends in Japan will be so jealous"
+     ]
+    },
+    "th": {
+     "role": "intl",
+     "open": [
+      "สวัสดีค่ะ! I came from Bangkok!",
+      "Thai fans sent me to represent them",
+      "I took a five-hour flight"
+     ],
+     "req": [
+      {
+       "t": "Can you say “I love you” to Thai fans?",
+       "task": "talk"
+      },
+      {
+       "t": "Can you say my name?",
+       "task": "name"
+      },
+      {
+       "t": "A finger heart? I’ll record it for my friends in Thailand",
+       "task": "heart"
+      },
+      {
+       "t": "Cheer me on? I’m moving to Taiwan to study next month",
+       "task": "cheer"
+      },
+      {
+       "t": "It’s actually my birthday today!",
+       "task": "bday"
+      }
+     ],
+     "mid": [
+      "Thailand is hot, you have to come",
+      "A thousand Thai fans are waiting online"
+     ],
+     "ok": [
+      "ขอบคุณค่ะ!! So happy",
+      "I’m going to cry, thank you",
+      "See you in Thailand!!"
+     ]
+    },
+    "west": {
+     "role": "intl",
+     "open": [
+      "Hi!! I came from LA!",
+      "I became a fan from your stage videos",
+      "My friends think I’m crazy for flying here"
+     ],
+     "req": [
+      {
+       "t": "Can you say my name?",
+       "task": "name"
+      },
+      {
+       "t": "Can you say “You can do it” to me?",
+       "task": "cheer"
+      },
+      {
+       "t": "Finger heart please?",
+       "task": "heart"
+      },
+      {
+       "t": "Can you sign “To. {me}”? I’ll frame it",
+       "task": "sign"
+      },
+      {
+       "t": "Which of your own songs is your favorite?",
+       "task": "talk"
+      }
+     ],
+     "mid": [
+      "Your stage presence is insane",
+      "I’m learning Chinese because of you"
+     ],
+     "ok": [
+      "OMG thank you!!",
+      "Best day of my life",
+      "I’m literally shaking"
+     ]
+    },
+    "newbie": {
+     "role": "new",
+     "open": [
+      "I only became a fan last month!",
+      "A friend recommended you and I fell completely",
+      "I still can’t tell which one is your fan color haha"
+     ],
+     "req": [
+      {
+       "t": "Can you say my name? I want to remember this",
+       "task": "name"
+      },
+      {
+       "t": "Can you recommend a must-listen song for new fans?",
+       "task": "talk"
+      },
+      {
+       "t": "A finger heart for the new fans?",
+       "task": "heart"
+      },
+      {
+       "t": "Can you sign “To. {me}, welcome aboard”?",
+       "task": "sign"
+      },
+      {
+       "t": "Cheer me on? I have a job interview next week",
+       "task": "cheer"
+      }
+     ],
+     "mid": [
+      "I’m catching up on your old stages every day",
+      "You’re so gentle in person"
+     ],
+     "ok": [
+      "A month in and I won a ticket, I’m chosen",
+      "I’m staying a fan forever",
+      "Thank you for pulling me in"
+     ]
+    },
+    "oldfan": {
+     "role": "data",
+     "open": [
+      "I’ve followed you since you were a trainee",
+      "I was there on debut day",
+      "Long time no see! Do you remember me?"
+     ],
+     "req": [
+      {
+       "t": "Do you remember when we first met?",
+       "task": "talk"
+      },
+      {
+       "t": "Can you say my name one more time?",
+       "task": "name"
+      },
+      {
+       "t": "It’s our third year, can you sign “To. {me}, 3rd anniversary”?",
+       "task": "sign"
+      },
+      {
+       "t": "A finger heart for the old fans?",
+       "task": "heart"
+      },
+      {
+       "t": "Can you tell me “thank you for always being here”?",
+       "task": "talk"
+      }
+     ],
+     "mid": [
+      "I’ve watched you come so far, I’m so proud",
+      "The tiny stages back then only had a dozen people"
+     ],
+     "ok": [
+      "You remember… I’m so moved",
+      "These three years were worth it",
+      "I’ll keep walking with you"
+     ]
+    },
+    "dad": {
+     "role": "mom",
+     "open": [
+      "I came with my daughter and became a fan myself",
+      "I secretly listen to your songs at work",
+      "My wife says I’m crazier than my daughter"
+     ],
+     "req": [
+      {
+       "t": "Can you cheer on my daughter? She’s studying for exams",
+       "task": "cheer"
+      },
+      {
+       "t": "Can you call me uncle? Haha",
+       "task": "name"
+      },
+      {
+       "t": "Can you sign “To. {me}, the whole family are fans”?",
+       "task": "sign"
+      },
+      {
+       "t": "Do you exercise much?",
+       "task": "talk"
+      },
+      {
+       "t": "A finger heart, I’ll show my wife",
+       "task": "heart"
+      }
+     ],
+     "mid": [
+      "My phone wallpaper is you, coworkers laugh",
+      "Uncles get to be fans too"
+     ],
+     "ok": [
+      "Uncle is so happy today",
+      "I can brag about this all year",
+      "Thank you, you’re a good kid"
+     ]
+    },
+    "kid": {
+     "role": "new",
+     "open": [
+      "(Mom is holding the phone) Hello!",
+      "I can do your dance!",
+      "I drew you at school"
+     ],
+     "req": [
+      {
+       "t": "Can you say my name?",
+       "task": "name"
+      },
+      {
+       "t": "Can you make a heart?",
+       "task": "heart"
+      },
+      {
+       "t": "Can you sign for me? “To. {me}”",
+       "task": "sign"
+      },
+      {
+       "t": "What did you like to eat when you were little?",
+       "task": "talk"
+      },
+      {
+       "t": "I have a dance contest tomorrow, cheer me on?",
+       "task": "cheer"
+      }
+     ],
+     "mid": [
+      "I want to be a star when I grow up",
+      "I sang your song to my whole class"
+     ],
+     "ok": [
+      "Yay!!!",
+      "I’m telling my whole class!",
+      "I’ll practice my dancing!"
+     ]
+    },
+    "couple": {
+     "role": "new",
+     "open": [
+      "My girlfriend dragged me here, now I’m a fan too",
+      "We got together because of your song",
+      "Today is our first anniversary"
+     ],
+     "req": [
+      {
+       "t": "Can you wish us a happy anniversary?",
+       "task": "talk"
+      },
+      {
+       "t": "Can you say our names?",
+       "task": "name"
+      },
+      {
+       "t": "Can you sign “To. {me}, together forever”?",
+       "task": "sign"
+      },
+      {
+       "t": "A finger heart for both of us?",
+       "task": "heart"
+      },
+      {
+       "t": "I’m proposing next month, cheer me on?",
+       "task": "cheer"
+      }
+     ],
+     "mid": [
+      "We want your song at our wedding",
+      "She follows you more seriously than me"
+     ],
+     "ok": [
+      "We’ll be happy!",
+      "Best anniversary gift ever",
+      "The proposal will work for sure!"
+     ]
+    },
+    "medic": {
+     "role": "new",
+     "open": [
+      "I came straight from a night shift",
+      "I’m a nurse, I listen to your songs on duty",
+      "Everyone at the hospital knows I’m your fan"
+     ],
+     "req": [
+      {
+       "t": "Can you thank all the healthcare workers?",
+       "task": "talk"
+      },
+      {
+       "t": "Can you say my name? Today was rough",
+       "task": "name"
+      },
+      {
+       "t": "Cheer me on? I have my board exam tomorrow",
+       "task": "cheer"
+      },
+      {
+       "t": "Can you sign “To. {me}, stay safe and healthy”?",
+       "task": "sign"
+      },
+      {
+       "t": "A finger heart for my coworkers on shift?",
+       "task": "heart"
+      }
+     ],
+     "mid": [
+      "Take care of your health too",
+      "Your songs give me strength when it’s busy"
+     ],
+     "ok": [
+      "I’m not tired anymore after that night shift",
+      "I’m showing my coworkers",
+      "Thank you, we’ll keep going"
+     ]
+    },
+    "dancer": {
+     "role": "new",
+     "open": [
+      "I’m a dance major, I know all your choreography",
+      "I want to be a trainee!",
+      "I’ve busked to your songs"
+     ],
+     "req": [
+      {
+       "t": "Any advice for someone who wants to be a trainee?",
+       "task": "talk"
+      },
+      {
+       "t": "Cheer me on? I have an audition next week",
+       "task": "cheer"
+      },
+      {
+       "t": "Can you say my name? Maybe we’ll share a stage one day",
+       "task": "name"
+      },
+      {
+       "t": "Can you sign “To. {me}, see you on stage”?",
+       "task": "sign"
+      },
+      {
+       "t": "A finger heart for the dance students!",
+       "task": "heart"
+      }
+     ],
+     "mid": [
+      "Your chorus part is so hard",
+      "I practice eight hours a day"
+     ],
+     "ok": [
+      "I’ll make it to the stage!",
+      "I’m putting this on my practice room wall",
+      "Thank you, sunbae!"
+     ]
+    },
+    "maker": {
+     "role": "site",
+     "open": [
+      "I made a doll of you, want to see!",
+      "I hand-painted this fan fan",
+      "Our group made a thousand photocards to give out"
+     ],
+     "req": [
+      {
+       "t": "Can you name my doll?",
+       "task": "talk"
+      },
+      {
+       "t": "Can you say my name?",
+       "task": "name"
+      },
+      {
+       "t": "Can you sign my handmade banner? “To. {me}”",
+       "task": "sign"
+      },
+      {
+       "t": "A finger heart with my doll for a photo?",
+       "task": "heart"
+      },
+      {
+       "t": "What kind of merch do you like?",
+       "task": "talk"
+      }
+     ],
+     "mid": [
+      "The doll’s outfit copies your stage outfit",
+      "I worked till 3 a.m. but I loved it"
+     ],
+     "ok": [
+      "My doll has a name!!",
+      "I’m making a hundred more",
+      "This is my biggest motivation"
+     ]
+    },
+    "brave": {
+     "role": "new",
+     "open": [
+      "I just finished treatment, the doctor let me come out for a bit",
+      "I watched your lives in the hospital",
+      "My nurse says my heart rate is calmest watching you"
+     ],
+     "req": [
+      {
+       "t": "Cheer me on? I have another surgery next week",
+       "task": "cheer"
+      },
+      {
+       "t": "Can you say my name?",
+       "task": "name"
+      },
+      {
+       "t": "Can you sign “To. {me}, get well soon”?",
+       "task": "sign"
+      },
+      {
+       "t": "A finger heart? I’ll put it by my bed",
+       "task": "heart"
+      },
+      {
+       "t": "Will you wait for me to get better and come to your concert?",
+       "task": "talk"
+      }
+     ],
+     "mid": [
+      "I promised myself I’d see you once I recover",
+      "Your songs got me through so many nights"
+     ],
+     "ok": [
+      "I’ll definitely get better",
+      "Thank you, I’ll hang in there",
+      "See you at the concert, promise"
+     ]
+    },
+    "far": {
+     "role": "new",
+     "open": [
+      "I rode the bus four hours from Hualien",
+      "I live on an outer island, my first time in Taipei",
+      "I took the earliest high-speed train"
+     ],
+     "req": [
+      {
+       "t": "Will you hold an event in my area someday?",
+       "task": "talk"
+      },
+      {
+       "t": "Can you say my name?",
+       "task": "name"
+      },
+      {
+       "t": "Can you sign “To. {me}”? I’m taking it home",
+       "task": "sign"
+      },
+      {
+       "t": "A finger heart for the fans back home?",
+       "task": "heart"
+      },
+      {
+       "t": "The way home is long, cheer me on?",
+       "task": "cheer"
+      }
+     ],
+     "mid": [
+      "There’s no ad for you back home, so I made my own",
+      "I listened to your album the whole ride"
+     ],
+     "ok": [
+      "Four hours was worth it",
+      "I’m telling my friends back home",
+      "I’ll come again!"
+     ]
+    },
+    "shy": {
+     "role": "new",
+     "open": [
+      "U-um…",
+      "I practiced what to say so many times and forgot it all",
+      "(Too red-faced to talk)"
+     ],
+     "req": [
+      {
+       "t": "C-can you say my name…",
+       "task": "name"
+      },
+      {
+       "t": "A finger heart… just a small one",
+       "task": "heart"
+      },
+      {
+       "t": "Can you sign “To. {me}”…",
+       "task": "sign"
+      },
+      {
+       "t": "I’m nervous, could you say “you can do it”?",
+       "task": "cheer"
+      },
+      {
+       "t": "H-how was your day?",
+       "task": "talk"
+      }
+     ],
+     "mid": [
+      "I-I’m not usually like this…",
+      "I wrote you a letter but I’m too scared to give it"
+     ],
+     "ok": [
+      "…(crying from happiness)",
+      "I-I’ll always like you",
+      "Thank you… I’m so happy"
+     ]
+    }
+   },
+   "fchars": [
+    [
+     "student",
+     "林小晴",
+     "17・Taichung・senior high, exam year",
+     "Your songs got me through three workbooks"
+    ],
+    [
+     "student",
+     "陳宇翔",
+     "18・Kaohsiung・retaking exams",
+     "This year I’m getting into my top choice!"
+    ],
+    [
+     "student",
+     "張芷涵",
+     "16・Taipei・first-year high school",
+     "I was the first fan in my class"
+    ],
+    [
+     "student",
+     "黃柏宇",
+     "17・Taoyuan・basketball team",
+     "My teammates laugh at me for stanning"
+    ],
+    [
+     "student",
+     "吳采蓁",
+     "18・Hsinchu・art class",
+     "I’ve drawn a hundred sketches of you"
+    ],
+    [
+     "office",
+     "王雅婷",
+     "28・Taipei・marketing planner",
+     "All my slides have you as the background"
+    ],
+    [
+     "office",
+     "李承恩",
+     "31・New Taipei・engineer",
+     "I play your songs when my code breaks"
+    ],
+    [
+     "office",
+     "蔡佩珊",
+     "26・Taichung・bank teller",
+     "I hum your songs while counting money"
+    ],
+    [
+     "office",
+     "周俊豪",
+     "33・Tainan・sales",
+     "Your album plays in my car between clients"
+    ],
+    [
+     "office",
+     "許靜怡",
+     "29・Kaohsiung・accountant",
+     "You get me through month-end closing"
+    ],
+    [
+     "mom",
+     "阿珍媽媽粉",
+     "52・Taipei・homemaker",
+     "Auntie likes every one of your posts"
+    ],
+    [
+     "mom",
+     "美玲媽媽",
+     "48・Changhua・breakfast shop owner",
+     "All my customers know I’m your fan"
+    ],
+    [
+     "mom",
+     "秀英阿姨",
+     "56・Pingtung・retired teacher",
+     "My former students are your fans too"
+    ],
+    [
+     "mom",
+     "淑芬",
+     "45・Yilan・florist",
+     "I brought a photo of a bouquet for you"
+    ],
+    [
+     "mom",
+     "惠美阿嬤",
+     "60・Chiayi・new grandma",
+     "My grandkids can sing your songs now"
+    ],
+    [
+     "site",
+     "Luna_站",
+     "25・Taipei・photographer",
+     "I took that god shot last time!"
+    ],
+    [
+     "site",
+     "小月亮站",
+     "22・Taichung・university student",
+     "My fansite has 30K followers"
+    ],
+    [
+     "site",
+     "Starlight_01",
+     "27・New Taipei・designer",
+     "Have you seen the posters I made?"
+    ],
+    [
+     "site",
+     "Moonbeam",
+     "24・Kaohsiung・photo retoucher",
+     "I’ve edited every HQ photo of you"
+    ],
+    [
+     "site",
+     "閃光站",
+     "30・Taoyuan・photo studio",
+     "Twelve cameras, all for you"
+    ],
+    [
+     "data",
+     "數據組小林",
+     "23・Taipei・grad student",
+     "I made a data analysis of you"
+    ],
+    [
+     "data",
+     "打榜王阿凱",
+     "26・New Taipei・software engineer",
+     "I wrote a bot to remind everyone to stream"
+    ],
+    [
+     "data",
+     "投票機器小美",
+     "21・Tainan・university student",
+     "I voted for you 300 times yesterday"
+    ],
+    [
+     "data",
+     "音源組Kiki",
+     "24・Taichung・office worker",
+     "Your new song has looped a thousand times on my phone"
+    ],
+    [
+     "data",
+     "總指揮Amy",
+     "28・Taipei・project manager",
+     "I run the 500-person streaming group"
+    ],
+    [
+     "kr",
+     "jiwoo♡",
+     "21・Seoul・university student",
+     "Seoul fans miss you so much"
+    ],
+    [
+     "kr",
+     "seoyeon",
+     "24・Busan・barista",
+     "I play your songs at my café"
+    ],
+    [
+     "kr",
+     "Hana_kr",
+     "19・Incheon・high schooler",
+     "My first time abroad alone"
+    ],
+    [
+     "kr",
+     "Alex_KR",
+     "26・Seoul・office worker",
+     "I’m learning Chinese because of you"
+    ],
+    [
+     "kr",
+     "Yujin",
+     "23・Gwangju・nursing student",
+     "I converted all my Korean friends"
+    ],
+    [
+     "jp",
+     "sakura_99",
+     "22・Tokyo・university student",
+     "I made the Tokyo fan fans"
+    ],
+    [
+     "jp",
+     "Yuki",
+     "27・Osaka・office worker",
+     "Osaka fans are all waiting for you"
+    ],
+    [
+     "jp",
+     "haru☆",
+     "19・Fukuoka・vocational school",
+     "I’m learning Chinese to talk to you"
+    ],
+    [
+     "jp",
+     "Mina♡",
+     "25・Nagoya・hairstylist",
+     "I can do all your hairstyles"
+    ],
+    [
+     "jp",
+     "sora_jp",
+     "30・Sapporo・illustrator",
+     "I drew a comic about you"
+    ],
+    [
+     "th",
+     "Ploy_th",
+     "20・Bangkok・university student",
+     "Thai fans sent me to represent them"
+    ],
+    [
+     "th",
+     "Nong_Mint",
+     "23・Chiang Mai・café worker",
+     "Chiang Mai fans love you"
+    ],
+    [
+     "th",
+     "Pim_bkk",
+     "26・Phuket・hotel staff",
+     "I recommend your songs to guests every day"
+    ],
+    [
+     "th",
+     "Fah",
+     "19・Bangkok・high schooler",
+     "I saved for a year to come"
+    ],
+    [
+     "th",
+     "Earn",
+     "28・Pattaya・dance teacher",
+     "My students all dance to your songs"
+    ],
+    [
+     "west",
+     "Emily_US",
+     "24・Los Angeles・grad student",
+     "I came all the way from LA!"
+    ],
+    [
+     "west",
+     "Olivia_UK",
+     "22・London・university student",
+     "London fans did a huge support project"
+    ],
+    [
+     "west",
+     "Jake",
+     "27・Toronto・engineer",
+     "I learned Chinese for you"
+    ],
+    [
+     "west",
+     "Chloé",
+     "25・Paris・designer",
+     "Your outfits are a hit in Paris too"
+    ],
+    [
+     "west",
+     "Sofia",
+     "20・Madrid・dance student",
+     "I teach your dance in Spain"
+    ],
+    [
+     "newbie",
+     "剛入坑的小蔡",
+     "24・Taipei・research assistant",
+     "I’ve only been a fan for thirty days!"
+    ],
+    [
+     "newbie",
+     "阿柚不睡覺",
+     "20・Hsinchu・university student",
+     "My roommate recommended you and I fell hard"
+    ],
+    [
+     "newbie",
+     "小葡萄",
+     "19・Tainan・freshman",
+     "I’m still catching up on old stages"
+    ],
+    [
+     "newbie",
+     "奶茶去冰",
+     "22・Taichung・café worker",
+     "One livestream and I was hooked"
+    ],
+    [
+     "newbie",
+     "koala_tw",
+     "25・Keelung・fishing harbor worker",
+     "I listen to you while working by the sea"
+    ],
+    [
+     "oldfan",
+     "星星的小月亮",
+     "26・Taipei・book editor",
+     "I’ve been here since your trainee days"
+    ],
+    [
+     "oldfan",
+     "老粉阿Ken",
+     "29・New Taipei・engineer",
+     "I was in the front row on debut day"
+    ],
+    [
+     "oldfan",
+     "Coco",
+     "27・Taichung・pastry chef",
+     "I baked a cake for your debut anniversary"
+    ],
+    [
+     "oldfan",
+     "桃桃",
+     "28・Kaohsiung・teacher",
+     "I know every release date of your songs"
+    ],
+    [
+     "oldfan",
+     "夜貓子小晴",
+     "25・Taipei・night-shift support",
+     "Every late night has you in it"
+    ],
+    [
+     "dad",
+     "陳大叔",
+     "52・Taichung・taxi driver",
+     "I’ve turned my passengers into fans"
+    ],
+    [
+     "dad",
+     "老王",
+     "47・New Taipei・factory manager",
+     "My daughter says dad is crazier than her"
+    ],
+    [
+     "dad",
+     "阿德伯",
+     "61・Yunlin・farmer",
+     "I listen to you while working the fields"
+    ],
+    [
+     "dad",
+     "Mark叔",
+     "45・Taipei・lawyer",
+     "I play your songs before every court hearing"
+    ],
+    [
+     "dad",
+     "黃爸",
+     "50・Kaohsiung・electrician",
+     "I play your songs at construction sites"
+    ],
+    [
+     "kid",
+     "小豆子",
+     "9・Taipei・3rd grade",
+     "I can do your dance!"
+    ],
+    [
+     "kid",
+     "妞妞",
+     "7・Hsinchu・1st grade",
+     "I drew a picture of you"
+    ],
+    [
+     "kid",
+     "小宇",
+     "10・Taichung・4th grade",
+     "I want to be a star when I grow up"
+    ],
+    [
+     "kid",
+     "安安",
+     "8・Tainan・2nd grade",
+     "I sang your song to my whole class"
+    ],
+    [
+     "kid",
+     "布丁",
+     "11・Taoyuan・5th grade",
+     "I’m in my school’s dance club"
+    ],
+    [
+     "couple",
+     "阿傑和小雯",
+     "27 & 25・Taipei・couple",
+     "We got together because of your song"
+    ],
+    [
+     "couple",
+     "Kevin",
+     "30・New Taipei・about to propose",
+     "I’m proposing next month"
+    ],
+    [
+     "couple",
+     "子晴和阿哲",
+     "24 & 26・Taichung・couple",
+     "Today is our first anniversary"
+    ],
+    [
+     "couple",
+     "Amber",
+     "29・Kaohsiung・newlywed",
+     "We played your song at our wedding"
+    ],
+    [
+     "couple",
+     "浩宇",
+     "26・Taoyuan・boyfriend fan",
+     "My girlfriend got me into you"
+    ],
+    [
+     "medic",
+     "護理師小芸",
+     "27・Taipei・ER nurse",
+     "I came straight from a night shift"
+    ],
+    [
+     "medic",
+     "林醫師",
+     "34・Taichung・resident doctor",
+     "I listen to your songs on call"
+    ],
+    [
+     "medic",
+     "藥師阿慧",
+     "30・Tainan・pharmacist",
+     "I draw your fan color on medicine bags"
+    ],
+    [
+     "medic",
+     "救護員阿成",
+     "29・New Taipei・paramedic",
+     "I listen to you before every call-out"
+    ],
+    [
+     "medic",
+     "照服員美君",
+     "41・Kaohsiung・care worker",
+     "The grandpas and grandmas all know you now"
+    ],
+    [
+     "dancer",
+     "舞蹈生小魚",
+     "19・Taipei・dance major",
+     "I know all your choreography"
+    ],
+    [
+     "dancer",
+     "街舞阿翔",
+     "22・Taichung・street dance club",
+     "I’ve busked to your songs"
+    ],
+    [
+     "dancer",
+     "Yuna",
+     "16・New Taipei・junior high",
+     "I want to become a trainee"
+    ],
+    [
+     "dancer",
+     "芭蕾女孩Ivy",
+     "18・Kaohsiung・ballet dancer",
+     "I’m learning your hand movements"
+    ],
+    [
+     "dancer",
+     "舞蹈老師阿楓",
+     "28・Taoyuan・dance studio",
+     "I’ve taught a hundred students your dance"
+    ],
+    [
+     "maker",
+     "手作娃娃小棉",
+     "23・Taipei・handmade crafter",
+     "I made a doll of you"
+    ],
+    [
+     "maker",
+     "應援扇阿綠",
+     "25・Taichung・illustrator",
+     "I hand-painted this fan"
+    ],
+    [
+     "maker",
+     "小卡製造機",
+     "21・Hsinchu・university student",
+     "We made a thousand photocards"
+    ],
+    [
+     "maker",
+     "編織達人Mei",
+     "33・Tainan・knitting teacher",
+     "I knitted a scarf in your fan color"
+    ],
+    [
+     "maker",
+     "燈牌工房阿光",
+     "27・Kaohsiung・electronics engineer",
+     "I soldered the light boards you see"
+    ],
+    [
+     "brave",
+     "勇敢的小葵",
+     "15・Taipei・in treatment",
+     "I came right after treatment"
+    ],
+    [
+     "brave",
+     "阿豪",
+     "23・Taichung・in rehab",
+     "I listen to you during rehab"
+    ],
+    [
+     "brave",
+     "小星",
+     "12・Hsinchu・in hospital",
+     "My nurse helped me get permission to come"
+    ],
+    [
+     "brave",
+     "若曦",
+     "30・Tainan・just recovered",
+     "You got me through my hardest year"
+    ],
+    [
+     "brave",
+     "Leo",
+     "19・Kaohsiung・awaiting surgery",
+     "Will you wait for me to get better?"
+    ],
+    [
+     "far",
+     "花蓮小米",
+     "21・Hualien・university student",
+     "I rode four hours to get here"
+    ],
+    [
+     "far",
+     "澎湖阿海",
+     "26・Penghu・guesthouse owner",
+     "I took the earliest flight"
+    ],
+    [
+     "far",
+     "金門小莉",
+     "23・Kinmen・office worker",
+     "My first time in Taipei"
+    ],
+    [
+     "far",
+     "台東阿布",
+     "24・Taitung・surf instructor",
+     "I rushed here from the beach"
+    ],
+    [
+     "far",
+     "馬祖小雨",
+     "20・Matsu・university student",
+     "A boat and a flight to get here"
+    ],
+    [
+     "shy",
+     "害羞的小安",
+     "20・Taipei・university student",
+     "U-um… hello"
+    ],
+    [
+     "shy",
+     "默默粉絲阿寧",
+     "25・New Taipei・librarian",
+     "I practiced what to say for so long"
+    ],
+    [
+     "shy",
+     "小透明",
+     "18・Taichung・high schooler",
+     "I usually only dare to press like"
+    ],
+    [
+     "shy",
+     "臉紅的Joy",
+     "22・Kaohsiung・university student",
+     "(Too red-faced to talk)"
+    ],
+    [
+     "shy",
+     "社恐阿哲",
+     "27・Tainan・engineer",
+     "I wrote you a letter but I’m too scared to give it"
+    ]
+   ]
   },
   "forum": {
    "fsr": [
