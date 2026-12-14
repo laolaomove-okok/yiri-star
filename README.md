@@ -14,7 +14,20 @@ Play: https://laolaomove-okok.github.io/yiri-star/
 - 主題包範例：`content/themes/`
 
 
-## 音效來源（CC0 公共領域）
+## 音效來源（全部 CC0 公共領域，freesound.org）
 
-- 演唱會歡呼：Freesound #397434「Crowd Cheer」by FoolBoyMedia（CC0）
-- 演唱會尖叫：BigSoundBank #0236、#0237「Shouts and Applauses of Teens」by Denis Chardonnet（CC0）
+放在 `media/sfx/`，已裁切並統一音量。
+
+| 檔案 | 原始音效 | 作者 |
+|---|---|---|
+| applause.mp3 | Large crowd applause（#160493） | Bansemer |
+| encore.mp3 | Applause encore（#324369） | Zihris |
+| cheer_s.mp3 | Medium crowd cheering（#400586） | misjoc |
+| swell.mp3 | Crowd Cheering（#730908） | SoundBiterSFX |
+| clap_big.mp3 | Choir Concert（#735575） | pluralz |
+| scream.mp3 | Crowd Cheer（#346685） | deleted_user_2104797 |
+| whistle.mp3 | CRWDCheer（#763829） | ShangusBurger |
+| laugh.mp3 | crowd laugh（#76693） | moxobna |
+| laugh_s.mp3 | Crowd laugh（#324894） | deleted_user_2104797 |
+
+影片 `media/*.mp4` 為專案自行以 AI 生成。
