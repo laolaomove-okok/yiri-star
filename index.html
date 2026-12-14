@@ -404,6 +404,8 @@ nav .live span{position:absolute;top:-18px;left:50%;transform:translateX(-50%);w
 .conedit{position:absolute;right:12px;top:calc(env(safe-area-inset-top) + 64px);z-index:4;border:0;border-radius:99px;background:#ffffff26;color:#fff;font-size:13px;font-weight:700;padding:7px 12px}
 .spm h3{margin:0 0 4px}.spm p{margin:0 0 10px;color:var(--mute);font-size:13px}.spm ul{margin:0 0 14px;padding-left:4px;list-style:none;font-size:14px;line-height:1.6}.spm li{padding:6px 0;border-bottom:1px solid var(--line)}
 .conedm input{width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid var(--line);font-size:16px;margin:8px 0 12px;background:var(--bg);color:inherit}#con-cv{position:absolute;inset:0;width:100%;height:100%}
+.conv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}#con-gl{position:absolute;inset:0;width:100%;height:100%;display:none}
+#s-con.vid .conv.cur{display:block}#s-con.vid #con-cv{display:none}#s-con.vid.gl #con-gl{display:block}
 .contop{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 10px) 12px 10px;color:#fff;z-index:3;background:linear-gradient(#000b,transparent)}
 .contop .cot{flex:1;min-width:0}.contop b{display:block;font-size:17px;letter-spacing:.06em}.contop small{opacity:.8;font-size:12px}.contop .num{font-weight:800;font-size:14px}
 #con-shout{position:absolute;left:0;right:0;top:20%;text-align:center;color:#fff;font-size:34px;font-weight:900;text-shadow:0 0 18px var(--c),0 2px 8px #000;z-index:2;pointer-events:none;padding:0 16px}
@@ -655,7 +657,7 @@ nav .live span{position:absolute;top:-18px;left:50%;transform:translateX(-50%);w
   <div id="mg-panel" class="rgpanel" hidden></div>
   <button id="mg-shut" hidden aria-label="shutter"></button><button id="mg-alb" class="ghost" hidden data-t="sf_pick"></button><input type="file" accept="image/*" id="mg-file" hidden>
 </section>
-<section id="s-con" class="scr imm"><canvas id="con-cv"></canvas>
+<section id="s-con" class="scr imm"><video id="con-v1" class="conv" playsinline preload="auto" src="media/con1.mp4"></video><video id="con-v2" class="conv" playsinline preload="auto" loop src="media/con2.mp4"></video><canvas id="con-gl"></canvas><canvas id="con-cv"></canvas>
   <div id="con-pv" hidden></div><div class="contop"><button class="xb" id="con-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="width:22px;height:22px"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="cot"><b id="con-t"></b><small id="con-c"></small></div><span class="num" id="con-aud"></span></div><button class="conedit" id="con-edit" hidden></button>
   <div id="con-shout"></div><div id="con-lyr" hidden></div><div id="con-cap"></div><div id="con-hint"></div>
   <div class="conbar"><button class="conmic" id="con-mic">🎙</button><button class="btn" id="con-go"></button></div>
@@ -2346,7 +2348,7 @@ function sfxPlay(k,amp,dur,off){const ac=CON.ac;if(!ac||!CON.on&&!CON.pv)return 
   const el=CON.sfxEl&&CON.sfxEl[k];if(el){try{const a=el.cloneNode();a.volume=Math.min(1,amp);a.currentTime=off||0;a.play().catch(()=>{});(CON.els=CON.els||[]).push(a);setTimeout(()=>{a.pause()},dur*1000)}catch(e){}return true}return false}
 function cheerPlay(amp,dur){const big=amp>=.6;sfxPlay('cheer',Math.min(1.2,amp+.2),dur+.8,big?null:undefined);if(big||Math.random()<.5)sfxPlay(Math.random()<.5?'yeah1':'yeah2',Math.min(1,amp),4)}
 function conNoise(){const ac=CON.ac;crowdBus();sfxLoad().then(()=>{if(!CON.ac||CON.ac!==ac)return;const b=CON.sfx.cheer;
-  if(b){const s=ac.createBufferSource();s.buffer=b;s.loop=true;s.loopStart=1;s.loopEnd=b.duration-.5;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2200;const g=ac.createGain();g.gain.value=0;s.connect(lp).connect(g).connect(CON.comp);s.start(0,2);g.gain.linearRampToValueAtTime(.22,ac.currentTime+1.5);CON.crowd=g}
+  if(b&&!CON.vid){const s=ac.createBufferSource();s.buffer=b;s.loop=true;s.loopStart=1;s.loopEnd=b.duration-.5;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2200;const g=ac.createGain();g.gain.value=0;s.connect(lp).connect(g).connect(CON.comp);s.start(0,2);g.gain.linearRampToValueAtTime(.22,ac.currentTime+1.5);CON.crowd=g}
   if(CON.on||CON.pv)cheerPlay(.8,4)})}
 function conScream(v){if(!CON.ac)return;const a=v||.5;cheerPlay(.5+a*.6,2.4+a*1.5);CON.flash=1}
 function conClap(n,gap){if(!CON.ac||!CON.noiseBuf)return;const ac=CON.ac;for(let i=0;i<n;i++){const tb=ac.currentTime+.05+i*gap;for(let k=0;k<14;k++){const t0=tb+Math.random()*.035,s=ac.createBufferSource();s.buffer=CON.noiseBuf;const hp=ac.createBiquadFilter();hp.type='bandpass';hp.frequency.value=1200+Math.random()*1600;hp.Q.value=1.2;const g=ac.createGain();
@@ -2359,11 +2361,37 @@ function conOpen(pv){if(CON.on)return;CON.on=true;CON.pv=!!pv;$('#con-pv').hidde
   $('#con-t').textContent=t('con_title',{n:String(S.name).toUpperCase()});$('#con-c').textContent=conCity();$('#con-aud').textContent=t('con_aud',{x:fmt(CON.aud)});$('#con-hint').textContent=t('con_intro');$('#con-cap').textContent='';
   $('#con-go').textContent=t('con_sing');$('#con-go').disabled=false;
   try{CON.ac=new (window.AudioContext||window.webkitAudioContext)();conNoise()}catch(e){CON.ac=null}
-  conSticks();conLoop();if(pv){$('#con-hint').textContent='';conScream(.5);conChant(conChantTxt(),1);setTimeout(()=>{if(!CON.on)return;conClose(true);superPerks(1)},2000);return}setTimeout(()=>{if(CON.on)conChant(conChantTxt(),2)},900);conMicStart();
+  conSticks();conVStart(pv);conLoop();if(pv){$('#con-hint').textContent='';conScream(.5);conChant(conChantTxt(),1);setTimeout(()=>{if(!CON.on)return;conClose(true);superPerks(1)},2000);return}setTimeout(()=>{if(CON.on)conChant(conChantTxt(),2)},900);conMicStart();
   CON.iv=setInterval(()=>{if(!CON.on)return;if(CON.phase==='song'&&Math.random()<.35)conShout(fill(pick(P('conShout')||['❤'])));if(CON.phase==='intro'&&Math.random()<.12)conShout(fill(pick(P('conShout')||['❤'])))},2200)}
 function conSticks(){const cv=$('#con-cv'),W=cv.width=cv.clientWidth*devicePixelRatio,H=cv.height=cv.clientHeight*devicePixelRatio;CON.W=W;CON.H=H;CON.st=[];
   for(let r=0;r<34;r++){const y=H*.42+Math.pow(r/33,1.6)*H*.6,sz=(1+r/33*5)*devicePixelRatio,n=Math.round(30+r*4);for(let i=0;i<n;i++)CON.st.push([((i+Math.random()*.6)/n)*W,y+(Math.random()-.5)*8*devicePixelRatio,sz,Math.random()*6.28])}}
-function conLoop(){if(!CON.on)return;const x=$('#con-cv').getContext('2d'),W=CON.W,H=CON.H,now=performance.now()/1000,col=S.col||colC();
+/* 真實演唱會影片：C1 上台 → C2 手燈海循環；用 WebGL 把影片裡的粉紅手燈即時換成玩家的應援色 */
+function hexHue(h){const m=String(h||'#ff5fa2').replace('#','');const r=parseInt(m.slice(0,2),16)/255,g=parseInt(m.slice(2,4),16)/255,b=parseInt(m.slice(4,6),16)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;if(!d)return .93;let x=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;x/=6;return x<0?x+1:x}
+function conGL(){if(CON.glx!==undefined)return CON.glx;CON.glx=null;try{const c=$('#con-gl'),gl=c.getContext('webgl',{premultipliedAlpha:false,alpha:false});if(!gl)return null;
+  const vs='attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+  const fs=`precision mediump float;varying vec2 v;uniform sampler2D t;uniform float th,fl,pu,hc,vm;uniform vec2 sc,of;
+vec3 r2h(vec3 c){vec4 K=vec4(0.,-1./3.,2./3.,-1.);vec4 p=mix(vec4(c.bg,K.wz),vec4(c.gb,K.xy),step(c.b,c.g));vec4 q=mix(vec4(p.xyw,c.r),vec4(c.r,p.yzx),step(p.x,c.r));float d=q.x-min(q.w,q.y);float e=1.0e-10;return vec3(abs(q.z+(q.w-q.y)/(6.*d+e)),d/(q.x+e),q.x);}
+vec3 h2r(vec3 c){vec4 K=vec4(1.,2./3.,1./3.,3.);vec3 p=abs(fract(c.xxx+K.xyz)*6.-K.www);return c.z*mix(K.xxx,clamp(p-K.xxx,0.,1.),c.y);}
+void main(){vec4 c=texture2D(t,v*sc+of);vec3 h=r2h(c.rgb);float d=abs(h.x-hc);d=min(d,1.-d);float m=(1.-smoothstep(.026,.048,d))*smoothstep(.16,.27,h.y)*smoothstep(vm,vm+.14,h.z);
+vec3 o=mix(c.rgb,h2r(vec3(th,max(h.y*1.6,.5),h.z)),m);o+=m*pu*.28;o+=fl*.3;gl_FragColor=vec4(o,1.);}`;
+  const sh=(ty,src)=>{const x=gl.createShader(ty);gl.shaderSource(x,src);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(x);return x};
+  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
+  const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+  CON.glx={gl,u:{th:gl.getUniformLocation(pr,'th'),fl:gl.getUniformLocation(pr,'fl'),pu:gl.getUniformLocation(pr,'pu'),hc:gl.getUniformLocation(pr,'hc'),vm:gl.getUniformLocation(pr,'vm'),sc:gl.getUniformLocation(pr,'sc'),of:gl.getUniformLocation(pr,'of')}}}catch(e){CON.glx=null}return CON.glx}
+function conVStart(pv){const v1=$('#con-v1'),v2=$('#con-v2'),sc=$('#s-con');CON.vid=false;sc.classList.remove('vid','gl');$$('.conv').forEach(v=>v.classList.remove('cur'));
+  const use=v=>{$$('.conv').forEach(x=>x.classList.toggle('cur',x===v));CON.vcur=v;v.muted=false;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})})};
+  CON.vid=true;sc.classList.add('vid');const g=conGL();if(g){const c=$('#con-gl');c.width=c.clientWidth*Math.min(2,devicePixelRatio);c.height=c.clientHeight*Math.min(2,devicePixelRatio);sc.classList.add('gl')}
+  v1.onended=()=>{if(CON.on){try{v2.currentTime=0}catch(e){}use(v2)}};
+  if(pv){try{v2.currentTime=2}catch(e){}use(v2)}else{try{v1.currentTime=0}catch(e){}use(v1)}
+  CON.vchk=setTimeout(()=>{if(CON.on&&CON.vcur&&CON.vcur.readyState<2){CON.vid=false;sc.classList.remove('vid','gl');$$('.conv').forEach(v=>{v.pause();v.classList.remove('cur')})}},5000)}
+function conGLDraw(now){const g=CON.glx,v=CON.vcur;if(!g||!v||v.readyState<2)return;const gl=g.gl,c=$('#con-gl'),dp=Math.min(2,devicePixelRatio),cw=Math.round(c.clientWidth*dp),ch=Math.round(c.clientHeight*dp);if(cw&&(c.width!==cw||c.height!==ch)){c.width=cw;c.height=ch}gl.viewport(0,0,c.width,c.height);
+  try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,v)}catch(e){$('#s-con').classList.remove('gl');CON.glx=null;return}
+  const va=(v.videoWidth||720)/(v.videoHeight||1280),sa=c.width/c.height;let sx=1,sy=1;if(sa<va)sx=sa/va;else sy=va/sa;
+  let bp=0;if(CON.phase==='song'&&CON.bpm){const b=(now-CON.songT)*CON.bpm/60;bp=Math.pow(1-(b%1),3)}
+  gl.uniform1f(g.u.th,hexHue(S.col||colC()));const v2=v.id==='con-v2';gl.uniform1f(g.u.hc,v2?.955:.922);gl.uniform1f(g.u.vm,v2?.8:.7);gl.uniform1f(g.u.fl,Math.min(.6,CON.flash*.5));gl.uniform1f(g.u.pu,bp+CON.flash*.6);gl.uniform2f(g.u.sc,sx,sy);gl.uniform2f(g.u.of,(1-sx)/2,(1-sy)/2);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+function conLoop(){if(!CON.on)return;if(CON.vid){if(CON.glx)conGLDraw(performance.now()/1000);CON.flash=Math.max(0,CON.flash-.03);CON.raf=requestAnimationFrame(conLoop);return}
+  const x=$('#con-cv').getContext('2d'),W=CON.W,H=CON.H,now=performance.now()/1000,col=S.col||colC();
   const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#05030c');g.addColorStop(.45,'#120a26');g.addColorStop(1,'#05030c');x.fillStyle=g;x.fillRect(0,0,W,H);
   x.save();x.globalCompositeOperation='lighter';for(let i=0;i<5;i++){const a=Math.sin(now*.6+i)*.5;x.fillStyle=i%2?'rgba(255,255,255,.05)':col+'14';x.beginPath();x.moveTo(W*(.2+i*.15),0);x.lineTo(W*(.2+i*.15)+Math.sin(a)*W*.6-W*.12,H*.9);x.lineTo(W*(.2+i*.15)+Math.sin(a)*W*.6+W*.12,H*.9);x.fill()}x.restore();
   x.save();x.globalAlpha=.10+CON.flash*.2;x.fillStyle=col;x.font=`900 ${Math.round(W*.16)}px sans-serif`;x.textAlign='center';x.fillText(String(S.name).toUpperCase().slice(0,10),W/2,H*.36);x.restore();
@@ -2399,7 +2427,7 @@ function conSong(enc){const sg=SONGS[(enc?1:0)+Math.min(1,lvIdx(S.subs))]||SONGS
 $('#con-go').addEventListener('click',()=>{if(CON.phase==='intro')conSong(0);else if(CON.phase==='enc')conSong(1);else if(CON.phase==='done')conFinish()});
 function conFinish(){const fans=CON.fans+rnd(3000,6000)+lvIdx(S.subs)*1500,c=conCity(),aud=CON.aud;conClose(true);addSubs(fans);post(PN('site'),'site',t('con_post',{n:S.name,c}));feed('<b>'+esc(t('con_entry'))+'</b>：'+esc(t('con_doneP',{c,x:fmt(aud),y:fmt(fans)})));save();
   modal(`<h3>🏟 ${esc(t('con_done'))}</h3><p>${esc(t('con_doneP',{c,x:fmt(aud),y:fmt(fans)}))}</p><button class="btn" id="con-ok" style="width:100%">${esc(t('cool'))}</button>`);$('#con-ok').onclick=()=>{closeM();renderToday()}}
-function conClose(keep){CON.on=false;CON.bus=null;CON.cheer=null;(CON.els||[]).forEach(a=>{try{a.pause()}catch(e){}});CON.els=[];cancelAnimationFrame(CON.raf);clearInterval(CON.iv);clearTimeout(CON.to);(CON.tos||[]).forEach(clearTimeout);CON.tos=[];$('#con-lyr').hidden=true;conMicStop();try{speechSynthesis.cancel()}catch(e){}try{CON.ac&&CON.ac.close()}catch(e){}CON.ac=null;CON.crowd=null;
+function conClose(keep){CON.on=false;CON.bus=null;CON.cheer=null;clearTimeout(CON.vchk);$$('.conv').forEach(v=>{try{v.pause();v.onended=null}catch(e){}v.classList.remove('cur')});$('#s-con').classList.remove('vid','gl');CON.vid=false;(CON.els||[]).forEach(a=>{try{a.pause()}catch(e){}});CON.els=[];cancelAnimationFrame(CON.raf);clearInterval(CON.iv);clearTimeout(CON.to);(CON.tos||[]).forEach(clearTimeout);CON.tos=[];$('#con-lyr').hidden=true;conMicStop();try{speechSynthesis.cancel()}catch(e){}try{CON.ac&&CON.ac.close()}catch(e){}CON.ac=null;CON.crowd=null;
   $('#s-con').classList.remove('on');$('#s-main').classList.add('on');if(!keep)renderToday()}
 $('#con-x').addEventListener('click',()=>conClose());
 
