@@ -501,7 +501,29 @@
   "albumT": "Daily selfie album",
   "albumEmpty": "No photos yet. Finish your daily selfie missions and they’ll be saved here by date.",
   "albumN": "{x} photos・{d} days",
-  "sf_todayT": "Today’s three missions"
+  "sf_todayT": "Today’s three missions",
+  "cb_brief": "Manager’s morning briefing",
+  "cb_hi": "Good morning, {n}! It’s day {d} since debut, and {club} has cheered for you {k} days in a row.",
+  "cb_sch": "Today’s schedule",
+  "cb_letters": "Fan letters",
+  "cb_newL": "{x} new letters",
+  "cb_site": "Last night’s god shot from your fansite",
+  "cb_go": "Start today’s schedule",
+  "cb_miss": "Fans waited for you on the forum every day of the {x} days you were away. Welcome back!",
+  "cb_ms": "🎉 Fan club {k}-day support streak! Fans +{x}",
+  "cb_l0": "{f} Fan Club (new)",
+  "cb_l1": "{f} City Fan Club",
+  "cb_l2": "{f} National Fan Club",
+  "cb_l3": "{f} Global Fan Club",
+  "cb_lvUp": "Fan club upgraded to “{l}”!",
+  "cb_inbox": "Fan mailbox",
+  "cb_empty": "No letters yet, check back tomorrow",
+  "cb_from": "From. {w}",
+  "cb_next": "{x} more days to “{l}”",
+  "cb_open": "Open mailbox",
+  "cb_mgr": "Manager",
+  "cb_entryD": "{x} unread・{club}",
+  "cb_thx": "Good news"
  },
  "lines": {
   "profile": {
@@ -1495,6 +1517,13 @@
       "With your cheer I’ll definitely pass!!",
       "I’m recording this to listen every day",
       "Best day of high school"
+     ],
+     "letter": [
+      "{n}, math beat me again today, but opening your live made it all better. First thing after exams: seeing you!",
+      "I wrote your “take it slow, it’s okay” inside my pencil case. Thank you for studying with me."
+     ],
+     "thx": [
+      "{n}!! I got in!! You cheered me on at the fansign and I made my first choice. Thank you!"
      ]
     },
     "office": {
@@ -1534,6 +1563,13 @@
       "Totally worth going to work today!",
       "I’ll nail tomorrow’s presentation",
       "Better than a raise"
+     ],
+     "letter": [
+      "My boss lectured me all afternoon, but your songs on the commute made it feel less bad. {n}, you worked hard today too.",
+      "The first thing I do after work is check your bubble. Thanks for giving me something to look forward to every day."
+     ],
+     "thx": [
+      "My presentation went great! My boss praised me. You told me “you can do it” and I did."
      ]
     },
     "mom": {
@@ -1573,6 +1609,13 @@
       "Auntie is so happy, I’m going to brag to everyone",
       "You really are a good kid",
       "Auntie will always support you"
+     ],
+     "letter": [
+      "Sweetie, the weather keeps changing, wear an extra layer. Auntie likes all your posts. Eat well, okay?",
+      "Auntie cooked the dish you said you love today. You can’t taste it, but thinking of you makes me happy."
+     ],
+     "thx": [
+      "Sweetie, you wished auntie a happy birthday and I’m still smiling. My daughter says I grinned all night."
      ]
     },
     "site": {
@@ -1612,6 +1655,13 @@
       "Photo of the year right here",
       "My site updates tonight!",
       "My hands were shaking but I got it"
+     ],
+     "letter": [
+      "Edited till 3 a.m. last night, and this set is my best yet. {n}, your lighting today was perfect.",
+      "My site broke its follower record again. Everyone says you’re more photogenic every day—I just capture you as you are."
+     ],
+     "thx": [
+      "You looked into my lens and spoke to me. That photo is pinned on my site now. I’ll keep shooting for you."
      ]
     },
     "data": {
@@ -1651,6 +1701,13 @@
       "Data team goes full power tonight!",
       "This clip goes in our streaming guide",
       "Worth every sleepless night"
+     ],
+     "letter": [
+      "Data team report: everyone streamed all week and your rank went up again. {n}, you just sing—leave the rest to us.",
+      "The team is exhausted, but your new photos brought everyone back to life. We’re your strongest support."
+     ],
+     "thx": [
+      "We watched your cheer for the data team a hundred times. This week we made the top 10!"
      ]
     },
     "kr": {
@@ -1690,6 +1747,13 @@
       "대박!! Perfect Korean",
       "I’m bragging to my Korean friends",
       "감사합니다!! I’ll come again"
+     ],
+     "letter": [
+      "{n}! 오늘도 응원해요! I wrote this in another language and it took an hour. Hope you can read it.",
+      "It snowed in Seoul today, I wish you could see it. Korean fans are all waiting for you. 사랑해요!"
+     ],
+     "thx": [
+      "{n}! Your Korean was perfect that day! I told my friends a hundred times. We’ll wait for you in Seoul!"
      ]
     },
     "jp": {
@@ -1729,6 +1793,13 @@
       "ありがとう!! The best",
       "A lifelong treasure",
       "My friends in Japan will be so jealous"
+     ],
+     "letter": [
+      "{n}さん, Tokyo is cold again. I’m learning your language and today I learned “fighting”. Fighting, {n}!",
+      "Japanese fans made new fan fans. I’ll show you next time. ずっと応援してます."
+     ],
+     "thx": [
+      "You said my name that day. I saved the video and watch it every morning. I passed my language exam!"
      ]
     },
     "th": {
@@ -1768,6 +1839,13 @@
       "ขอบคุณค่ะ!! So happy",
       "I’m going to cry, thank you",
       "See you in Thailand!!"
+     ],
+     "letter": [
+      "สวัสดี {n}! Thailand is so hot today, and our love for you is even hotter. Thai fans love you forever!",
+      "I started learning Chinese. The first sentence I learned was “I like you”. {n}, I like you!"
+     ],
+     "thx": [
+      "I’m studying in Taiwan now! You said “fighting” and I really came. Next fansign I’ll chat with you in Chinese!"
      ]
     },
     "west": {
@@ -1807,6 +1885,13 @@
       "OMG thank you!!",
       "Best day of my life",
       "I’m literally shaking"
+     ],
+     "letter": [
+      "Hi {n}! I’ve converted all my friends in LA. Your songs are on repeat here!",
+      "I presented about you in class today and everyone watched your stage. I’m so proud of you!"
+     ],
+     "thx": [
+      "You remember me?! You said “You can do it” in English and I actually got the offer!"
      ]
     },
     "newbie": {
@@ -1846,6 +1931,13 @@
       "A month in and I won a ticket, I’m chosen",
       "I’m staying a fan forever",
       "Thank you for pulling me in"
+     ],
+     "letter": [
+      "One month as a fan and I’ve watched every stage. {n}, so this is what liking someone feels like.",
+      "My roommate says I smile every day now. I told her it’s because I’m following someone amazing."
+     ],
+     "thx": [
+      "I got the job! You cheered me on and I wasn’t nervous at all. Thank you for pulling me in!"
      ]
     },
     "oldfan": {
@@ -1885,6 +1977,13 @@
       "You remember… I’m so moved",
       "These three years were worth it",
       "I’ll keep walking with you"
+     ],
+     "letter": [
+      "Another year. From trainee days to now, I’ve always been here. {n}, the further you go, the prouder I am.",
+      "I found your debut photos. Only a dozen people in the crowd back then. Look now—everyone came."
+     ],
+     "thx": [
+      "You remembered our first meeting. I cried all night. We promised to keep walking together."
      ]
     },
     "dad": {
@@ -1924,6 +2023,13 @@
       "Uncle is so happy today",
       "I can brag about this all year",
       "Thank you, you’re a good kid"
+     ],
+     "letter": [
+      "My coworkers laughed at my phone wallpaper again, but I’m not changing it. {n}, uncle has your back.",
+      "My daughter says I’m crazier than her now. The whole family talks about you at dinner. It’s our happiest topic."
+     ],
+     "thx": [
+      "My daughter passed her exam! She says it’s because you cheered her on. Thank you, you’re a good kid."
      ]
     },
     "kid": {
@@ -1963,6 +2069,13 @@
       "Yay!!!",
       "I’m telling my whole class!",
       "I’ll practice my dancing!"
+     ],
+     "letter": [
+      "{n}, I danced your dance at school today and everyone said I was good! I want to be like you when I grow up.",
+      "I drew you and me holding hands. Mom says she’ll send it to you. Eat well, okay!"
+     ],
+     "thx": [
+      "I won the contest!! I danced to your song! My teacher said I’m a little star!"
      ]
     },
     "couple": {
@@ -2002,6 +2115,13 @@
       "We’ll be happy!",
       "Best anniversary gift ever",
       "The proposal will work for sure!"
+     ],
+     "letter": [
+      "We argued today, but hearing your song made us make up. {n}, you’re our peacemaker.",
+      "We decided to play your song at our wedding. Thank you for being with us all these years."
+     ],
+     "thx": [
+      "She said yes!! The proposal worked! You cheered me on, and your song will play at our wedding."
      ]
     },
     "medic": {
@@ -2041,6 +2161,13 @@
       "I’m not tired anymore after that night shift",
       "I’m showing my coworkers",
       "Thank you, we’ll keep going"
+     ],
+     "letter": [
+      "Just off a night shift and the ward was rough, but your post gave me strength again. {n}, take care of your health too.",
+      "A patient was listening to your song today and we hummed it together. Your songs make people brave."
+     ],
+     "thx": [
+      "I passed my board exam! You said “you worked hard” and I still remember. We’ll keep taking care of people."
      ]
     },
     "dancer": {
@@ -2080,6 +2207,13 @@
       "I’ll make it to the stage!",
       "I’m putting this on my practice room wall",
       "Thank you, sunbae!"
+     ],
+     "letter": [
+      "Practiced till I got blisters, but you went through this too, so I kept going. {n}, see you on stage.",
+      "I practiced your chorus a hundred times and finally nailed it. You’re amazing."
+     ],
+     "thx": [
+      "I passed the audition!! I’m going to be a trainee! One day I’ll stand next to you."
      ]
     },
     "maker": {
@@ -2119,6 +2253,13 @@
       "My doll has a name!!",
       "I’m making a hundred more",
       "This is my biggest motivation"
+     ],
+     "letter": [
+      "The new doll is done, wearing your stage outfit this time. {n}, making merch is when I’m happiest.",
+      "Our group made another batch of photocards for the next event. Everyone says you’re the best model."
+     ],
+     "thx": [
+      "The name you gave my doll is now our group’s mascot! Thank you."
      ]
     },
     "brave": {
@@ -2158,6 +2299,13 @@
       "I’ll definitely get better",
       "Thank you, I’ll hang in there",
       "See you at the concert, promise"
+     ],
+     "letter": [
+      "Treatment hurt today, but I kept listening to your songs. {n}, your voice makes me feel I can get through this.",
+      "The doctor says I’m recovering well. Your photo is by my bed and I say good morning to you every day."
+     ],
+     "thx": [
+      "{n}, I’m out of the hospital!! I’ll be at the concert like we promised. Thank you for waiting for me."
      ]
     },
     "far": {
@@ -2197,6 +2345,13 @@
       "Four hours was worth it",
       "I’m telling my friends back home",
       "I’ll come again!"
+     ],
+     "letter": [
+      "There are no ads for you where I live, so I made my own for my room. {n}, will you visit us someday?",
+      "Long ride home, your album the whole way. Far away doesn’t matter—our hearts are close."
+     ],
+     "thx": [
+      "I told my friends back home so much about you that now we have a fan club here too!"
      ]
     },
     "shy": {
@@ -2236,6 +2391,13 @@
       "…(crying from happiness)",
       "I-I’ll always like you",
       "Thank you… I’m so happy"
+     ],
+     "letter": [
+      "U-um… I never dare to comment, but today I wanted to write you a letter. {n}, thank you.",
+      "I worked up the courage to post my first comment on the forum. You made me a little braver."
+     ],
+     "thx": [
+      "I couldn’t say a word when we met, but you were so kind. I cried for ages after—happy tears."
      ]
     }
    },
@@ -4265,6 +4427,32 @@
      "Your favorite you today",
      "any"
     ]
+   ]
+  },
+  "club": {
+   "cbMgr": [
+    "Drink lots of water today, the afternoon schedule is long.",
+    "Great job yesterday, the company execs are all talking about you.",
+    "The stylist has a new hairstyle ready today, look forward to it.",
+    "Packed schedule, but save time to reply to your fans.",
+    "The van arrives at 9. I already got you breakfast.",
+    "Reporters are asking about you lately—shine today!"
+   ],
+   "cbMiss": [
+    "{n} hasn’t been around for days… any news?",
+    "Checking in every day until {n} comes back.",
+    "{n} must be preparing a surprise, let’s wait patiently.",
+    "Missing {n}… still waiting today."
+   ],
+   "cbBack": [
+    "{n} is back!!! Fan club, assemble!",
+    "We checked in every day while you were gone. Welcome back!",
+    "Finally! Don’t disappear that long again!"
+   ],
+   "cbMs": [
+    "Fan club support streak: {k} days! Let’s cheer for {n} together!",
+    "Day {k}! Our {n} deserves the world’s love!",
+    "{k} days in a row—the fan club loves you more than you know."
    ]
   }
  }
