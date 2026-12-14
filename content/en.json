@@ -414,7 +414,78 @@
   "micOpen": "🎙 The host turned the mic on!",
   "micOffT": "Mic off",
   "micMeterOnly": "Speech recognition isn’t supported here: fans hear your voice, but there are no captions",
-  "micHint": "Tap the mic to go on air for the whole live"
+  "micHint": "Tap the mic to go on air for the whole live",
+  "car_entry": "Star Career",
+  "car_entryD": "Week {w} / {n} · Popularity {p}",
+  "car_new": "Start a new season",
+  "car_newD": "24 weeks from rookie to top star: plan 3 activities a week, handle scandals, CP deals and fan wars, and decide what kind of star you become.",
+  "car_title": "Career · Week {w} / {n}",
+  "car_money": "Savings {x} ×10K",
+  "car_stats": "Stats",
+  "car_plan": "This week (pick 3)",
+  "car_empty": "+ Tap to plan",
+  "car_pick": "Pick an activity",
+  "car_lock": "Locked: {x}",
+  "car_reqAct": "Acting {x}+",
+  "car_reqCf": "Reputation {a}+, popularity {b}+",
+  "car_reqSkill": "Vocal + dance {x}+",
+  "car_play": "▶ Play it yourself (bonus)",
+  "car_played": "✓ Scored {x}",
+  "car_go": "Start the week",
+  "car_needPlan": "Plan all 3 slots first",
+  "car_week": "Week {w} results",
+  "car_tired": "Low stamina: weaker results",
+  "car_event": "Breaking news",
+  "car_choose": "How will your team respond?",
+  "car_month": "Monthly chart",
+  "car_rank": "You’re #{r}",
+  "car_rank1": "#1 on the monthly chart!",
+  "car_endT": "Season ending",
+  "car_again": "Play another season",
+  "car_back": "Back to Today",
+  "car_news": "Career news",
+  "car_fans": "Subscribers +{x}",
+  "car_next": "Continue",
+  "car_resume": "Continue season",
+  "hub_t": "Practice room: what today?",
+  "hub_rhythm": "Rhythm dance",
+  "hub_rhythmD": "Tap to the beat",
+  "hub_dance": "Dance-along",
+  "hub_danceD": "The camera judges your moves",
+  "hub_pitch": "Karaoke · High notes",
+  "hub_pitchD": "The mic judges your pitch",
+  "hub_studio": "Photo studio",
+  "hub_studioD": "Pose on the photographer’s cue",
+  "mg_loading": "Loading the model (first time only)…",
+  "mg_noCam": "Camera unavailable: open the GitHub link and allow the camera",
+  "mg_noMic": "Mic unavailable: please allow microphone access",
+  "mg_start": "Start",
+  "mg_again": "Play again",
+  "mg_done": "Done",
+  "mg_score": "{x} pts",
+  "mg_grade": "Grade {g}",
+  "dance_d": "Stand your phone up and step back so your upper body and both hands are in frame. Copy the pose in the corner when it says “Now!”",
+  "dance_next": "Next: {x}",
+  "dance_now": "Now!",
+  "dance_tap": "This browser can’t load the pose model. Tap mode: tap the screen when you hit the pose.",
+  "dance_body": "Step back so both hands are visible",
+  "pitch_d": "Headphones work best. Any octave counts.",
+  "pitch_kara": "Karaoke: sing the melody",
+  "pitch_high": "High-note challenge: climb up",
+  "pitch_listen": "Listen first…",
+  "pitch_sing": "Your turn!",
+  "pitch_base": "Sing a comfortable “ahh” and hold it",
+  "pitch_hold": "Hold this note!",
+  "pitch_step": "Step {x}",
+  "pitch_res": "You reached step {x}: {n} semitones above your start",
+  "pitch_quiet": "Can’t hear you, louder~",
+  "studio_d": "The photographer calls a pose and the shutter fires when you nail it. 6 shots, then pick one for a photo card.",
+  "studio_timer": "Pose detection unavailable here: timed shots instead",
+  "studio_pick": "Pick one for your photo card",
+  "studio_saved": "Photo card saved to My → Binder",
+  "shootT": "Photo cards",
+  "shootPost": "{n}’s photoshoot behind-the-scenes!",
+  "shootEmpty": "No photo cards yet. Try the photo studio in the practice room"
  },
  "lines": {
   "profile": {
@@ -2179,6 +2250,476 @@
     "Autumn café",
     "Winter snowflakes"
    ]
+  },
+  "career": {
+   "cacts": {
+    "dance": [
+     "Dance practice",
+     "Dance+  Stamina−"
+    ],
+    "vocal": [
+     "Vocal practice",
+     "Vocal+  Stamina−"
+    ],
+    "acting": [
+     "Acting class",
+     "Acting+  Costs a little"
+    ],
+    "shoot": [
+     "Photoshoot",
+     "Looks+ Popularity+ Money+"
+    ],
+    "variety": [
+     "Variety show",
+     "Big popularity boost, risk of bad edits"
+    ],
+    "drama": [
+     "Drama shoot",
+     "Acting+ Popularity+ Money+, may ask for a CP"
+    ],
+    "cf": [
+     "Endorsement",
+     "Best pay, needs reputation & popularity"
+    ],
+    "stage": [
+     "Music show",
+     "Popularity+ Fan mood+"
+    ],
+    "live": [
+     "Fan livestream",
+     "Fan mood up a lot"
+    ],
+    "rest": [
+     "Rest",
+     "Recover stamina, lower stress"
+    ]
+   },
+   "cstats": {
+    "sing": "Vocal",
+    "dance": "Dance",
+    "act": "Acting",
+    "look": "Looks",
+    "pop": "Popularity",
+    "rep": "Reputation",
+    "mood": "Fan mood",
+    "crew": "Industry ties",
+    "stam": "Stamina",
+    "stress": "Stress",
+    "money": "Savings"
+   },
+   "cchart": [
+    "{rival}",
+    "Rina",
+    "ONYX",
+    "Mika",
+    "JUN",
+    "LUNA7",
+    "Bai Xiaoqing",
+    "K.Wen"
+   ],
+   "cends": {
+    "top": [
+     "Top star",
+     "Your name is on every trending list and every billboard. Concert tickets sell out in three minutes. You are this generation’s top star."
+    ],
+    "talent": [
+     "True talent",
+     "No gossip needed, just the stage. Everyone in the industry calls you “the most reliable live performer”. Your road will be long."
+    ],
+    "actor": [
+     "Screen actor",
+     "You walked from idol stages onto film sets. Directors are lining up, and the next stop is a film festival."
+    ],
+    "variety": [
+     "Variety favorite",
+     "Any show with you in it gets ratings. People love not just the idol, but the real you."
+    ],
+    "infamous": [
+     "Infamous",
+     "Lots of people criticize you, even more remember you. Fame isn’t the problem; how you want to be remembered is."
+    ],
+    "burnout": [
+     "Taking a break",
+     "You were exhausted. Your team announced a hiatus, and fans said: “We’ll wait, however long it takes.”"
+    ],
+    "quit": [
+     "Leaving the industry",
+     "One storm after another, you decided to leave. Maybe another path will make you happier."
+    ],
+    "normal": [
+     "Rising name",
+     "Not a top star yet, but you have a loyal fandom. Next season could be yours."
+    ]
+   },
+   "cevents": [
+    {
+     "id": "dating",
+     "t": "Dating rumor",
+     "d": "Paparazzi caught you with a mystery person late at night. “#{idol_name}Dating#” is #1 trending. How does your team respond?",
+     "choices": [
+      {
+       "label": "Deny: “Just a good friend”",
+       "outcome": "Things calmed down a bit, but people started comparing old photos.",
+       "post": {
+        "text": "The agency has clarified, don’t get swept up, focus on streaming"
+       }
+      },
+      {
+       "label": "Confirm it openly",
+       "outcome": "Some congratulated you, some left. It trended all day.",
+       "hot": "#{idol_name}ConfirmsDating#"
+      },
+      {
+       "label": "Stay silent",
+       "outcome": "Nobody said anything and it faded, but fans felt uneasy."
+      },
+      {
+       "label": "Sue the rumor spreaders",
+       "outcome": "A firm stance boosted fan morale, but reporters took note."
+      },
+      {
+       "label": "Joke: “I’m dating the practice room”",
+       "outcome": "It became a meme; even non-fans found you adorable.",
+       "hot": "#{idol_name}DatesPracticeRoom#"
+      }
+     ]
+    },
+    {
+     "id": "attitude",
+     "t": "Diva video",
+     "d": "A clip of you looking annoyed at staff was edited and leaked as “their true face”.",
+     "choices": [
+      {
+       "label": "Apologize and release the full video",
+       "outcome": "The full clip showed you rushing between schedules. Opinion flipped.",
+       "post": {
+        "text": "Watched the full video, they were just exhausted. Don’t fall for edits"
+       }
+      },
+      {
+       "label": "Stay silent",
+       "outcome": "With no explanation, “diva” started to stick."
+      },
+      {
+       "label": "Blame the edit and send legal notices",
+       "outcome": "Fans backed you, but the public found you too harsh."
+      },
+      {
+       "label": "Ask former staff to speak up",
+       "outcome": "Several staff said you’re lovely to work with. Total reversal."
+      }
+     ]
+    },
+    {
+     "id": "oldphoto",
+     "t": "Embarrassing old photos",
+     "d": "Netizens dug up pre-debut photos: green hair and a very weird pose.",
+     "choices": [
+      {
+       "label": "Repost it: “We were all young once”",
+       "outcome": "Self-roasting won fans over; the photo became everyone’s favorite meme.",
+       "hot": "#{idol_name}GreenHairEra#"
+      },
+      {
+       "label": "Pay to bury the trend",
+       "outcome": "It cost money and some said you looked guilty."
+      },
+      {
+       "label": "Use it as a joke on a variety show",
+       "outcome": "Perfect TV moment; the host couldn’t stop laughing."
+      }
+     ]
+    },
+    {
+     "id": "contract",
+     "t": "Contract dispute",
+     "d": "Your former agency suddenly claims you broke your contract and demands huge damages.",
+     "choices": [
+      {
+       "label": "Take it to court",
+       "outcome": "The case dragged on for weeks, but your lawyer is confident."
+      },
+      {
+       "label": "Settle privately",
+       "outcome": "It cost a lot, but it ended quietly."
+      },
+      {
+       "label": "Post the full story",
+       "outcome": "Fans were heartbroken for you, but the industry thinks you made it bigger."
+      }
+     ]
+    },
+    {
+     "id": "cp",
+     "t": "The drama wants a CP",
+     "d": "The producer wants you and co-star “{costar}” to play up a couple image, including joint variety shows.",
+     "choices": [
+      {
+       "label": "Agree, go all in",
+       "outcome": "The CP fan forum hit 100K overnight. Solo fans are furious.",
+       "hot": "#{idol_name}{costar}Chemistry#"
+      },
+      {
+       "label": "Only during promotions",
+       "outcome": "Just the right balance; both sides can live with it."
+      },
+      {
+       "label": "Decline, focus on acting",
+       "outcome": "The producer is annoyed, but fans say you have principles."
+      }
+     ]
+    },
+    {
+     "id": "cpend",
+     "t": "Time to end the CP?",
+     "d": "The drama has ended. CP fans want more, solo fans want it over.",
+     "choices": [
+      {
+       "label": "Keep it going",
+       "outcome": "The buzz continues, but solo fans have gone quiet."
+      },
+      {
+       "label": "Fade out quietly",
+       "outcome": "A gentle ending; neither side complains much."
+      },
+      {
+       "label": "Say: “We’re just colleagues”",
+       "outcome": "Solo fans celebrate, CP fans are crushed, things get awkward with your co-star."
+      }
+     ]
+    },
+    {
+     "id": "fanwar",
+     "t": "Fan war",
+     "d": "Your fans and {rival}’s fans are fighting online and mass-reporting each other.",
+     "choices": [
+      {
+       "label": "Ask fans to stay calm",
+       "outcome": "The fighting faded; the public sees you as mature.",
+       "post": {
+        "text": "Got it! Stop fighting, save the energy for streaming"
+       }
+      },
+      {
+       "label": "Thank both fandoms",
+       "outcome": "{rival} reposted you, and the fandoms made peace.",
+       "hot": "#{idol_name}And{rival}#"
+      },
+      {
+       "label": "Ignore it",
+       "outcome": "It went on for a week and the public soured on both."
+      },
+      {
+       "label": "Secretly like a post dissing them",
+       "outcome": "Screenshotted. Buzz up, reputation way down."
+      }
+     ]
+    },
+    {
+     "id": "steal",
+     "t": "Role stolen",
+     "d": "A role you had secured went to a well-connected newcomer.",
+     "choices": [
+      {
+       "label": "Let it go, remember the favor",
+       "outcome": "The producer privately says they owe you one."
+      },
+      {
+       "label": "Let fans know the truth",
+       "outcome": "Fans exploded and it trended, but the industry started avoiding you."
+      },
+      {
+       "label": "Fight for a harder role",
+       "outcome": "Tough audition, but the director was impressed."
+      }
+     ]
+    },
+    {
+     "id": "audition",
+     "t": "Survival show invite",
+     "d": "A huge survival show invites you to compete. Brutal rules, massive exposure.",
+     "choices": [
+      {
+       "label": "Join!",
+       "outcome": "You broke out of the pack and kept climbing the ranks."
+      },
+      {
+       "label": "Decline, go at your own pace",
+       "outcome": "Less exposure, more practice time."
+      }
+     ]
+    },
+    {
+     "id": "editcut",
+     "t": "Evil editing",
+     "d": "The variety show aired and you were edited as “difficult and a camera hog”.",
+     "choices": [
+      {
+       "label": "Release the full behind-the-scenes",
+       "outcome": "It showed you looking after everyone; the show got the backlash."
+      },
+      {
+       "label": "Joke about it next episode",
+       "outcome": "You turned “camera hog” into a running gag. Viewers loved it."
+      },
+      {
+       "label": "Stay quiet",
+       "outcome": "The label stuck."
+      }
+     ]
+    },
+    {
+     "id": "burnout",
+     "t": "Red light",
+     "d": "Your manager noticed you haven’t slept well in days and nearly fainted in practice.",
+     "choices": [
+      {
+       "label": "Take a week off",
+       "outcome": "After proper sleep, you’re glowing again."
+      },
+      {
+       "label": "Push through",
+       "outcome": "Work goes on, but you know you’re near the limit."
+      },
+      {
+       "label": "See a counselor",
+       "outcome": "You learned to take care of yourself; fans are proud of you."
+      }
+     ]
+    },
+    {
+     "id": "sasaeng",
+     "t": "Stalker fan",
+     "d": "A stalker fan followed you home and left a letter at your door.",
+     "choices": [
+      {
+       "label": "Report it and post a statement",
+       "outcome": "Kind but firm. Most fans support you."
+      },
+      {
+       "label": "Move quietly",
+       "outcome": "It cost money, but you finally sleep well."
+      },
+      {
+       "label": "Ignore it",
+       "outcome": "It didn’t stop; coming home is stressful now."
+      }
+     ]
+    },
+    {
+     "id": "charity",
+     "t": "Charity ambassador",
+     "d": "A children’s charity invites you to be this year’s ambassador.",
+     "choices": [
+      {
+       "label": "Accept and visit in person",
+       "outcome": "The visit photos introduced you to many new people."
+      },
+      {
+       "label": "Donate quietly",
+       "outcome": "Discovered much later; people loved you even more."
+      },
+      {
+       "label": "Decline",
+       "outcome": "Not this time."
+      }
+     ]
+    },
+    {
+     "id": "leak",
+     "t": "Demo leaked",
+     "d": "The demo of your unreleased song leaked online.",
+     "choices": [
+      {
+       "label": "Release it early",
+       "outcome": "Chaotic but huge buzz; the company has a headache."
+      },
+      {
+       "label": "Track down the leaker",
+       "outcome": "Found them; fans backed you."
+      },
+      {
+       "label": "Rearrange it, make it better",
+       "outcome": "Several late nights; the new version is even better."
+      }
+     ]
+    },
+    {
+     "id": "brand",
+     "t": "Endorsement crisis",
+     "d": "A brand you endorse is considering ending the deal because of recent bad press.",
+     "choices": [
+      {
+       "label": "Apologize in person",
+       "outcome": "They saw your sincerity and decided to wait and see."
+      },
+      {
+       "label": "Accept the termination",
+       "outcome": "Lost income and a platform."
+      }
+     ]
+    },
+    {
+     "id": "viral",
+     "t": "Accidentally viral",
+     "d": "A backstage photo of you eating instant noodles became a meme everywhere.",
+     "choices": [
+      {
+       "label": "Post your own version",
+       "outcome": "Official meme-ing wins; lots of new fans."
+      },
+      {
+       "label": "Land a noodle endorsement",
+       "outcome": "The brand called immediately. Nice payday."
+      },
+      {
+       "label": "Ignore it",
+       "outcome": "It faded in a few days."
+      }
+     ]
+    }
+   ],
+   "ccostar": [
+    "Gu Yan",
+    "Song Zhixia",
+    "Lu Xinghe",
+    "Lin Chuxue"
+   ]
+  },
+  "games": {
+   "poses": {
+    "up2": "Both hands up",
+    "t": "T pose",
+    "v": "V pose",
+    "lup": "Left hand up",
+    "rup": "Right hand up",
+    "dl": "Diagonal",
+    "dr": "Reverse diagonal",
+    "heart": "Heart overhead"
+   },
+   "studioP": {
+    "look": "Look at the camera",
+    "side": "Side profile",
+    "smile": "Smile!",
+    "cute": "Be cute",
+    "cool": "Be cool",
+    "wink": "Wink",
+    "heart": "Finger heart"
+   },
+   "director": [
+    "Yes! That’s it!",
+    "Gorgeous!",
+    "That’s the cover shot",
+    "Perfect!",
+    "One more!",
+    "You got it!",
+    "The camera loves you!"
+   ],
+   "psongs": {
+    "warm": "Warm-up · Do Re Mi",
+    "star": "Starlight Melody",
+    "chorus": "Chorus Rush"
+   }
   }
  }
 }
