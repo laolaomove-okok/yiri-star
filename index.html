@@ -2294,31 +2294,33 @@ function crowdSay(txt,times){const n=times||1,ok=conSay(txt,n,1.12);if(CON.on){c
 function conShout(txt,big){const e=$('#con-shout');e.textContent=txt;e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop');if(big)CON.flash=1}
 /* 合成群眾聲：體育館殘響、底層人聲嗡嗡、上百人尖叫、跟著喊每個字的齊喊、上千人拍手 */
 function crowdBus(){const ac=CON.ac,len=Math.floor(ac.sampleRate*2.6),ir=ac.createBuffer(2,len,ac.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}
-  const cv=ac.createConvolver();cv.buffer=ir;const wet=ac.createGain();wet.gain.value=.55;const dry=ac.createGain();dry.gain.value=.75;const bus=ac.createGain();bus.gain.value=.9;const comp=ac.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;
-  bus.connect(dry).connect(comp);bus.connect(cv).connect(wet).connect(comp);const mk=ac.createGain();mk.gain.value=1.45;comp.connect(mk).connect(ac.destination);CON.bus=bus;
+  const cv=ac.createConvolver();cv.buffer=ir;const wet=ac.createGain();wet.gain.value=.28;const dry=ac.createGain();dry.gain.value=.75;const bus=ac.createGain();bus.gain.value=.9;const comp=ac.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;
+  bus.connect(dry).connect(comp);bus.connect(cv).connect(wet).connect(comp);const mk=ac.createGain();mk.gain.value=.95;comp.connect(mk).connect(ac.destination);CON.bus=bus;
   const nl=ac.sampleRate*2,nb=ac.createBuffer(1,nl,ac.sampleRate),nd=nb.getChannelData(0);let last=0;for(let i=0;i<nl;i++){const w=Math.random()*2-1;last=(last+.04*w)/1.04;nd[i]=last*3.5+w*.15}CON.noiseBuf=nb}
-const VOW={a:[800,1200],o:[500,900],i:[350,2300],e:[550,1800]};
-function crowdVoices(t0,dur,n,lo,hi,amp,glide,vw){const ac=CON.ac;if(!ac||!CON.bus)return;const[f1,f2]=VOW[vw||'a'];
-  for(let i=0;i<n;i++){const st=t0+Math.random()*.08,fr=lo*Math.pow(hi/lo,Math.random()),o=ac.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(fr*(glide?.85:1),st);if(glide){o.frequency.linearRampToValueAtTime(fr*1.15,st+dur*.35);o.frequency.linearRampToValueAtTime(fr*.9,st+dur)}
-    const vb=ac.createOscillator(),vg=ac.createGain();vb.frequency.value=5+Math.random()*2;vg.gain.value=fr*.02;vb.connect(vg).connect(o.frequency);
-    const b1=ac.createBiquadFilter();b1.type='bandpass';b1.frequency.value=f1*(.9+Math.random()*.2);b1.Q.value=6;const b2=ac.createBiquadFilter();b2.type='bandpass';b2.frequency.value=f2*(.9+Math.random()*.2);b2.Q.value=8;
-    const g=ac.createGain(),a=amp/Math.sqrt(n);g.gain.setValueAtTime(0,st);g.gain.linearRampToValueAtTime(a,st+Math.min(.06,dur*.2));g.gain.setValueAtTime(a,st+dur*.6);g.gain.exponentialRampToValueAtTime(.0005,st+dur);
-    o.connect(b1).connect(g);o.connect(b2).connect(g);g.connect(CON.bus);o.start(st);vb.start(st);o.stop(st+dur+.05);vb.stop(st+dur+.05)}}
 function crowdNoise(t0,dur,amp,fq){const ac=CON.ac;if(!ac||!CON.noiseBuf)return;const s=ac.createBufferSource();s.buffer=CON.noiseBuf;s.loop=true;const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=fq||1500;bp.Q.value=.5;const g=ac.createGain();
   g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(amp,t0+.15);g.gain.setValueAtTime(amp,t0+dur*.5);g.gain.exponentialRampToValueAtTime(.0005,t0+dur);s.connect(bp).connect(g).connect(CON.bus);s.start(t0);s.stop(t0+dur+.05)}
-function conNoise(){const ac=CON.ac;crowdBus();const s=ac.createBufferSource();s.buffer=CON.noiseBuf;s.loop=true;const g=ac.createGain();g.gain.value=0;
-  [450,1100,2400].forEach((fq,i)=>{const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=fq;bp.Q.value=.8;const bg=ac.createGain();bg.gain.value=[1,.7,.35][i];s.connect(bp).connect(bg).connect(g)});
-  g.connect(CON.bus);s.start();CON.crowd=g;g.gain.linearRampToValueAtTime(.16,ac.currentTime+2);
-  CON.woo=setInterval(()=>{if(!CON.on||!CON.ac)return;const t0=CON.ac.currentTime;crowdVoices(t0,rr(.6,1.4),rnd(1,3),380,900,.08,1,pick(['o','i','a']))},350)}
-function conScream(v){if(!CON.crowd||!CON.ac)return;const ac=CON.ac,g=CON.crowd.gain,t0=ac.currentTime,a=v||.5;g.cancelScheduledValues(t0);g.setValueAtTime(g.value,t0);g.linearRampToValueAtTime(.16+a*.5,t0+.25);g.linearRampToValueAtTime(.16,t0+3);
-  crowdVoices(t0,rr(1.8,2.6),Math.round(18+a*30),420,1100,1.1*a+.3,1,pick(['i','a']));crowdVoices(t0+.05,2,10,180,320,.5*a,1,'o');crowdNoise(t0,2.6,.6*a,1800);CON.flash=1}
+/* 歡呼聲：幾百個隨機頻率、隨機長短、帶抖動的人聲質感雜訊顆粒疊在一起（沒有音高，才不會像唸咒） */
+async function cheerBuf(sr){const dur=4,off=new OfflineAudioContext(2,sr*dur,sr),nl=sr*2,nb=off.createBuffer(1,nl,sr),nd=nb.getChannelData(0);for(let i=0;i<nl;i++)nd[i]=Math.random()*2-1;
+  const sum=off.createGain();sum.gain.value=1;const hs=off.createBiquadFilter();hs.type='highshelf';hs.frequency.value=2500;hs.gain.value=4;const lp=off.createBiquadFilter();lp.type='lowpass';lp.frequency.value=7000;sum.connect(hs).connect(lp).connect(off.destination);
+  for(let i=0;i<260;i++){const st=Math.random()*dur,len=.35+Math.random()*1.3,src=off.createBufferSource();src.buffer=nb;src.loop=true;const bp=off.createBiquadFilter();bp.type='bandpass';bp.frequency.value=650*Math.pow(2,Math.random()*2.4);bp.Q.value=1.2+Math.random()*2.5;
+    const am=off.createGain(),lfo=off.createOscillator(),ld=off.createGain();lfo.frequency.value=4+Math.random()*6;ld.gain.value=.35;am.gain.value=.65;lfo.connect(ld).connect(am.gain);
+    const env=off.createGain(),pk=.05+Math.random()*.09;env.gain.setValueAtTime(0,st);env.gain.linearRampToValueAtTime(pk,st+.06+Math.random()*.15);env.gain.linearRampToValueAtTime(pk*.7,st+len*.7);env.gain.linearRampToValueAtTime(0,st+len);
+    const pan=off.createStereoPanner?off.createStereoPanner():null;src.connect(bp).connect(am).connect(env);if(pan){pan.pan.value=Math.random()*2-1;env.connect(pan).connect(sum)}else env.connect(sum);
+    const s0=st>dur-len?st-dur:st;src.start(Math.max(0,s0),Math.random()*1.5);src.stop(Math.min(dur,s0+len+.05));lfo.start(Math.max(0,s0));lfo.stop(Math.min(dur,s0+len+.05))}
+  const base=off.createBufferSource();base.buffer=nb;base.loop=true;const bl=off.createBiquadFilter();bl.type='bandpass';bl.frequency.value=1100;bl.Q.value=.4;const bg=off.createGain();bg.gain.value=.05;base.connect(bl).connect(bg).connect(sum);base.start();
+  return off.startRendering()}
+function cheerPlay(amp,dur,rate){const ac=CON.ac;if(!ac||!CON.cheer||!CON.bus)return;const t0=ac.currentTime,s=ac.createBufferSource();s.buffer=CON.cheer;s.loop=true;s.playbackRate.value=rate||(.95+Math.random()*.12);const g=ac.createGain();
+  g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(amp,t0+.18);g.gain.setValueAtTime(amp,t0+dur*.35);g.gain.exponentialRampToValueAtTime(.001,t0+dur);s.connect(g).connect(CON.bus);s.start(t0,Math.random()*3);s.stop(t0+dur+.05)}
+function conNoise(){const ac=CON.ac;crowdBus();const g=ac.createGain();g.gain.value=0;g.connect(CON.bus);CON.crowd=g;
+  cheerBuf(ac.sampleRate).then(b=>{if(!CON.ac||CON.ac!==ac)return;CON.cheer=b;const s=ac.createBufferSource();s.buffer=b;s.loop=true;s.connect(g);s.start();g.gain.linearRampToValueAtTime(.35,ac.currentTime+1.5)}).catch(()=>{})}
+function conScream(v){if(!CON.ac)return;const a=v||.5;cheerPlay(.9*a+.35,2.6+a,1);cheerPlay(.6*a+.2,3+a,1.08);CON.flash=1}
 function conClap(n,gap){if(!CON.ac||!CON.noiseBuf)return;const ac=CON.ac;for(let i=0;i<n;i++){const tb=ac.currentTime+.05+i*gap;for(let k=0;k<14;k++){const t0=tb+Math.random()*.035,s=ac.createBufferSource();s.buffer=CON.noiseBuf;const hp=ac.createBiquadFilter();hp.type='bandpass';hp.frequency.value=1200+Math.random()*1600;hp.Q.value=1.2;const g=ac.createGain();
   g.gain.setValueAtTime(.35,t0);g.gain.exponentialRampToValueAtTime(.001,t0+.07);s.connect(hp).connect(g).connect(CON.bus||ac.destination);s.start(t0,Math.random()*1.5);s.stop(t0+.08)}}}
 const sylN=txt=>{const x=String(txt).replace(/[\s!！?？,，.。~～、「」『』"“”:：;；…♡❤]/g,'');const cjk=(x.match(/[぀-ヿ㐀-鿿가-힯]/g)||[]).length;const lat=(x.replace(/[぀-ヿ㐀-鿿가-힯]/g,' ').match(/[a-z0-9]+/gi)||[]).reduce((n,w)=>n+Math.max(1,Math.round(w.length/3)),0);return Math.max(1,Math.min(24,cjk+lat))};
-function crowdChant(txt,times,gap){if(!CON.ac)return;const n=sylN(txt),g=gap||.25,rep=n*g+.55;for(let r=0;r<(times||1);r++){const tb=CON.ac.currentTime+.12+r*rep;for(let i=0;i<n;i++){const t0=tb+i*g,last=i===n-1;crowdVoices(t0,last?.5:.22,last?24:18,170,520,last?1.1:.85,0,pick(['a','o','e']));crowdNoise(t0,last?.45:.2,.35,1300)}}}
+function crowdChant(txt,times,gap){if(!CON.ac)return;const n=sylN(txt),g=gap||.25,rep=n*g+.55;for(let r=0;r<(times||1);r++)CON.tos&&CON.tos.push(setTimeout(()=>{if(CON.on)cheerPlay(.75,1.8,1.04)},(r+1)*rep*1000))}
 function conChant(txt,reps){const n=reps||2,tts=conSay(txt,n,1.15);conClap(Math.round(sylN(txt)*n*.25*2)+4,.5);crowdChant(txt,n,.24);conShout(txt,1);if(!tts&&!CON.noTTS){CON.noTTS=1;toast(t('con_noTTS'))}}
 function conOpen(pv){if(CON.on)return;CON.on=true;CON.pv=!!pv;$('#con-pv').hidden=!pv;$('#con-pv').textContent=t('con_preview');$('#con-edit').hidden=!!pv;$('#con-edit').textContent=t('con_edit');$('.conbar').style.visibility=pv?'hidden':'';stopCam();$('#s-main').classList.remove('on');$('#s-con').classList.add('on');
-  Object.assign(CON,{phase:'intro',t0:performance.now(),aud:rnd(38000,52000)+lvIdx(S.subs)*8000,flash:0,beat:0,bpm:0,songT:0,fans:0,noTTS:0});
+  Object.assign(CON,{tos:[],phase:'intro',t0:performance.now(),aud:rnd(38000,52000)+lvIdx(S.subs)*8000,flash:0,beat:0,bpm:0,songT:0,fans:0,noTTS:0});
   $('#con-t').textContent=t('con_title',{n:String(S.name).toUpperCase()});$('#con-c').textContent=conCity();$('#con-aud').textContent=t('con_aud',{x:fmt(CON.aud)});$('#con-hint').textContent=t('con_intro');$('#con-cap').textContent='';
   $('#con-go').textContent=t('con_sing');$('#con-go').disabled=false;
   try{CON.ac=new (window.AudioContext||window.webkitAudioContext)();conNoise()}catch(e){CON.ac=null}
@@ -2362,7 +2364,7 @@ function conSong(enc){const sg=SONGS[(enc?1:0)+Math.min(1,lvIdx(S.subs))]||SONGS
 $('#con-go').addEventListener('click',()=>{if(CON.phase==='intro')conSong(0);else if(CON.phase==='enc')conSong(1);else if(CON.phase==='done')conFinish()});
 function conFinish(){const fans=CON.fans+rnd(3000,6000)+lvIdx(S.subs)*1500,c=conCity(),aud=CON.aud;conClose(true);addSubs(fans);post(PN('site'),'site',t('con_post',{n:S.name,c}));feed('<b>'+esc(t('con_entry'))+'</b>：'+esc(t('con_doneP',{c,x:fmt(aud),y:fmt(fans)})));save();
   modal(`<h3>🏟 ${esc(t('con_done'))}</h3><p>${esc(t('con_doneP',{c,x:fmt(aud),y:fmt(fans)}))}</p><button class="btn" id="con-ok" style="width:100%">${esc(t('cool'))}</button>`);$('#con-ok').onclick=()=>{closeM();renderToday()}}
-function conClose(keep){CON.on=false;clearInterval(CON.woo);CON.bus=null;cancelAnimationFrame(CON.raf);clearInterval(CON.iv);clearTimeout(CON.to);(CON.tos||[]).forEach(clearTimeout);CON.tos=[];$('#con-lyr').hidden=true;conMicStop();try{speechSynthesis.cancel()}catch(e){}try{CON.ac&&CON.ac.close()}catch(e){}CON.ac=null;CON.crowd=null;
+function conClose(keep){CON.on=false;CON.bus=null;CON.cheer=null;cancelAnimationFrame(CON.raf);clearInterval(CON.iv);clearTimeout(CON.to);(CON.tos||[]).forEach(clearTimeout);CON.tos=[];$('#con-lyr').hidden=true;conMicStop();try{speechSynthesis.cancel()}catch(e){}try{CON.ac&&CON.ac.close()}catch(e){}CON.ac=null;CON.crowd=null;
   $('#s-con').classList.remove('on');$('#s-main').classList.add('on');if(!keep)renderToday()}
 $('#con-x').addEventListener('click',()=>conClose());
 function cbInbox(){const L=cb().letters;
