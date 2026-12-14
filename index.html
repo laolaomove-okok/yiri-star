@@ -578,6 +578,7 @@ nav .live span{position:absolute;top:-18px;left:50%;transform:translateX(-50%);w
 .sgt .num{font-size:20px}
 .stage{position:relative;flex:1;min-height:0;background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--c) 40%,#1a1a22),#0A0A0C 70%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden}
 #g-fan{position:absolute;left:0;right:0;top:150px;bottom:6px;display:flex;justify-content:center;align-items:flex-end}
+#g-fv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:none;z-index:0}#g-stage.fv #g-fv{display:block}#g-stage.fv #g-fan,#g-stage.fv #g-ban{visibility:hidden}#g-stage.fv .who,#g-stage.fv .sub{z-index:2}
 #g-2d{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-end}#g-2d svg{height:100%;max-height:340px;width:auto;animation:bob 2.4s ease-in-out infinite}.g3d{position:absolute;inset:0;width:100%!important;height:100%!important}#g-ban{position:absolute;left:14px;bottom:22px;z-index:3;transform:rotate(-7deg);background:#fff;color:var(--c);border:3px solid var(--c);border-radius:10px;padding:4px 16px;font-weight:900;font-size:18px;white-space:nowrap;box-shadow:0 6px 18px #0006;animation:bob2 2.4s ease-in-out infinite}@keyframes bob2{50%{transform:rotate(-7deg) translateY(-5px)}}
 #g-task{margin:2px 12px 4px;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--c) 30%,#0000);border:1.5px solid var(--c);font-size:14px;font-weight:700;color:#fff}#g-task small{display:block;font-weight:500;opacity:.8;font-size:12px}#g-task.ok{background:#1f9d55;border-color:#1f9d55}
 .sga button.hint{box-shadow:0 0 0 3px #ffd84d;animation:hp 1s infinite}@keyframes hp{50%{box-shadow:0 0 0 6px #ffd84d66}}
@@ -608,7 +609,7 @@ nav .live span{position:absolute;top:-18px;left:50%;transform:translateX(-50%);w
 </style>
 <section id="s-sign" class="scr imm">
   <div class="sgt"><span class="dot"></span><span id="g-hd"></span><span class="sp"></span><span data-t="remain"></span> <span class="num" id="g-t">00:45</span></div>
-  <div class="stage" id="g-stage"><div class="vpop" id="g-pop"></div><span class="who" id="g-who"></span><div id="g-fan"><div id="g-2d"></div><div id="g-ban" hidden></div></div><div class="sub" id="g-sub"></div><div class="staff" id="g-staff"></div><div class="staffm" id="g-staffm"></div></div>
+  <div class="stage" id="g-stage"><video id="g-fv" playsinline preload="auto" src="media/fansign1.mp4"></video><div class="vpop" id="g-pop"></div><span class="who" id="g-who"></span><div id="g-fan"><div id="g-2d"></div><div id="g-ban" hidden></div></div><div class="sub" id="g-sub"></div><div class="staff" id="g-staff"></div><div class="staffm" id="g-staffm"></div></div>
   <div class="duo"><div class="self" id="g-self"><div class="vbadge" id="g-vis" hidden></div><video id="g-vid" class="cam" playsinline muted loop autoplay style="border-radius:14px"></video><small data-t="yourView"></small><button class="xb flipb" id="g-flip" data-tl="flipCam" style="position:absolute;top:6px;right:6px;z-index:2;background:#0007;width:34px;height:34px;min-height:34px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px" aria-hidden="true"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><path d="M9 13.5a3 3 0 0 1 5.2-2M15 12.5a3 3 0 0 1-5.2 2"/><path d="M14.5 9.5v2h-2M9.5 15.5v-2h2"/></svg></button></div><div class="pad"><span class="to" id="g-to"></span><canvas id="g-cv"></canvas><span class="hint" data-t="signHere"></span><button class="clr" id="g-clr" data-t="clear"></button><button class="clr stp" id="g-stamp" data-t="sig_stamp"></button></div></div>
   <div id="g-task" hidden></div>
   <div class="sga"><button id="g-heart" data-t="heart"></button><button id="g-call" data-t="callName"></button><button id="g-pola" data-t="pola"></button><button class="nx" id="g-next" data-t="next"></button></div>
@@ -1388,6 +1389,8 @@ function startSign(){
   {const mm=MM(),rc=recalls()[0],bd=Object.entries(mm.bond).sort((a,b)=>b[1]-a[1]);
    if(bd.length&&G.q.length>1){const[bn,k]=bd[0];G.q[1]=Object.assign(G.q[1],fanChar(bn),{n:bn,req:t('again',{k:k+1}),type:'talk'})}
    if(rc)G.q[0]=Object.assign(G.q[0],fanChar(rc.n),{n:rc.n,req:rc.x,type:'talk',mem:1})}
+  {/* 真實影片粉絲：每場一位年輕女生角色用簽售會影片出場 */const VF=['林小晴','張芷涵','吳采蓁','王雅婷','蔡佩珊'],cs=(P('fchars')||[]).filter(c=>VF.includes(c[1])&&!G.q.some(q=>q.n===c[1]));
+   if(cs.length){const c=pick(cs),A=FARCH()[c[0]]||{},rq=pickRaw(A.req&&A.req.length?A.req:P('req'))||'',k=G.q[0].mem?G.q.length-1:0;G.q[k]={n:c[1],bio:c[2],sig:c[3],arch:c[0],seed:rnd(0,40),role:'new',req:fill(rq).replace('{me}',c[1]),type:REQTASK.get(rq)||'talk',vid:1}}}
   G.i=-1;G.signed=0;
   const sf=$('#g-self');if(PHOTO)sf.style.backgroundImage='url('+PHOTO+')';else{sf.style.backgroundImage='';sf.style.background='linear-gradient(160deg,var(--c),#000)'}
   nextFan(true);fan3dStart();signMicStart($('#g-mic'));if(S.mode==='cam')setTimeout(()=>visStart($('#g-vid'),visSign),600);
@@ -1397,7 +1400,7 @@ function nextFan(first){
   clearInterval(G.iv);(G.to||[]).forEach(clearTimeout);G.to=[];
   if(!first&&inked){G.signed++;SIG=cv.toDataURL()}
   G.i++;if(G.i>=G.q.length){endSign();return}
-  const run=()=>{G.f=G.q[G.i];G.t=45;$('#g-hd').textContent=t('signProg',{i:G.i+1,n:G.q.length});$('#g-who').textContent=t('fanNo',{n:G.f.n,i:G.i+1})+' · '+(G.f.bio||R(G.f.role));$('#g-2d').innerHTML=qAva(G.f.seed);G.panic=0;G.joyUntil=0;$('#g-ban').textContent=lineTxt(P('banner')[G.f.seed%P('banner').length]);if(F3.vrm){$('#g-2d').style.visibility='hidden'}if(F3.r)loadFan(G.f.role);$('#g-to').textContent='To. '+G.f.n;clearPad();
+  const run=()=>{G.f=G.q[G.i];G.t=45;signFV(!!G.f.vid);$('#g-hd').textContent=t('signProg',{i:G.i+1,n:G.q.length});$('#g-who').textContent=t('fanNo',{n:G.f.n,i:G.i+1})+' · '+(G.f.bio||R(G.f.role));$('#g-2d').innerHTML=qAva(G.f.seed);G.panic=0;G.joyUntil=0;$('#g-ban').textContent=lineTxt(P('banner')[G.f.seed%P('banner').length]);if(F3.vrm){$('#g-2d').style.visibility='hidden'}if(F3.r)loadFan(G.f.role);$('#g-to').textContent='To. '+G.f.n;clearPad();
     $('#g-staff').classList.remove('on');$('#g-staffm').classList.remove('on');$('#g-t').textContent='00:45';
     {const op=fanA(G.f,'open');say(G.f.sig&&Math.random()<.5?G.f.sig:pick(op||P('open')))}buzz();$('#g-task').hidden=true;$('#g-task').className='';G.to.push(setTimeout(()=>{say(G.f.req);showTask()},3500));G.to.push(setTimeout(()=>say(pick(fanA(G.f,'mid')||P('mid'))),20000));
     G.iv=setInterval(()=>{G.t--;$('#g-t').textContent='00:'+String(Math.max(0,G.t)).padStart(2,'0');if(G.t===10){G.panic=1;$('#g-staff').classList.add('on');$('#g-staffm').classList.add('on');say(pick(P('panic')));buzz()}if(G.t<=0)nextFan()},1000)};
@@ -1428,7 +1431,8 @@ const sayBack=()=>{const v=$('#g-say').value.trim();if(!v)return;memCapture(v,'s
   if(taskMet(f,'say',v))return doneTask();
   say(its.length&&Math.random()<(careOf(its)?.95:.85)?intentLine(its):pick(P('reS')))};
 $('#g-mic').addEventListener('click',e=>{SM.on?signMicStop():signMicStart(e.currentTarget)});$('#g-send').addEventListener('click',sayBack);$('#g-say').addEventListener('keydown',e=>{if(e.key==='Enter')sayBack()});
-function endSign(){
+function signFV(on){const st=$('#g-stage'),v=$('#g-fv');st.classList.toggle('fv',on);if(on){try{v.currentTime=0}catch(e){}v.muted=false;v.onended=()=>{try{v.currentTime=3}catch(e){}v.play().catch(()=>{})};v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})})}else{try{v.pause()}catch(e){}}}
+function endSign(){signFV(false);
   signMicStop();visStop();$('#g-vis').hidden=true;fan3dStop();stopCam();$('#g-vid').pause();$('#s-sign').classList.remove('on');$('#s-main').classList.add('on');S.signs+=G.signed;S.done[4]=1;if(G.signed)ach('sign');checkKPI();
   const add=900+G.signed*400;
   G.q.slice(0,3).forEach(f=>post(f.n,'fsr',pick(P('fsr'))));
