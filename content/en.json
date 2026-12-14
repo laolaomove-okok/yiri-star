@@ -544,7 +544,49 @@
   "fl_neon": "Neon night",
   "fl_sepia": "Café brown",
   "fl_vivid": "Vivid soda",
-  "fl_bw": "Classic B&W"
+  "fl_bw": "Classic B&W",
+  "ex_entry": "Today you appeared on…",
+  "ex_entryD": "{x}",
+  "ex_mag": "Magazine cover",
+  "ex_album": "Album cover",
+  "ex_subway": "Subway birthday ad",
+  "ex_billboard": "City billboard",
+  "ex_merch": "Fan support merch",
+  "ex_wall": "My exposure wall",
+  "ex_wallEmpty": "No exposure yet. Check Today to see where you appeared",
+  "ex_lock": "Free: 1 design unlocked per day. Members can generate every design anytime",
+  "ex_make": "Make another",
+  "ex_post": "{n}’s {x} is out!",
+  "ex_view": "Take a look",
+  "ex_today": "Today’s exposure",
+  "ex_needPhoto": "Upload a photo in your debut profile first",
+  "ex_issue": "{m}/{y} ISSUE",
+  "ex_mini": "1ST MINI ALBUM",
+  "ex_happy": "HAPPY {N} DAY",
+  "ex_from": "FROM. {F}",
+  "ex_line": "Line 2 · Gangnam Station",
+  "role_anti": "Rival fan",
+  "anti_sys": "⚠️ A hate comment appeared—fans are defending you",
+  "anti_hot": "#{n}Scandal# trends, fan club issues a clarification",
+  "con_entry": "Concert",
+  "con_entryD": "{c} · Weekly free show",
+  "con_entryM": "{c} · Unlimited for members",
+  "con_used": "You’ve used this week’s free show. Superstar members can perform anytime",
+  "con_title": "{n} WORLD TOUR",
+  "con_aud": "{x} fans",
+  "con_intro": "The whole stadium is chanting your name… say hi into the mic!",
+  "con_sing": "🎤 Sing",
+  "con_enc": "🎤 Encore",
+  "con_end": "End concert",
+  "con_chant": "{n}! {n}! {n}!",
+  "con_encChant": "Encore! Encore! Encore!",
+  "con_song": "Now performing “{s}”",
+  "con_talk": "The crowd answers when you talk",
+  "con_done": "The concert was a success!",
+  "con_doneP": "{c}・{x} attended・New fans +{y}",
+  "con_post": "{n}’s concert at {c} just ended! The lightstick ocean was breathtaking",
+  "con_noTTS": "Voice isn’t supported here, showing chants as captions",
+  "con_shout": "Crowd: "
  },
  "lines": {
   "profile": {
@@ -4573,6 +4615,135 @@
      "Wrap your arm toward the empty side like hugging a fan"
     ]
    }
+  },
+  "expo": {
+   "exMag": [
+    "I never regret my trainee days",
+    "The real me off camera",
+    "Secrets of day {debut_days} since debut",
+    "A message to {fan_name}",
+    "My dream isn’t over yet",
+    "What I want to try this year"
+   ],
+   "exMagSub": [
+    "Exclusive interview",
+    "Cover star",
+    "12-page photoshoot",
+    "Rookie of the year"
+   ],
+   "exAlbum": [
+    "Starlight",
+    "Glow",
+    "Blue Hour",
+    "First Love Signal",
+    "Dear My Fan",
+    "Moonwalk",
+    "End of the Season",
+    "Neon Heart"
+   ],
+   "exBrand": [
+    "LUMIÈRE Cosmetics",
+    "AURA Sneakers",
+    "Bloom Phone",
+    "Pure Water",
+    "Milky Coffee",
+    "Glow Skincare"
+   ],
+   "exBrandLine": [
+    "Your light, your choice",
+    "Step onto your own stage",
+    "Every moment deserves to be remembered",
+    "Shine with {idol_name}"
+   ],
+   "exPost": {
+    "mag": [
+     "OMG {idol_name} is on a magazine cover!! We bought out the bookstore",
+     "This cover is iconic, buying three copies"
+    ],
+    "album": [
+     "New album cover revealed!! These concept photos are unreal",
+     "Already my wallpaper, preorders let’s go!"
+    ],
+    "subway": [
+     "Found {idol_name}’s birthday ad at Gangnam station!! Go take pics",
+     "We {fan_name} funded this ad together, thank you all!"
+    ],
+    "billboard": [
+     "{idol_name}’s ad is on the giant downtown screen!!",
+     "The endorsement ad is out! Everyone walking by stops to film it"
+    ],
+    "merch": [
+     "Today’s support merch is ready! Banners, fans and badges",
+     "Merch sold out in seconds… glad I got a set"
+    ]
+   }
+  },
+  "anti": {
+   "antiLive": [
+    "Vocals are just okay",
+    "Fan service again",
+    "That’s it without photoshop?",
+    "The company bought those trends",
+    "Not that famous though",
+    "Kind of off-beat in the dance"
+   ],
+   "defLive": [
+    "Don’t like it? Leave",
+    "{idol_name} is talented, period",
+    "Haters begone ✋",
+    "Reported",
+    "If you don’t like it, don’t watch",
+    "{fan_name}, spam hearts to bury it!",
+    "{idol_name} ignore them, we’re here",
+    "The talent speaks for itself"
+   ],
+   "antiReply": [
+    "Such a classy response",
+    "Facing it head-on, love it",
+    "That’s our {idol_name}!",
+    "Gentle but firm, so cool",
+    "The hater left lol",
+    "Clipping this as an iconic moment"
+   ],
+   "antiPost": [
+    "{rival} has the real talent, {idol_name} is all photoshop",
+    "Honestly, are {idol_name}’s trends bought?",
+    "{idol_name} missed a formation last stage, nobody noticed?"
+   ],
+   "defCm": [
+    "Show proof first",
+    "{idol_name}’s fancam views say it all",
+    "Reported, don’t fight, just bury it",
+    "The fan club compiled the full stage, go watch",
+    "Ignore haters, focus on streaming",
+    "Thanks for boosting our engagement"
+   ]
+  },
+  "concert": {
+   "conCity": [
+    "Taipei Arena",
+    "Seoul KSPO DOME",
+    "Tokyo Dome",
+    "Bangkok Rajamangala",
+    "LA SoFi Stadium",
+    "Kaohsiung Arena"
+   ],
+   "conShout": [
+    "I love you~~~!",
+    "{idol_name}!!!",
+    "Yeah~~~!",
+    "Look over here!!",
+    "Stan forever",
+    "I’m crying",
+    "One more song!",
+    "We’re always here!"
+   ],
+   "conAns": [
+    "Yeah~~~!!!",
+    "Yes~~~!!!",
+    "Love you!!!",
+    "Aaaaah!!!"
+   ]
   }
  }
 }
