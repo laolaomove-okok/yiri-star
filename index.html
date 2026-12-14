@@ -695,7 +695,7 @@ nav .live span{position:absolute;top:-18px;left:50%;transform:translateX(-50%);w
   <div id="mg-panel" class="rgpanel" hidden></div>
   <button id="mg-shut" hidden aria-label="shutter"></button><button id="mg-alb" class="ghost" hidden data-t="sf_pick"></button><input type="file" accept="image/*" id="mg-file" hidden>
 </section>
-<section id="s-con" class="scr imm"><video id="con-v1" class="conv" playsinline preload="auto" src="media/con1.mp4"></video><video id="con-v2" class="conv" playsinline preload="auto" loop src="media/con2.mp4"></video><canvas id="con-gl"></canvas><canvas id="con-cv"></canvas>
+<section id="s-con" class="scr imm"><video id="con-v1" class="conv" playsinline preload="auto" src="media/con1.mp4"></video><video id="con-v2" class="conv" playsinline preload="auto" loop src="media/con2.mp4"></video><video id="con-v4" class="conv" playsinline preload="auto" src="media/con4.mp4"></video><canvas id="con-gl"></canvas><canvas id="con-cv"></canvas>
   <div id="con-pv" hidden></div><div class="contop"><button class="xb" id="con-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="width:22px;height:22px"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="cot"><b id="con-t"></b><small id="con-c"></small></div><span class="num" id="con-aud"></span></div><button class="conedit" id="con-edit" hidden></button>
   <div id="con-shout"></div><div id="con-lyr" hidden></div><div id="con-cap"></div><div id="con-hint"></div>
   <div class="conbar"><button class="conmic" id="con-mic">🎙</button><button class="btn" id="con-go"></button></div>
@@ -2547,7 +2547,7 @@ const sylN=txt=>{const x=String(txt).replace(/[\s!！?？,，.。~～、「」�
 function crowdChant(txt,times,gap){if(!CON.ac)return;const n=sylN(txt),g=gap||.25,rep=n*g+.55;for(let r=0;r<(times||1);r++)CON.tos&&CON.tos.push(setTimeout(()=>{if(CON.on)cheerPlay(.75,1.8,1.04)},(r+1)*rep*1000))}
 function conChant(txt,reps){const n=reps||2,tts=conSay(txt,n,1.15);conClap(Math.round(sylN(txt)*n*.25*2)+4,.5);crowdChant(txt,n,.24);conShout(txt,1);if(!tts&&!CON.noTTS){CON.noTTS=1;toast(t('con_noTTS'))}}
 function conOpen(pv){if(CON.on)return;CON.on=true;CON.pv=!!pv;$('#con-pv').hidden=!pv;$('#con-pv').textContent=t('con_preview');$('#con-edit').hidden=!!pv;$('#con-edit').textContent=t('con_edit');$('.conbar').style.visibility=pv?'hidden':'';stopCam();$('#s-main').classList.remove('on');$('#s-con').classList.add('on');
-  Object.assign(CON,{tos:[],phase:'intro',t0:performance.now(),aud:rnd(38000,52000)+lvIdx(S.subs)*8000,flash:0,beat:0,bpm:0,songT:0,fans:0,noTTS:0});
+  Object.assign(CON,{tos:[],fin:0,phase:'intro',t0:performance.now(),aud:rnd(38000,52000)+lvIdx(S.subs)*8000,flash:0,beat:0,bpm:0,songT:0,fans:0,noTTS:0});
   $('#con-t').textContent=t('con_title',{n:String(S.name).toUpperCase()});$('#con-c').textContent=conCity();$('#con-aud').textContent=t('con_aud',{x:fmt(CON.aud)});$('#con-hint').textContent=t('con_intro');$('#con-cap').textContent='';
   $('#con-go').textContent=t('con_sing');$('#con-go').disabled=false;
   try{CON.ac=new (window.AudioContext||window.webkitAudioContext)();conNoise()}catch(e){CON.ac=null}
@@ -2615,7 +2615,11 @@ function conSong(enc){const sg=SONGS[(enc?1:0)+Math.min(1,lvIdx(S.subs))]||SONGS
     if(enc){$('#con-hint').textContent='';$('#con-go').disabled=false;$('#con-go').textContent=t('con_end')}
     else{at(2600,()=>{$('#con-hint').textContent='';$('#con-lyr').hidden=true;sfxPlay('encore',1,10);conChant(t('con_encChant'),3);at(2500,()=>{$('#con-go').disabled=false;$('#con-go').textContent=t('con_enc')})})}})}
 $('#con-go').addEventListener('click',()=>{if(CON.phase==='intro')conSong(0);else if(CON.phase==='enc')conSong(1);else if(CON.phase==='done')conFinish()});
-function conFinish(){const fans=CON.fans+rnd(3000,6000)+lvIdx(S.subs)*1500,c=conCity(),aud=CON.aud;conClose(true);addSubs(fans);post(PN('site'),'site',t('con_post',{n:S.name,c}));feed('<b>'+esc(t('con_entry'))+'</b>：'+esc(t('con_doneP',{c,x:fmt(aud),y:fmt(fans)})));save();
+/* 謝幕：煙火彩帶影片（C4）播完再結算 */
+function conFinish(){const v4=$('#con-v4');if(CON.vid&&!CON.fin&&v4.readyState>=2){CON.fin=1;$('.conbar').style.visibility='hidden';$('#con-lyr').hidden=true;$('#con-hint').textContent='';try{speechSynthesis.cancel()}catch(e){}
+  $$('.conv').forEach(x=>x.classList.toggle('cur',x===v4));CON.vcur=v4;try{v4.currentTime=0}catch(e){}v4.muted=false;v4.play().catch(()=>{v4.muted=true;v4.play().catch(()=>{})});sfxPlay('clap_big',1,7);sfxPlay('scream',.8,6);conShout(fill(pick(P('conShout')||['❤'])),1);CON.flash=1;
+  const go=()=>{if(!CON.on)return;v4.onended=null;conFinishReal()};v4.onended=go;CON.tos.push(setTimeout(go,7500));return}conFinishReal()}
+function conFinishReal(){$('.conbar').style.visibility='';CON.fin=0;const fans=CON.fans+rnd(3000,6000)+lvIdx(S.subs)*1500,c=conCity(),aud=CON.aud;conClose(true);addSubs(fans);post(PN('site'),'site',t('con_post',{n:S.name,c}));feed('<b>'+esc(t('con_entry'))+'</b>：'+esc(t('con_doneP',{c,x:fmt(aud),y:fmt(fans)})));save();
   modal(`<h3>🏟 ${esc(t('con_done'))}</h3><p>${esc(t('con_doneP',{c,x:fmt(aud),y:fmt(fans)}))}</p><button class="btn" id="con-ok" style="width:100%">${esc(t('cool'))}</button>`);$('#con-ok').onclick=()=>{closeM();renderToday()}}
 function conClose(keep){CON.on=false;CON.bus=null;CON.cheer=null;clearTimeout(CON.vchk);$$('.conv').forEach(v=>{try{v.pause();v.onended=null}catch(e){}v.classList.remove('cur')});$('#s-con').classList.remove('vid','gl');CON.vid=false;(CON.els||[]).forEach(a=>{try{a.pause()}catch(e){}});CON.els=[];cancelAnimationFrame(CON.raf);clearInterval(CON.iv);clearTimeout(CON.to);(CON.tos||[]).forEach(clearTimeout);CON.tos=[];$('#con-lyr').hidden=true;conMicStop();try{speechSynthesis.cancel()}catch(e){}try{CON.ac&&CON.ac.close()}catch(e){}CON.ac=null;CON.crowd=null;
   $('#s-con').classList.remove('on');$('#s-main').classList.add('on');if(!keep)renderToday()}
