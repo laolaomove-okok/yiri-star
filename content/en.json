@@ -161,7 +161,7 @@
   "c4NoCam": "Camera unavailable here; pick 4 photos instead:",
   "c4Entry": "Take an idol 4-cut",
   "c4EntryD": "Limited theme: {x}",
-  "binderT": "Photocard binder",
+  "binderT": "Special photocards",
   "claimBtn": "Claim this month’s e-cards",
   "mkPola": "Make a signed polaroid",
   "saveBtn": "Save image",
@@ -485,7 +485,23 @@
   "studio_saved": "Photo card saved to My → Binder",
   "shootT": "Photo cards",
   "shootPost": "{n}’s photoshoot behind-the-scenes!",
-  "shootEmpty": "No photo cards yet. Try the photo studio in the practice room"
+  "shootEmpty": "No photo cards yet. Try the photo studio in the practice room",
+  "sf_entry": "Daily selfie missions",
+  "sf_entryD": "{x} / 3 done・{k}-day streak",
+  "sf_go": "Shoot",
+  "sf_shut": "Snap",
+  "sf_pick": "From album",
+  "sf_auto": "Hit the pose to auto-snap, or tap the shutter",
+  "sf_manual": "Tap the shutter when ready",
+  "sf_use": "Add to album",
+  "sf_saved": "Added to today’s album! Fans +{x}",
+  "sf_all": "🎉 All three done today! {k}-day streak, bonus fans +{x}",
+  "sf_post": "Daily selfie mission done: {m}",
+  "sf_done": "Done",
+  "albumT": "Daily selfie album",
+  "albumEmpty": "No photos yet. Finish your daily selfie missions and they’ll be saved here by date.",
+  "albumN": "{x} photos・{d} days",
+  "sf_todayT": "Today’s three missions"
  },
  "lines": {
   "profile": {
@@ -4103,7 +4119,153 @@
     "warm": "Warm-up · Do Re Mi",
     "star": "Starlight Melody",
     "chorus": "Chorus Rush"
-   }
+   },
+   "selfie": [
+    [
+     "☀️",
+     "Morning selfie",
+     "Just woke up? Smile at the camera",
+     "smile"
+    ],
+    [
+     "🫶",
+     "Finger heart",
+     "Make a heart for your fans",
+     "heart"
+    ],
+    [
+     "✌️",
+     "Peace sign",
+     "The classic V, as cute as you can",
+     "v"
+    ],
+    [
+     "😉",
+     "Wink",
+     "Wink at the camera",
+     "wink"
+    ],
+    [
+     "😎",
+     "Cool side profile",
+     "Turn your head for a side shot",
+     "side"
+    ],
+    [
+     "🍱",
+     "Today’s food",
+     "A photo with what you ate today",
+     "any"
+    ],
+    [
+     "👗",
+     "OOTD",
+     "Show today’s outfit",
+     "any"
+    ],
+    [
+     "🌙",
+     "Good night selfie",
+     "Say good night before bed",
+     "look"
+    ],
+    [
+     "💪",
+     "After practice",
+     "You after practice or a workout",
+     "any"
+    ],
+    [
+     "🐱",
+     "Pet buddy",
+     "With a pet or a plushie",
+     "any"
+    ],
+    [
+     "😆",
+     "Big laugh",
+     "Laugh with your teeth showing",
+     "smile"
+    ],
+    [
+     "🤫",
+     "Mysterious",
+     "No smile, cool stare",
+     "cool"
+    ],
+    [
+     "💄",
+     "Hair & makeup",
+     "Close-up of today’s look",
+     "look"
+    ],
+    [
+     "🌤",
+     "Window view",
+     "With the weather outside",
+     "any"
+    ],
+    [
+     "📚",
+     "Focus mode",
+     "You studying or working",
+     "any"
+    ],
+    [
+     "🥤",
+     "Drink of the day",
+     "Hold up today’s drink",
+     "any"
+    ],
+    [
+     "🎧",
+     "Now playing",
+     "Headphones on, “listening” to your new song",
+     "any"
+    ],
+    [
+     "🙈",
+     "Shy",
+     "Half-cover your face",
+     "any"
+    ],
+    [
+     "🐰",
+     "Aegyo",
+     "Pout or puff your cheeks",
+     "cute"
+    ],
+    [
+     "🌸",
+     "Fan color",
+     "Wear or hold your fan color",
+     "any"
+    ],
+    [
+     "👀",
+     "Eye contact",
+     "Look straight into the lens",
+     "look"
+    ],
+    [
+     "🎤",
+     "Mic moment",
+     "Use anything as a mic",
+     "any"
+    ],
+    [
+     "🪞",
+     "Mirror selfie",
+     "Snap one in the mirror",
+     "any"
+    ],
+    [
+     "✨",
+     "Free style",
+     "Your favorite you today",
+     "any"
+    ]
+   ]
   }
  }
 }
