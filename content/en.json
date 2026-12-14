@@ -409,7 +409,12 @@
   "pkDl": "Download .json",
   "pkCopied": "Copied. Paste it anywhere",
   "pkPaste": "Paste JSON to import",
-  "pkClose": "Got it"
+  "pkClose": "Got it",
+  "micOnAir": "Mic on · fans can hear you",
+  "micOpen": "🎙 The host turned the mic on!",
+  "micOffT": "Mic off",
+  "micMeterOnly": "Speech recognition isn’t supported here: fans hear your voice, but there are no captions",
+  "micHint": "Tap the mic to go on air for the whole live"
  },
  "lines": {
   "profile": {
@@ -1219,6 +1224,47 @@
     "Carnival",
     "Sports car",
     "Vote"
+   ],
+   "voiceOn": [
+    "your voice!!",
+    "they’re talking!!",
+    "that voice omg",
+    "so soothing",
+    "I could listen all day",
+    "voice reveal!!",
+    "setting this as my alarm"
+   ],
+   "quiet": [
+    "why so quiet~",
+    "hello??",
+    "talk to us!",
+    "we’re waiting~",
+    "are you shy?"
+   ],
+   "quote": [
+    "“{q}” omg",
+    "did you hear “{q}”!!",
+    "“{q}” screenshotted",
+    "“{q}” +1",
+    "“{q}” 🥹"
+   ],
+   "called": [
+    "OMG THEY SAID MY NAME",
+    "I got noticed!!!",
+    "my name!! I’m screaming",
+    "thank you for seeing me 😭"
+   ],
+   "giftThx": [
+    "they thanked me!!",
+    "worth it!!",
+    "sending more next time!",
+    "noticed my gift 😭"
+   ],
+   "voiceOnly": [
+    "can’t hear clearly but so nice",
+    "mic a bit quiet~",
+    "what did you say?",
+    "say it again!"
    ]
   },
   "fansign": {
