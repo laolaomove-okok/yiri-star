@@ -159,8 +159,8 @@
   "c4T": "Idol 4-Cut Studio",
   "c4Go": "Start 4 shots",
   "c4NoCam": "Camera unavailable here; pick 4 photos instead:",
-  "c4Entry": "Take an idol 4-cut",
-  "c4EntryD": "Limited theme: {x}",
+  "c4Entry": "Shoot a fan-insert 4-cut",
+  "c4EntryD": "13 themes with a spot saved for fans",
   "binderT": "Special photocards",
   "claimBtn": "Claim this month’s e-cards",
   "mkPola": "Make a signed polaroid",
@@ -523,7 +523,28 @@
   "cb_open": "Open mailbox",
   "cb_mgr": "Manager",
   "cb_entryD": "{x} unread・{club}",
-  "cb_thx": "Good news"
+  "cb_thx": "Good news",
+  "c4Pick": "Pick a 4-cut theme",
+  "c4PickD": "Every cell leaves room for a fan: you shoot your half, and fans who save it can put themselves in the other half. Samples below.",
+  "c4Cell": "Cell {i}",
+  "c4FanSpot": "Fan spot",
+  "c4Tip": "Lean to one side and leave space for the fan",
+  "c4Start": "Shoot 4 in a row",
+  "c4Mark": "Mark fan spot",
+  "c4Tpl": "Theme",
+  "c4Back": "Change theme",
+  "c4Mine": "My 4-cuts",
+  "c4MineEmpty": "No 4-cuts yet—shoot one from Today",
+  "c4Kept": "Saved, and added to Me → My 4-cuts",
+  "c4N": "{x} themes",
+  "fl_warm": "Cream glow",
+  "fl_film": "Retro film",
+  "fl_cool": "Cool blue",
+  "fl_dream": "Dreamy pink",
+  "fl_neon": "Neon night",
+  "fl_sepia": "Café brown",
+  "fl_vivid": "Vivid soda",
+  "fl_bw": "Classic B&W"
  },
  "lines": {
   "profile": {
@@ -4454,6 +4475,104 @@
     "Day {k}! Our {n} deserves the world’s love!",
     "{k} days in a row—the fan club loves you more than you know."
    ]
+  },
+  "c4": {
+   "c4tpl": {
+    "milk": [
+     "Milk Cream",
+     "Soft milk-tea tones, everyday date"
+    ],
+    "film": [
+     "Retro Film",
+     "Film-strip border, warm grain"
+    ],
+    "seoul": [
+     "Seoul Clear",
+     "Bright cool skin, Korean photo studio"
+    ],
+    "peach": [
+     "Peach Crush",
+     "Pink hearts, confession mood"
+    ],
+    "night": [
+     "Neon Night",
+     "Purple neon, after the concert"
+    ],
+    "sakura": [
+     "Sakura Love",
+     "Spring with falling petals"
+    ],
+    "soda": [
+     "Summer Soda",
+     "Mint-blue check, fresh energy"
+    ],
+    "mono": [
+     "Classic Mono",
+     "High-contrast B&W, magazine feel"
+    ],
+    "cafe": [
+     "Autumn Café",
+     "Caramel brown, café date"
+    ],
+    "snow": [
+     "Winter Snow",
+     "Icy blue, Christmas mood"
+    ],
+    "y2k": [
+     "Y2K Sparkle",
+     "Silver-violet glitter, millennium girl"
+    ],
+    "date": [
+     "Date Day",
+     "Red & white hearts, boyfriend/girlfriend view"
+    ],
+    "cat": [
+     "Cat Ears",
+     "Unlocked by the fansign goal"
+    ]
+   },
+   "c4pose": {
+    "heart_half": [
+     "Half heart",
+     "Make half a heart beside you—the fan completes the other half"
+    ],
+    "shoulder": [
+     "Lean in",
+     "Tilt your head toward the empty side"
+    ],
+    "hand": [
+     "Hold hands",
+     "Reach into the empty side like holding a fan’s hand"
+    ],
+    "pinky": [
+     "Pinky promise",
+     "Hold out your pinky to make a promise"
+    ],
+    "cheek": [
+     "Cheek poke",
+     "Poke toward the empty side like poking a fan’s cheek"
+    ],
+    "selfie": [
+     "Selfie together",
+     "Pose like holding the phone up, lean to one side"
+    ],
+    "whisper": [
+     "Whisper",
+     "Hand by your mouth, whisper toward the empty side"
+    ],
+    "point": [
+     "Surprise point",
+     "Point at the empty side like you just spotted a fan"
+    ],
+    "peace2": [
+     "Peace together",
+     "Do a V and leave room for the fan’s V"
+    ],
+    "hug": [
+     "Hug",
+     "Wrap your arm toward the empty side like hugging a fan"
+    ]
+   }
   }
  }
 }
