@@ -603,7 +603,20 @@
   "vw_super": "Superstar: 3.5 million to 45 billion watching at once",
   "vw_up": "Upgrade to unlock",
   "vw_cur": "Target: {x} viewers",
-  "num100m": ""
+  "num100m": "B",
+  "fc_title": "Fan chant (응원법)",
+  "fc_desc": "Just like K-pop concerts: before the intro the whole stadium chants your full name, and fans shout your lines at the spots you set during the song.",
+  "fc_intro": "Name chant (before intro)",
+  "fc_verse": "Verse chant",
+  "fc_chorus": "Chorus chant",
+  "fc_outro": "Ending chant",
+  "fc_try": "▶ Preview",
+  "fc_dIntro": "{n}! {n}! Shining {n}!",
+  "fc_dVerse": "{n}~!",
+  "fc_dChorus": "Our {n} is the best!",
+  "fc_dOutro": "{f} loves you forever!",
+  "con_fcNow": "📣 Fans chanting",
+  "con_fcPart": "{p}"
  },
  "lines": {
   "profile": {
@@ -4760,6 +4773,21 @@
     "Yes~~~!!!",
     "Love you!!!",
     "Aaaaah!!!"
+   ],
+   "conLove": [
+    "We love you too!",
+    "Love you love you!",
+    "{idol_name} we love you!"
+   ],
+   "conThx": [
+    "You worked hard!",
+    "Thank you {idol_name}!",
+    "No, thank YOU!"
+   ],
+   "conHi": [
+    "Yeah~~~!",
+    "Yes~~~!",
+    "Over here!"
    ]
   }
  }
