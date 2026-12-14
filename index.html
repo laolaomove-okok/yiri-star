@@ -378,6 +378,7 @@ nav .live span{position:absolute;top:-18px;left:50%;transform:translateX(-50%);w
 #awd-cap small{display:block;font-size:14px;font-weight:600;opacity:.85;margin-top:6px}
 #awd-ui{position:absolute;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 22px);z-index:4;display:flex;flex-direction:column;gap:8px}
 #awd-ui .btn{padding:15px;font-size:17px;background:linear-gradient(135deg,#e8c25a,#b8861b);color:#2a1d00}#awd-ui .note{color:#fffc;text-align:center;margin:0}#air-cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#air-vid{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover;display:none;transition:transform .08s}#s-air.vid #air-vid{display:block}#s-air.vid #air-cv{display:none}#s-air.vid #air-n{display:none}
 #air-fl{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:2}
 #air-pv{position:absolute;top:calc(env(safe-area-inset-top) + 64px);left:50%;transform:translateX(-50%);z-index:4;background:#ffd34d;color:#2a1d00;font-weight:900;font-size:13px;padding:5px 14px;border-radius:99px;white-space:nowrap}
 #air-tip{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 96px);text-align:center;color:#fffb;font-size:12px;z-index:3;text-shadow:0 1px 4px #000;pointer-events:none}
@@ -652,7 +653,7 @@ nav .live span{position:absolute;top:-18px;left:50%;transform:translateX(-50%);w
   <div id="con-shout"></div><div id="con-lyr" hidden></div><div id="con-cap"></div><div id="con-hint"></div>
   <div class="conbar"><button class="conmic" id="con-mic">🎙</button><button class="btn" id="con-go"></button></div>
 </section>
-<section id="s-air" class="scr imm"><canvas id="air-cv"></canvas><div id="air-fl"></div>
+<section id="s-air" class="scr imm"><video id="air-vid" playsinline preload="auto" src="media/airport.mp4"></video><canvas id="air-cv"></canvas><div id="air-fl"></div>
   <div class="contop"><button class="xb" id="air-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="width:22px;height:22px"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="cot"><b id="air-t"></b><small id="air-c"></small></div><span class="num" id="air-n"></span></div>
   <div id="air-pv" hidden></div><div id="air-tip"></div><div id="air-prog"><i></i></div><div id="air-ev" hidden></div>
 </section>
@@ -2418,7 +2419,21 @@ function airOpen(ap){if(AIR.on)return;const n=tierN();if(n<1){S.airD=today();sav
   const N=AIR.pv?airDens(2):AIR.dens,cap=Math.min(N,420);for(let i=0;i<cap;i++)AIR.ppl.push(airPerson(rr(1,34)));AIR.cnt=N;
   if(AIR.pv)setTimeout(()=>{if(!AIR.on)return;AIR.cnt=AIR.dens;const keep=Math.min(AIR.dens,420);AIR.ppl.sort(()=>Math.random()-.5).forEach((p,i)=>{if(i>=keep)p.fade=1});$('#air-pv').hidden=true;AIR.rows=2.4+tierN()*.8},2000);
   const EV=(P('airEv')||[]).map((e,i)=>i);AIR.evs=EV.sort(()=>Math.random()-.5).slice(0,4);
-  airFlashBurst(6);airSay(fill(pick(P('airShout')||['{n}!'])));AIR.raf=requestAnimationFrame(airLoop)}
+  airFlashBurst(6);airSay(fill(pick(P('airShout')||['{n}!'])));const v=$('#air-vid');AIR.vid=false;$('#s-air').classList.remove('vid');
+  const useVid=()=>{if(!AIR.on||AIR.vid)return;AIR.vid=true;cancelAnimationFrame(AIR.raf);$('#s-air').classList.add('vid');$('#air-pv').hidden=true;AIR.cnt=AIR.dens;
+    AIR.vEv=[2.3,4.5,6.9].map((tm,i)=>({tm,e:AIR.evs[i]})).filter(x=>x.e!=null);try{v.currentTime=0}catch(e){}v.muted=false;v.playbackRate=.8;v.onended=()=>{if(AIR.on&&!AIR.done){AIR.done=1;airEnd()}};
+    v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})});AIR.last=performance.now();AIR.raf=requestAnimationFrame(airVLoop)};
+  if(v.readyState>=3)useVid();else{v.load();v.oncanplay=()=>{v.oncanplay=null;useVid()}}
+  AIR.raf=requestAnimationFrame(airLoop)}
+function airVLoop(){if(!AIR.on||AIR.done)return;const now=performance.now(),dt=Math.min(.05,(now-AIR.last)/1000);AIR.last=now;const v=$('#air-vid'),ct=v.currentTime,du=v.duration||10;
+  $('#air-prog i').style.width=Math.min(100,ct/du*100)+'%';$('#air-n').textContent=t('air_crowd',{x:fmt(AIR.cnt)});
+  if(AIR.evOpen){if(v.playbackRate!==.15)v.playbackRate=.15}
+  else{const nx=AIR.vEv&&AIR.vEv[0];if(nx&&ct>=nx.tm){AIR.vEv.shift();v.playbackRate=.15;airEvent(nx.e)}else if(v.playbackRate!==.8&&!AIR.evOpen)v.playbackRate=.8}
+  AIR.surge=Math.max(0,AIR.surge-dt*.5);const sh=AIR.surge*10;v.style.transform=sh>.3?`translate(${(Math.random()-.5)*sh}px,${(Math.random()-.5)*sh}px)`:'';
+  AIR.nextShout-=dt;if(AIR.nextShout<=0){AIR.nextShout=rr(.8,1.7);const tx=fill(pick(P('airShout')||['{n}!']));airBubble(tx);if(Math.random()<.35)airSay(tx)}
+  const papa=ct>5.6&&ct<8.6;AIR.nextFlash-=dt;if(AIR.nextFlash<=0){AIR.nextFlash=rr(.2,.8)/(papa?2.5:1)/(1+tierN()*.4);airClick(rnd(1,papa?4:2));AIR.flash=Math.max(AIR.flash,rr(.1,papa?.45:.25))}
+  if(AIR.flash>0){$('#air-fl').style.opacity=AIR.flash.toFixed(2);AIR.flash=Math.max(0,AIR.flash-dt*3)}else $('#air-fl').style.opacity=0;
+  AIR.raf=requestAnimationFrame(airVLoop)}
 function airFlashBurst(k){AIR.flash=Math.max(AIR.flash,.85);airClick(k||4);const near=AIR.ppl.filter(p=>p.z>1.2&&p.z<10);for(let i=0;i<Math.min(k||4,near.length);i++)pick(near).flash=1;try{navigator.vibrate&&navigator.vibrate(20)}catch(e){}}
 function airBubble(txt){const sc=$('#s-air'),b=document.createElement('div');b.className='airbub';b.textContent=txt;b.style.left=rr(18,82)+'%';b.style.top=rr(30,60)+'%';sc.appendChild(b);setTimeout(()=>b.remove(),1900)}
 function airLoop(){if(!AIR.on)return;const now=performance.now(),dt=Math.min(.05,(now-AIR.last)/1000);AIR.last=now;const W=AIR.W,H=AIR.H,x=$('#air-cv').getContext('2d');
@@ -2458,7 +2473,7 @@ function airEvent(i){const e=(P('airEv')||[])[i];if(!e)return;AIR.evOpen=true;AI
   const box=$('#air-ev');box.hidden=false;box.innerHTML=`<p>${esc(fill(e[0]))}</p><small>${esc(t('air_choose'))}</small><div class="ch"><button data-c="0">${esc(fill(e[1]))}</button><button data-c="1">${esc(fill(e[4]))}</button></div>`;
   if(i===1)airSay(fill(e[0]).split('：').pop());
   $$('#air-ev [data-c]').forEach(b=>b.onclick=()=>{const c=+b.dataset.c,out=fill(e[2+c*3]),hl=fill(e[3+c*3]);AIR.picks.push(hl);box.innerHTML=`<div class="out">${esc(out)}</div>`;airFlashBurst(6);AIR.surge=.4;
-    if(c===0)airSay(fill(pick(P('airShout')||['{n}!'])));setTimeout(()=>{if(!AIR.on)return;box.hidden=true;AIR.evOpen=false},2200)})}
+    if(c===0)airSay(fill(pick(P('airShout')||['{n}!'])));setTimeout(()=>{if(!AIR.on)return;box.hidden=true;AIR.evOpen=false;AIR.hold=null},2200)})}
 async function airCard(){const srcs=(PICS||[]).filter(Boolean),src=srcs.length?srcs[0]:PHOTO;if(!src)return null;const im=await loadImg(src),W=900,H=1200,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
   x.fillStyle='#0c0e13';x.fillRect(0,0,W,H);cover(x,im,0,0,W,H);
   let g=x.createRadialGradient(W*.5,H*.4,H*.1,W*.5,H*.4,H*.8);g.addColorStop(0,'rgba(255,255,255,.18)');g.addColorStop(1,'rgba(0,0,0,.55)');x.fillStyle=g;x.fillRect(0,0,W,H);
@@ -2474,7 +2489,7 @@ async function airEnd(){AIR.evOpen=true;airFlashBurst(10);$('#air-fl').style.tra
     modal(`<h3>${esc(t('air_endT'))}</h3><p class="note">${esc(t('air_endD'))}</p>${card?`<img src="${card}" alt="" style="width:100%;border-radius:12px">`:''}<ul style="padding-left:18px;font-size:14px;line-height:1.6">${AIR.picks.map(h=>`<li>${esc(h)}</li>`).join('')}</ul>
       <div class="row"><button class="ghost" id="air-sv" style="flex:1">${esc(t('saveBtn'))}</button><button class="btn" id="air-ok" style="flex:1">${esc(t('cool'))}</button></div>`);
     $('#air-ok').onclick=()=>{closeM();renderToday()};$('#air-sv').onclick=()=>card&&saveImg(card,'yiri-airport-'+Date.now()+'.jpg')},1500)}
-function airClose(keep){AIR.on=false;cancelAnimationFrame(AIR.raf);try{speechSynthesis.cancel()}catch(e){}$$('#s-air .airbub').forEach(b=>b.remove());$('#air-fl').style.transition='';$('#air-fl').style.background='#fff';$('#air-fl').style.opacity=0;
+function airClose(keep){AIR.on=false;cancelAnimationFrame(AIR.raf);{const v=$('#air-vid');try{v.pause();v.onended=null;v.style.transform=''}catch(e){}}$('#s-air').classList.remove('vid');try{speechSynthesis.cancel()}catch(e){}$$('#s-air .airbub').forEach(b=>b.remove());$('#air-fl').style.transition='';$('#air-fl').style.background='#fff';$('#air-fl').style.opacity=0;
   $('#s-air').classList.remove('on');$('#s-main').classList.add('on');if(!keep)renderToday()}
 $('#air-x').addEventListener('click',()=>airClose());
 
