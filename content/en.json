@@ -616,7 +616,24 @@
   "fc_dChorus": "Our {n} is the best!",
   "fc_dOutro": "{f} loves you forever!",
   "con_fcNow": "📣 Fans chanting",
-  "con_fcPart": "{p}"
+  "con_fcPart": "{p}",
+  "air_entry": "Airport arrival",
+  "air_entryF": "1 per day・{a}",
+  "air_entryM": "Unlimited・{a}",
+  "air_used": "You’ve done today’s airport run. Members have no limit",
+  "air_title": "{a}・Arrivals",
+  "air_crowd": "{x} people",
+  "air_pv": "👀 Superstar-size preview",
+  "air_pick": "Pick an airport",
+  "air_pickLock": "Superstar members can pick overseas airports",
+  "air_choose": "What do you do?",
+  "air_endT": "✈️ Airport run complete",
+  "air_endD": "The van door shuts—they’re still shooting outside. Your fansite already posted today’s airport photo:",
+  "air_news": "AIRPORT FASHION",
+  "air_post": "Today’s airport god shot! {n} looks even better in person",
+  "air_cont": "Keep walking",
+  "air_tilt": "Turn your phone or swipe to look around",
+  "ex_airport": "Airport fashion"
  },
  "lines": {
   "profile": {
@@ -4788,6 +4805,89 @@
     "Yeah~~~!",
     "Yes~~~!",
     "Over here!"
+   ]
+  },
+  "air": {
+   "airEv": [
+    [
+     "A girl squeezes to the front and holds out a handwritten letter and a gift",
+     "Take it and say thank you",
+     "She sobs: “I’ll remember today forever!”",
+     "{n} accepts a fan’s letter at the airport—one “thank you” melts the internet",
+     "Nod, smile and keep walking",
+     "Your bodyguard takes the gift and she waves happily",
+     "{n} gives a polite nod at the airport"
+    ],
+    [
+     "A fansite master shouts from the back: “{n}! Over here!”",
+     "Look into the lens",
+     "Flashes explode—tonight’s god shot is born",
+     "Fansite god shot: {n}’s airport glance goes legendary",
+     "Throw a peace sign",
+     "The crowd screams, shutters won’t stop",
+     "{n} flashes a V at the airport, cuteness overload"
+    ],
+    [
+     "A little kid in the crowd is being squished and about to cry",
+     "Stop, crouch and make a heart",
+     "The kid smiles through tears, fans are filming",
+     "{n} stops to comfort a little fan—heartwarming clip goes viral",
+     "Ask your bodyguard to protect them",
+     "Your bodyguard takes the kid somewhere safe",
+     "{n} asks a bodyguard to protect a young fan"
+    ],
+    [
+     "The pushing gets too intense—someone falls!",
+     "Stop and ask everyone to be careful",
+     "“Slow down, don’t get hurt.” The crowd goes quiet",
+     "{n} tells fans “don’t get hurt” at the airport",
+     "Signal your bodyguard to help",
+     "Your bodyguard helps them up, fans are moved",
+     "{n} has a bodyguard help a fallen fan"
+    ],
+    [
+     "A reporter thrusts a mic forward: “What’s this trip for?”",
+     "Smile: “Work—I’ll be back soon”",
+     "Reporters scribble, the quote instantly trends",
+     "{n} to reporters at the airport: “Back soon”",
+     "Give a “shh” gesture",
+     "Mystery maxed—everyone guesses a new album",
+     "{n}’s “shh” at the airport sparks comeback rumors"
+    ],
+    [
+     "A fan holds up a phone: “Can we take a photo?”",
+     "Lean in for the shot",
+     "She says it’s her wallpaper forever",
+     "{n} takes a selfie with a fan at the airport",
+     "Wave hello",
+     "She filmed your wave and posted it already",
+     "{n}’s airport wave fancam goes viral"
+    ],
+    [
+     "The crowd suddenly surges—your bodyguards brace!",
+     "Raise a hand to ask everyone to step back",
+     "Everyone slowly steps back—you’re praised for staying calm",
+     "{n} calmly controls the airport crowd",
+     "Walk faster",
+     "Your bodyguards rush you through the crowd",
+     "{n} mobbed at the airport, bodyguards escort"
+    ]
+   ],
+   "airShout": [
+    "{n}! Over here!",
+    "{n} I love you!",
+    "Welcome back!",
+    "This way!",
+    "{n} you look amazing!",
+    "Safe travels!",
+    "Fighting {n}!"
+   ],
+   "airPort": [
+    "Taoyuan International Airport",
+    "Incheon International Airport",
+    "Tokyo Haneda Airport",
+    "Bangkok Suvarnabhumi Airport",
+    "Los Angeles International Airport"
    ]
   }
  }
