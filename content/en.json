@@ -569,9 +569,7 @@
   "anti_sys": "⚠️ A hate comment appeared—fans are defending you",
   "anti_hot": "#{n}Scandal# trends, fan club issues a clarification",
   "con_entry": "Concert",
-  "con_entryD": "{c} · Weekly free show",
   "con_entryM": "{c} · Unlimited for members",
-  "con_used": "You’ve used this week’s free show. Superstar members can perform anytime",
   "con_title": "{n} WORLD TOUR",
   "con_aud": "{x} fans",
   "con_intro": "The whole stadium is chanting your name… say hi into the mic!",
@@ -586,7 +584,19 @@
   "con_doneP": "{c}・{x} attended・New fans +{y}",
   "con_post": "{n}’s concert at {c} just ended! The lightstick ocean was breathtaking",
   "con_noTTS": "Voice isn’t supported here, showing chants as captions",
-  "con_shout": "Crowd: "
+  "con_shout": "Crowd: ",
+  "con_entryL": "{c} · Superstar only・Tap to preview",
+  "con_preview": "👀 Superstar preview",
+  "sp_title": "Superstar member perks",
+  "sp_items": "🏟 Concerts: a sea of lightsticks, tens of thousands chanting your name|✍️ Custom fan chant: the whole stadium shouts what you write|🎤 Live mic, encore stage, a new tour city every week|📰 Every exposure design anytime, no watermark|💎 Exclusive SSR holo card and cross-dimension fan photos",
+  "sp_go": "See plans",
+  "sp_close": "Maybe later",
+  "sp_teaser": "Those 2 seconds are a Superstar member’s every day.",
+  "con_edit": "✏️ Fan chant",
+  "con_editT": "Custom fan chant",
+  "con_editD": "The whole stadium will shout what you write (max 20 chars)",
+  "con_editPh": "e.g. Starlight forever!",
+  "con_save": "Save"
  },
  "lines": {
   "profile": {
