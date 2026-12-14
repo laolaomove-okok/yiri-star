@@ -667,7 +667,54 @@
   "awd_go": "Enter",
   "awd_trophy": "Trophies ×{x}",
   "awd_seat": "The ceremony is about to begin, please take your seat",
-  "ex_award": "Winning moment"
+  "ex_award": "Winning moment",
+  "sig_t": "My autograph",
+  "sig_d": "Sign once and your autograph appears on photocards, albums, award cards, airport photos, exposure images and at fansigns.",
+  "sig_clear": "Clear",
+  "sig_save": "Save autograph",
+  "sig_edit": "Sign again",
+  "sig_saved": "Autograph saved!",
+  "sig_entry": "Set up your autograph",
+  "sig_entryD": "Sign once—every piece of merch and photo gets your signature",
+  "sig_stamp": "✍️ Use my autograph",
+  "sig_color": "Ink",
+  "dr_entry": "Dressing room",
+  "dr_entryD": "Final prep before the stage",
+  "dr_title": "{n}’s dressing room",
+  "dr_left": "On stage in {t}",
+  "dr_fix": "💄 Touch-up",
+  "dr_breath": "🧘 Breathe",
+  "dr_snap": "📸 Backstage pic",
+  "dr_stage": "🎤 Go on stage",
+  "dr_pick": "Which stage?",
+  "dr_live": "📺 Livestream",
+  "dr_con": "🏟 Concert",
+  "dr_awd": "🏆 Award show",
+  "dr_press": "🎙 Press conference",
+  "dr_noCam": "No camera? No problem—your photo goes in the mirror",
+  "dr_snapPost": "Backstage exclusive! {n} before going on stage",
+  "dr_breathMsg": "Breathe in… breathe out… you’re ready",
+  "dr_fixMsg": "Perfect! Your stylist gives a thumbs up",
+  "dr_flower": "To. {n}　From. {f}",
+  "pr_entry": "Press conference",
+  "pr_entryF": "1 per day",
+  "pr_entryM": "Unlimited",
+  "pr_used": "You’ve held today’s press conference. Members have no limit",
+  "pr_title": "{n} press conference",
+  "pr_ticker": "LIVE｜{n} press conference",
+  "pr_answer": "Answer into the mic, then tap “Done”",
+  "pr_done1": "Done",
+  "pr_skip": "Skip",
+  "pr_type": "Type your answer",
+  "pr_send": "Answer",
+  "pr_headline": "{n}: “{q}”",
+  "pr_body": "Asked about {t}, {n} said: “{a}”",
+  "pr_post": "I’ll remember what {n} said at the press conference forever",
+  "pr_noAns": "{n} just smiled",
+  "pr_doneT": "📰 Press conference over—the news is out",
+  "pr_q": "Question {i} / {x}",
+  "ex_press": "Press interview",
+  "ex_backstage": "Backstage exclusive"
  },
  "lines": {
   "profile": {
@@ -4922,6 +4969,76 @@
     "Tokyo Haneda Airport",
     "Bangkok Suvarnabhumi Airport",
     "Los Angeles International Airport"
+   ]
+  },
+  "press": {
+   "prQ": [
+    [
+     "the new album",
+     "What do you most want to say with this new album?"
+    ],
+    [
+     "dating",
+     "Everyone’s curious whether you’re dating—any comment?"
+    ],
+    [
+     "the fans",
+     "What would you like to say to {fan_name}, who always support you?"
+    ],
+    [
+     "rivals",
+     "People often compare you to {rival}. What do you think?"
+    ],
+    [
+     "dreams",
+     "Five years from now, what stage do you hope to be on?"
+    ],
+    [
+     "hard times",
+     "How did you get through the hardest time as a trainee?"
+    ],
+    [
+     "private life",
+     "What are you like in private?"
+    ],
+    [
+     "online comments",
+     "Do you read the negative comments online?"
+    ],
+    [
+     "collaborations",
+     "Who would you most like to collaborate with?"
+    ],
+    [
+     "family",
+     "How does your family feel about your success?"
+    ],
+    [
+     "gifts",
+     "What’s the most unforgettable gift from a fan?"
+    ],
+    [
+     "new challenges",
+     "What do you most want to try this year?"
+    ]
+   ],
+   "prReact": [
+    "Shutters go off nonstop",
+    "Reporters scribble furiously",
+    "Laughter fills the room",
+    "Thank you! Next reporter",
+    "Such a you answer",
+    "Another wall of flashes"
+   ],
+   "drStaff": [
+    "Stylist: A little more eye makeup and you’re perfect",
+    "Manager: Five minutes—take a deep breath",
+    "Stylist: This hairstyle really suits you today",
+    "Manager: The venue is full, everyone’s waiting for you",
+    "Assistant: Water and throat drops are right here",
+    "Stylist: Don’t be nervous, you look amazing",
+    "Manager: Look at the cameras, lots of fans are filming",
+    "Stage manager: Stand by, three minutes"
    ]
   }
  }
