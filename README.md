@@ -12,3 +12,9 @@ Play: https://laolaomove-okok.github.io/yiri-star/
 - **改內建預設**：編輯 `content/*.json` → `python3 tools/check_i18n.py` → `python3 tools/build_pack.py`。
 - 完整說明：[CONTENT_PACK_GUIDE.md](CONTENT_PACK_GUIDE.md)
 - 主題包範例：`content/themes/`
+
+
+## 音效來源（CC0 公共領域）
+
+- 演唱會歡呼：Freesound #397434「Crowd Cheer」by FoolBoyMedia（CC0）
+- 演唱會尖叫：BigSoundBank #0236、#0237「Shouts and Applauses of Teens」by Denis Chardonnet（CC0）
