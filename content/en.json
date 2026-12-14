@@ -556,43 +556,377 @@
    ],
    "kw": [
     {
-     "match": "tired|practice|work|busy",
+     "id": "ask_eat",
+     "match": "did you (all |guys )?eat|have you (all |guys )?eaten|what did you (all |guys )?(eat|have)|had (lunch|dinner) yet",
+     "share": 0.9,
      "lines": [
-      "Go rest!!",
-      "Don’t overwork yourself",
-      "So proud of you"
+      "I had fried chicken!",
+      "Just finished my lunch box~",
+      "Not yet, I was waiting for your Bubble",
+      "Ramen! So full",
+      "Instant noodles… don’t copy me",
+      "Mom’s curry rice!"
+     ],
+     "core": {
+      "mom": [
+       "I already ate, sweetie! Did YOU eat properly? Don’t skip meals."
+      ]
+     }
+    },
+    {
+     "id": "ask_doing",
+     "match": "what are you (all |guys )?doing|what(’|')?re you (all |guys )?up to|how about you",
+     "share": 0.9,
+     "lines": [
+      "Sneaking a look at Bubble at work",
+      "Doing homework but you come first",
+      "Smiling like an idiot on the subway",
+      "Just got off work, lying down",
+      "Rewatching your stage",
+      "Waiting for your Bubble, obviously"
      ]
     },
     {
-     "match": "eat|food|lunch|dinner|coffee",
+     "id": "ask_sleep",
+     "match": "are you (all |guys )?(asleep|sleeping)|still (up|awake)",
+     "share": 0.9,
      "lines": [
-      "What did you eat?",
-      "Looks so yummy",
-      "Eat well!!"
+      "Still up! Waiting for you",
+      "Was about to sleep, now wide awake",
+      "You sleep, I sleep",
+      "Stayed up just for you"
      ]
     },
     {
-     "match": "sleep|night",
+     "id": "guess_food",
+     "match": "guess what i (ate|had)|guess.{0,20}(lunch|dinner|eat)",
+     "share": 0.9,
+     "lines": [
+      "Ramen?!",
+      "A lunch box!",
+      "Fried chicken, has to be",
+      "Bibimbap, right?",
+      "Hotpot!",
+      "Salad, you’re eating clean lately"
+     ]
+    },
+    {
+     "id": "ask_guess",
+     "match": "guess",
+     "share": 0.9,
+     "lines": [
+      "In the practice room!",
+      "Is it news?!",
+      "At a shoot, right?",
+      "I can’t guess, tell us!",
+      "A new song?!",
+      "Give us a hint!"
+     ]
+    },
+    {
+     "id": "ask_opinion",
+     "match": "does it look|how (is|does) it look|how do i look|do you like|what do you think|should i",
+     "share": 0.9,
+     "lines": [
+      "It looks AMAZING",
+      "Suits you perfectly",
+      "100 out of 10",
+      "Obsessed",
+      "Speechless, it’s that good",
+      "Yes, absolutely!"
+     ]
+    },
+    {
+     "id": "sad",
+     "match": "sad|feeling down|feel down|upset|crying|cried|depressed|not (feeling )?(good|great|okay|ok)|bad day|feel(ing)? low|rough day|\\bdown\\b|bit down",
+     "focus": true,
+     "lines": [
+      "Sending you the biggest hug",
+      "{idol_name}, I love you. Keep going",
+      "No matter what, {fan_name} is on your side",
+      "It’s okay to cry, we’re here",
+      "You’ve already done so well",
+      "Please keep going, we’ll always be here",
+      "Tomorrow will be better",
+      "You deserve to be loved"
+     ],
+     "core": {
+      "mom": [
+       "Sweetheart, you don’t have to carry it alone. Eat something warm, get some sleep. I’m always here."
+      ],
+      "site": [
+       "No photos today. Just this: you don’t have to be perfect. We love you as you are."
+      ],
+      "intl": [
+       "힘내요 {idol_name}!! 우리가 있잖아요 🫂 We love you, always"
+      ]
+     }
+    },
+    {
+     "id": "sick",
+     "match": "sick|fever|headache|hurt|\\bill\\b|medicine|doctor|sore throat|cough|caught a cold",
+     "focus": true,
+     "lines": [
+      "Go rest! Health comes first",
+      "Did you take your medicine?",
+      "Drink warm water and sleep early",
+      "Don’t push yourself, we’ll wait",
+      "Get well soon please",
+      "No phone, go lie down!"
+     ],
+     "core": {
+      "mom": [
+       "Please see a doctor, have some warm soup and sleep early. Get well soon, dear."
+      ]
+     }
+    },
+    {
+     "id": "stress",
+     "match": "stress|nervous|anxious|scared|worried|afraid|can(’|')?t do|pressure|can(’|')?t sleep",
+     "focus": true,
+     "lines": [
+      "You can do this!",
+      "You’re nervous because you care",
+      "Breathe, we’re right here",
+      "Whatever happens, you’re the best",
+      "We believe in you",
+      "Even if it doesn’t go well, we still love you"
+     ],
+     "core": {
+      "site": [
+       "I’ll be in the front row with my lightstick. Just look at us."
+      ]
+     }
+    },
+    {
+     "id": "lonely",
+     "match": "lonely|alone|by myself",
+     "focus": true,
+     "lines": [
+      "You’re not alone!",
+      "We’re right here with you",
+      "{fan_name} is always here",
+      "Want to talk with us?",
+      "Big hug"
+     ]
+    },
+    {
+     "id": "sorry",
+     "match": "sorry|apolog|kept you waiting",
+     "focus": true,
+     "lines": [
+      "No need to apologize!",
+      "We’d wait forever",
+      "You’re back, that’s all that matters",
+      "It’s okay, we understand",
+      "Don’t say sorry, say I love you"
+     ]
+    },
+    {
+     "id": "tired",
+     "match": "tired|exhausted|sleepy|no sleep|so busy|worn out",
+     "focus": true,
+     "lines": [
+      "You worked so hard! Go rest",
+      "Don’t overdo it, we worry",
+      "You did great today",
+      "Sleep early, fighting tomorrow",
+      "Take care of yourself"
+     ],
+     "core": {
+      "mom": [
+       "If you’re tired, go to bed early, dear. Your health matters most."
+      ]
+     }
+    },
+    {
+     "id": "miss",
+     "match": "miss (you|u|y(’|')?all)",
+     "lines": [
+      "We miss you more!!",
+      "I miss you every day",
+      "Come see us soon",
+      "See you at the fansign!",
+      "Being missed by you is everything"
+     ]
+    },
+    {
+     "id": "love",
+     "match": "love (you|u|y(’|')?all)|❤|♡|<3",
+     "lines": [
+      "I love you more!!",
+      "Love you love you love you",
+      "My heart can’t take it",
+      "I just got confessed to",
+      "{fan_name} loves {idol_name} forever"
+     ]
+    },
+    {
+     "id": "thanks",
+     "match": "thank|thx|grateful",
+     "lines": [
+      "We should be thanking you",
+      "Thank you for being in our lives",
+      "You make us better",
+      "Lucky to love you"
+     ]
+    },
+    {
+     "id": "achieve",
+     "match": "first place|#1|no\\.? ?1|award|won\\b|we did it|i did it|record",
+     "lines": [
+      "CONGRATS!!!",
+      "You deserve it!",
+      "We did it!",
+      "So proud of you I’m crying",
+      "This is your hard work paying off"
+     ],
+     "core": {
+      "data": [
+       "Great job everyone! We did it together!"
+      ]
+     }
+    },
+    {
+     "id": "bday",
+     "match": "birthday|bday",
+     "lines": [
+      "HAPPY BIRTHDAY!!!",
+      "Wishing you happiness every year",
+      "You’re the main character today",
+      "Your wish will come true"
+     ]
+    },
+    {
+     "id": "happy",
+     "match": "happy|glad|great day|so good|yay",
+     "lines": [
+      "Seeing you happy makes me happy!",
+      "What good thing happened?",
+      "Your smile is the best",
+      "Stay this happy please"
+     ]
+    },
+    {
+     "id": "excited",
+     "match": "excited|can(’|')?t wait|looking forward",
+     "lines": [
+      "Is there news?!",
+      "I’m so excited too!!",
+      "Tell us tell us",
+      "My heart is racing"
+     ]
+    },
+    {
+     "id": "morning",
+     "match": "good morning|morning|woke up|wake up",
+     "lines": [
+      "Good morning!!",
+      "Seeing you first thing = best day",
+      "Fighting today!",
+      "Did you eat breakfast?"
+     ]
+    },
+    {
+     "id": "night",
+     "match": "good ?night|\\bgn\\b|going to (bed|sleep)|bedtime",
      "lines": [
       "Good night!!",
+      "See you in my dreams",
+      "Sleep early",
       "Sweet dreams",
-      "Sleep early ok?"
+      "Rest well too"
      ]
     },
     {
-     "match": "love|miss",
+     "id": "meal",
+     "match": "\\beat|\\bate\\b|lunch|dinner|breakfast|food|coffee|snack|hungry",
      "lines": [
-      "We love you too!!",
-      "Missed you so much",
-      "My heart can’t take it"
+      "What did you eat?",
+      "Eat a lot!",
+      "Which place? I’m going too",
+      "Looks so good",
+      "Glad you’re eating well"
+     ],
+     "core": {
+      "mom": [
+       "Glad you’re eating properly, dear!"
+      ]
+     }
+    },
+    {
+     "id": "practice",
+     "match": "practice|rehears|dance|recording|studio",
+     "lines": [
+      "You look best in the practice room",
+      "Good work today!",
+      "Can’t wait for the stage",
+      "Don’t get hurt"
      ]
     },
     {
-     "match": "song|sing|music",
+     "id": "music",
+     "match": "song|sing|music|album|comeback|\\bmv\\b|stage",
      "lines": [
-      "When’s the new song??",
-      "Sing a bit pls!",
-      "Your voice is everything"
+      "When’s the new song out?",
+      "Sing a bit for us!",
+      "Your voice is so good",
+      "I’ll stream like crazy"
+     ],
+     "core": {
+      "data": [
+       "New music news! Get ready to stream!"
+      ]
+     }
+    },
+    {
+     "id": "work",
+     "match": "work|shoot|filming|schedule",
+     "lines": [
+      "Good work today!",
+      "Hope the shoot goes well",
+      "Remember to rest",
+      "Fighting!"
+     ]
+    },
+    {
+     "id": "weather",
+     "match": "weather|so cold|so hot|raining|snow|typhoon",
+     "lines": [
+      "Dress warmly",
+      "Take an umbrella",
+      "Take care of yourself",
+      "Drink water"
+     ]
+    },
+    {
+     "id": "travel",
+     "match": "airport|flight|travel|trip|arrived|landed",
+     "lines": [
+      "Safe travels!",
+      "Tell us when you land",
+      "Have fun!",
+      "Take lots of pics for us"
+     ]
+    },
+    {
+     "id": "selfie",
+     "match": "selfie|outfit|hair|makeup|look today",
+     "lines": [
+      "You look amazing today",
+      "This style suits you",
+      "Visual king/queen",
+      "Screenshotted"
+     ]
+    },
+    {
+     "id": "greet",
+     "match": "^(hi|hello|hey)\\b|hi everyone|hello everyone",
+     "lines": [
+      "Hiii!!",
+      "I’m here!",
+      "Hi {idol_name}!",
+      "Finally online!"
      ]
     }
    ],
@@ -616,18 +950,110 @@
     ]
    },
    "qs": [
-    "What did you eat today?",
-    "What songs are you into?",
-    "Cats or dogs?",
-    "When’s the next live?",
-    "Finger heart please?",
-    "Is practice tiring?",
-    "Favorite color?",
-    "Dream travel spot?",
-    "When’s the new song out?",
-    "Summer or winter?",
-    "What do you do before bed?",
-    "Most unforgettable moment since debut?"
+    {
+     "t": "What did you eat today?",
+     "re": [
+      "Looks yummy!",
+      "Glad you ate well",
+      "Recommend the place to us!"
+     ]
+    },
+    {
+     "t": "What songs are you into?",
+     "re": [
+      "Adding it to my playlist!",
+      "Great taste"
+     ]
+    },
+    {
+     "t": "Cats or dogs?",
+     "choices": [
+      "cats",
+      "dogs"
+     ],
+     "re": [
+      "Noted!"
+     ]
+    },
+    {
+     "t": "When’s the next live?",
+     "re": [
+      "I’ll be there on time!",
+      "Alarm set!"
+     ]
+    },
+    {
+     "t": "Finger heart please?",
+     "re": [
+      "Caught it!! 💗",
+      "My heart!"
+     ]
+    },
+    {
+     "t": "Is practice tiring?",
+     "re": [
+      "Please rest well",
+      "You’re so hardworking"
+     ]
+    },
+    {
+     "t": "Favorite color?",
+     "re": [
+      "That’s our fan color now!",
+      "Noted!"
+     ]
+    },
+    {
+     "t": "Dream travel spot?",
+     "re": [
+      "Let’s go together!",
+      "Suits you!"
+     ]
+    },
+    {
+     "t": "When’s the new song out?",
+     "re": [
+      "Can’t wait!!",
+      "Ready to stream"
+     ]
+    },
+    {
+     "t": "Summer or winter?",
+     "choices": [
+      "summer",
+      "winter"
+     ],
+     "re": [
+      "Noted!"
+     ]
+    },
+    {
+     "t": "What do you do before bed?",
+     "re": [
+      "So cute",
+      "Sleep early!"
+     ]
+    },
+    {
+     "t": "Most unforgettable moment since debut?",
+     "re": [
+      "So touching",
+      "Many more memories to come"
+     ]
+    }
+   ],
+   "support": [
+    "{fan_name} is always by your side",
+    "We’re here, no matter what",
+    "Hugs for {idol_name}",
+    "You’ve done so well",
+    "Take it slow, it’s okay"
+   ],
+   "qchoice": [
+    "Team {x} too!!",
+    "{x} gang 🤝",
+    "{x} people are the best",
+    "Noted: {x}!"
    ]
   },
   "live": {
