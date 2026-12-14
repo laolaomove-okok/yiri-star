@@ -530,6 +530,8 @@ nav .live span{position:absolute;top:-18px;left:50%;transform:translateX(-50%);w
 .c4tg b{display:block;font-size:14px;padding:8px 10px 0}.c4tg small{display:block;font-size:11px;opacity:.75;padding:2px 10px 10px;line-height:1.35}
 .c4tg .lk{position:absolute;top:8px;right:8px;background:#000a;border-radius:99px;padding:2px 8px;font-size:11px}
 #c4-guide{position:absolute;inset:0;pointer-events:none}
+#c4-wm{position:absolute;inset:-20%;pointer-events:none;transform:rotate(-24deg);display:flex;flex-wrap:wrap;align-content:space-around;justify-content:space-around;gap:40px 30px;color:#fff;opacity:.22;font-weight:900;font-size:20px;text-shadow:0 0 2px #000;overflow:hidden}
+#c4-wm[hidden]{display:none}
 #c4-guide .spot{position:absolute;top:14%;bottom:4%;width:44%;border:3px dashed #ffffffcc;border-radius:18px;background:#ffffff14;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;color:#fff;font-weight:800;font-size:14px;text-shadow:0 1px 6px #000}
 #c4-guide .spot.R{right:3%}#c4-guide .spot.L{left:3%}
 #c4-guide .gpc{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:8px;align-items:center;background:#000a;border-radius:14px;padding:6px 10px 6px 6px;color:#fff}
@@ -545,7 +547,7 @@ nav .live span{position:absolute;top:-18px;left:50%;transform:translateX(-50%);w
 <section id="s-4c" class="scr imm">
   <div class="c4top"><button class="xb" id="c4-x" data-tl="end"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:22px;height:22px"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b data-t="c4T"></b><button class="xb flipb" id="c4-flip" data-tl="flipCam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px" aria-hidden="true"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><path d="M9 13.5a3 3 0 0 1 5.2-2M15 12.5a3 3 0 0 1-5.2 2"/><path d="M14.5 9.5v2h-2M9.5 15.5v-2h2"/></svg></button><span class="num" id="c4-n"></span></div>
   <div id="c4-pick" hidden></div>
-  <div id="c4-cam"><div class="c4v"><video id="c4-vid" playsinline muted autoplay></video><div id="c4-guide"></div><div id="c4-cd"></div><div id="c4-fl"></div></div><div class="c4demo" id="c4-demo"></div>
+  <div id="c4-cam"><div class="c4v"><video id="c4-vid" playsinline muted autoplay></video><div id="c4-guide"></div><div id="c4-wm" hidden></div><div id="c4-cd"></div><div id="c4-fl"></div></div><div class="c4demo" id="c4-demo"></div>
     <p class="note" id="c4-nocam" hidden style="color:#fffc"><span data-t="c4NoCam"></span> <label class="ghost" style="cursor:pointer;color:#fff"><span data-t="album"></span><input type="file" accept="image/*" multiple id="c4-file" hidden></label></p>
     <button class="btn" id="c4-go" data-t="c4Start"></button><button class="ghost c4bk" id="c4-bk" data-t="c4Back"></button></div>
   <div id="c4-edit" hidden><div class="c4r"><img id="c4-res" alt=""></div><div class="c4th" id="c4-th"></div><div id="c4-opt"></div>
@@ -1487,7 +1489,7 @@ function c4Picker(){stopCam();const e=$('#c4-pick');e.hidden=false;$('#c4-cam').
   e.innerHTML=`<h3>${esc(t('c4Pick'))}</h3><p>${esc(t('c4PickD'))} · ${esc(t('c4N',{x:C4T.length}))}</p><div class="c4tg">${C4T.map(tp=>{const[nm,md]=tplTxt(tp.id);return `<button data-tp="${tp.id}"><img alt="" data-pv="${tp.id}"><b>${esc(nm)}</b><small>${esc(md)}</small>${tplLocked(tp)?`<span class="lk">🔒</span>`:''}</button>`}).join('')}</div>`;
   (async()=>{for(const tp of C4T){const im=e.querySelector(`[data-pv="${tp.id}"]`);if(!im||!$('#s-4c').classList.contains('on'))return;try{const shots=await Promise.all(tp.poses.map(([k,sd])=>demoShot(k,sd)));const c=await compose({shots,tpl:tp.id,fl:'none',demo:1});const th=document.createElement('canvas');th.width=320;th.height=Math.round(320*c.height/c.width);th.getContext('2d').drawImage(c,0,0,th.width,th.height);im.src=th.toDataURL('image/jpeg',.8)}catch(err){}}})()}
 $('#c4-pick').addEventListener('click',e=>{const b=e.target.closest('[data-tp]');if(!b)return;const tp=tplOf(b.dataset.tp);if(tplLocked(tp)){toast(t('kpiD_sign'));return}C4.tpl=tp.id;C4.fl=null;c4Cam()});
-async function c4Cam(){$('#c4-pick').hidden=true;$('#c4-cam').hidden=false;$('#c4-edit').hidden=true;C4.shots=[];C4.cell=0;$('#c4-n').textContent=tplTxt(C4.tpl)[0];c4Guide(0);
+async function c4Cam(){{const w=$('#c4-wm');w.hidden=tierN()>=1;w.innerHTML=Array(30).fill('<span>一日巨星 FREE</span>').join('')}$('#c4-pick').hidden=true;$('#c4-cam').hidden=false;$('#c4-edit').hidden=true;C4.shots=[];C4.cell=0;$('#c4-n').textContent=tplTxt(C4.tpl)[0];c4Guide(0);
   $('#c4-demo').innerHTML=tplOf(C4.tpl).poses.map(([k,sd],i)=>`<div class="${i?'':'on'}">${poseSvg(k,sd)}${esc(poseTxt(k)[0])}</div>`).join('');
   const s=await getCam();const v=$('#c4-vid');if(s){bindCam(v,s);v.play().catch(()=>{});$('#c4-nocam').hidden=true}else{$('#c4-nocam').hidden=false;toast(t('camBlocked'))}}
 function c4Guide(i){const tp=tplOf(C4.tpl),[k,sd]=tp.poses[i]||tp.poses[0],[nm,how]=poseTxt(k);
@@ -1517,7 +1519,9 @@ async function compose(o){o=o||{};const tp=tplOf(o.tpl||C4.tpl),fl=o.fl||C4.fl||
   x.textAlign='center';x.fillStyle=tp.ink;const nm=o.demo?'YOUR NAME':S.name,tn=tplTxt(tp.id)[0];
   if(tp.lay==='strip'){for(let k=0;k<2;k++){const cx=k*(W/2+5)+(W/2-5)/2;x.font='italic 900 34px "Noto Sans TC",sans-serif';x.fillText(nm,cx,H-96);x.font='600 18px sans-serif';x.fillText(ymd()+' · '+tn,cx,H-64)}}
   else{x.font='italic 900 48px "Noto Sans TC",sans-serif';x.fillText(nm+(o.demo?' × FAN':' × '+S.fan),W/2,H-88);x.font='600 20px sans-serif';x.fillText(ymd()+' · '+tn,W/2,H-54)}
-  x.save();x.globalAlpha=.5;x.font='700 15px sans-serif';x.fillText('一日巨星 · ONE-DAY SUPERSTAR',W/2,H-20);x.restore();
+  if(!o.demo&&tierN()<1){x.save();x.translate(W/2,H/2);x.rotate(-Math.PI/7);x.globalAlpha=.26;x.fillStyle='#ffffff';x.strokeStyle='#000000';x.lineWidth=1.4;x.font='900 40px sans-serif';x.textAlign='center';
+    for(let yy=-H;yy<H;yy+=120)for(let xx=-W;xx<W;xx+=330){const tx='一日巨星 FREE';x.fillText(tx,xx+(yy/120%2)*165,yy);x.strokeText(tx,xx+(yy/120%2)*165,yy)}x.restore();
+    x.save();x.globalAlpha=.7;x.font='700 17px sans-serif';x.fillStyle=tp.ink;x.fillText(t('wm'),W/2,H-18);x.restore()}
   return o.shots?c:c.toDataURL('image/jpeg',.92)}
 async function edit4c(){$('#c4-n').textContent='4 / 4';$('#c4-cam').hidden=true;$('#c4-edit').hidden=false;opts4c();$('#c4-th').innerHTML=C4.shots.map((u,i)=>`<button data-i="${i}"><img src="${u}" alt="${i+1}"><small>${t('retake')}</small></button>`).join('');$('#c4-res').src='';C4.out=await compose();$('#c4-res').src=C4.out}
 $('#c4-go').addEventListener('click',shoot);$('#c4-x').addEventListener('click',close4c);
