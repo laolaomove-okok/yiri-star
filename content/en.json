@@ -1,0 +1,1712 @@
+{
+ "format": "yiri-star-lang",
+ "version": 1,
+ "lang": "en",
+ "ui": {
+  "title": "Today,<br>you’re the superstar",
+  "lead": "Set up your idol profile and debut in two minutes.",
+  "step1": "Step 1: upload your best photos",
+  "pickp": "Choose 1–4 photos",
+  "photoNote": "Fansites will edit these into “god shots” for the fan forum; the first one becomes your profile picture. Photos stay in your browser; with AI fans on, they are sent to Claude so fans can comment on them.",
+  "name": "Stage name",
+  "namePh": "Your debut stage name",
+  "fan": "Fandom name",
+  "fanPh": "e.g. Starlight",
+  "col": "Official color",
+  "tags": "Position (up to 2)",
+  "co": "Sign with an agency",
+  "debut": "Debut now",
+  "sim": "All fans, viewers and comments are simulated, just for the feel of stardom.",
+  "news": "Entertainment flash",
+  "debutNews": "Rookie {n} officially debuts!",
+  "subs": "Subscribers",
+  "todayPlus": "Today +{x}",
+  "sched": "Today’s schedule",
+  "feedT": "Live feed",
+  "bubbleOf": "{n}’s StarBubble",
+  "subing": "{x} subscribed",
+  "chat": "Chat",
+  "qbox": "Question box",
+  "sayPh": "Say something to your fans",
+  "send": "Send",
+  "pic": "Pic",
+  "waitFans": "{x} fans are waiting for you",
+  "liveTitle": "Live title",
+  "liveTitleDef": "Five-minute bedtime chat, come in!",
+  "skin": "Live room style",
+  "mode": "Broadcast mode",
+  "recVid": "Record a live clip",
+  "snap": "Take a selfie",
+  "album": "From album",
+  "camNote": "“Front camera” tries the live camera first; if this browser frame blocks it, your recorded clip loops instead, or a photo is used. The picture stays on your phone and is never broadcast.",
+  "openCam": "Turn on camera",
+  "camOn": "Camera on",
+  "trans": "Translate",
+  "follow": "+ Follow",
+  "explore": "Explore",
+  "daily": "Daily ranking #{r}",
+  "rank1": "You hit #1 on the ranking!",
+  "joined": "{w} joined",
+  "sent": "sent {g}",
+  "goods": "Get the look",
+  "linkPls": "2.3k want this",
+  "goodsOn": "Product card is live",
+  "replyTo": "Reply to {w}",
+  "replyPh": "Write your reply",
+  "replied": "{w} got your reply and is screaming!",
+  "tapReply": "Tap any comment to reply to that fan",
+  "qLeft": "{x} questions waiting for you",
+  "latestN": "Showing latest {x}",
+  "youReply": "{n} replied @{w}: {x}",
+  "comments": "Comments",
+  "nextUnlock": "{x} more fans to reach “{l}”",
+  "roadmap": "Growth roadmap & unlocks",
+  "tapRoad": "Tap to see what each level unlocks",
+  "lvUpT": "You’re now “{l}”!",
+  "unlocked": "Unlocked",
+  "needLv": "Unlocks at “{l}” ({x} fans)",
+  "reqLv": "Requires “{l}”",
+  "fsN": "Fansign with {n} fans",
+  "tour": "World tour live",
+  "gold": "Gold verified badge",
+  "cool": "Awesome",
+  "task": "Fan request: ",
+  "taskHow": "Fulfil it for a special reaction and bonus fans",
+  "taskDone": "Request fulfilled! Bonus fans",
+  "tk_name": "Say {n}’s name (tap “Say name” or say it)",
+  "tk_heart": "Give {n} a finger heart (tap “Finger heart”)",
+  "tk_cheer": "Cheer {n} on (say “fighting” / “good luck”)",
+  "tk_bday": "Wish {n} happy birthday",
+  "tk_korean": "Say something to {n} in Korean",
+  "tk_sign": "Write “To. {n}” on the signing pad",
+  "tk_talk": "Answer {n} (type or use the mic)",
+  "mic": "Microphone",
+  "listening": "Listening… sends when you stop",
+  "noMic": "Voice input isn’t available here, please type",
+  "micDenied": "Microphone blocked: allow it in Settings → Safari → Microphone",
+  "kpiT": "Idol KPIs",
+  "kpiHit": "🎉 KPI reached! New photocard unlocked in My → Binder",
+  "kpiDone": "Done",
+  "kpi_fans": "Fan service",
+  "kpi_live": "Companionship",
+  "kpi_stage": "Stage power",
+  "kpi_sign": "Fansign",
+  "kpiD_fans": "Answer 5 questions in the Q box",
+  "kpiD_live": "Finish 2 lives",
+  "kpiD_stage": "Reach 10,000 live viewers",
+  "kpiD_sign": "Sign at a fansign",
+  "unl_peach": "Peach blush filter",
+  "unl_cat": "Cat-ear headband frame",
+  "cd_r1": "Daily selfie card",
+  "cd_r2": "Film CCD card",
+  "cd_r3": "Peach mood card",
+  "cd_sr_sign": "Signed polaroid",
+  "cd_sr_peace": "Peace-sign polaroid",
+  "cd_sr_pj": "Good-night pajama card",
+  "cd_sr_subway": "Subway lightbox card",
+  "cd_ssr_rank": "No.1 ribbon holo card",
+  "cd_ssr_member": "Superstar member holo card",
+  "dropR": "R card dropped: {c}!",
+  "lk_r": "Random drop from Bubble posts or schedule",
+  "lk_sign": "Make one from 4-cut or a live snapshot",
+  "lk_member": "Superstar members only",
+  "tiltHint": "Tilt your phone or swipe across the card for the holo shine",
+  "polaCount": "You have signed {x} polaroids",
+  "shareCard": "Show it off in the forum",
+  "postCard": "Showing off my “{c}”!",
+  "posted": "Posted to the fan forum",
+  "polaLimit": "Signed polaroid quota used up; upgrade for more",
+  "polaT": "Signed polaroid",
+  "polaHint": "Sign your name or draw a heart with your finger",
+  "polaSave": "Done",
+  "polaDone": "Signed polaroid added to your binder (1 of 1)",
+  "retake": "Retake",
+  "lay_grid": "2×2 color frame",
+  "lay_strip": "Classic 1×4 strips",
+  "lay_pola": "Single polaroid",
+  "fr_white": "Basic white",
+  "fr_color": "Fan-color frame",
+  "fr_theme": "Limited: {x}",
+  "fl_clear": "Seoul clear",
+  "fl_ccd": "Retro CCD",
+  "needStar": "Star members and up",
+  "needSuper": "Superstar members only",
+  "c4lay": "Layout",
+  "c4fr": "Frame",
+  "c4fl": "Filter",
+  "c4ov": "Cross-dimension",
+  "ovOn": "Pose with a virtual fan (half heart)",
+  "wm": "One-Day Superstar FREE",
+  "saveT": "Your 4-cut is ready!",
+  "saveHint": "If it didn’t download, long-press the image to save it",
+  "post4c": "{n}’s new 4-cut frame is live, go take a matching one!",
+  "tierT": "Membership",
+  "tier_free": "Trainee (free)",
+  "tier_star": "Star member",
+  "tier_super": "Superstar member",
+  "tierP_free": "NT$0",
+  "tierP_star": "NT$150 / mo",
+  "tierP_super": "NT$390 / mo",
+  "tierB_free": "Basic white 4-cut (watermarked)|1 free signed polaroid",
+  "tierB_star": "All color & limited frames|No watermark|3 signed polaroids a week|3 themed e-cards a month",
+  "tierB_super": "Cross-dimension frame|Unlimited signed polaroids|Exclusive SSR holo card|Physical card set after 3 months",
+  "curPlan": "Current plan",
+  "switchSim": "Switch (simulation)",
+  "physical": "Physical card set: {x} / 3 months",
+  "simNote": "This is a simulation; switching plans doesn’t charge anything.",
+  "tierOk": "Switched to “{x}” (simulation)",
+  "claimed": "Claimed this month’s 3 e-cards",
+  "c4T": "Idol 4-Cut Studio",
+  "c4Go": "Start 4 shots",
+  "c4NoCam": "Camera unavailable here; pick 4 photos instead:",
+  "c4Entry": "Take an idol 4-cut",
+  "c4EntryD": "Limited theme: {x}",
+  "binderT": "Photocard binder",
+  "claimBtn": "Claim this month’s e-cards",
+  "mkPola": "Make a signed polaroid",
+  "saveBtn": "Save image",
+  "postBtn": "Post to fandom",
+  "rgPractice": "Practice room · Dance",
+  "rgStage": "Music show stage",
+  "rgReady": "Ready?",
+  "rgPD": "Your front camera is the practice mirror. Tap each lane as the note hits the line. More PERFECTs raise your dance skill.",
+  "rgSD": "Today’s song: “{s}”. Hold the Killing Part button mid-song, then compete with two rivals for No.1 (double fans).",
+  "rgSkill": "Dance skill: {x} (higher = easier timing, better No.1 odds)",
+  "rgHold": "Hold to pose!",
+  "rgUp": "Dance skill +{x} (now {y})",
+  "rgWin": "No.1 on the music show! Encore, double fans!",
+  "rgRank": "Rank {r} this time. Practice more and try again!",
+  "rgWinPost": "{n} won No.1 with “{s}”!",
+  "rgWinFeed": "<b>Music show</b>: “{s}” took No.1!",
+  "rgFans": "Fans +{x}",
+  "rgAgain": "Play again",
+  "rgBtnP": "Practice",
+  "rgBtnS": "Perform",
+  "stDance": "Dance skill",
+  "stWins": "No.1 wins",
+  "flipCam": "Switch camera",
+  "camBack": "Rear camera on",
+  "camFront": "Front camera on",
+  "promSaved": "💌 Fans saved this promise",
+  "wNow": "just now",
+  "wYday": "yesterday",
+  "wAgo": "the other day",
+  "mTired": "tired",
+  "mSick": "not feeling well",
+  "mSad": "feeling down",
+  "mMiss": "missing us",
+  "mHappy": "happy",
+  "mExcited": "excited",
+  "memBook": "What fans remember",
+  "memStreak": "Streak",
+  "memStreakV": "{k} days",
+  "memMood": "Recent mood",
+  "memFood": "Recently ate",
+  "memProm": "Promise",
+  "forget": "Forget",
+  "memNote": "Stored only on this device, never uploaded. Fans bring these up in lives, Bubble and fansigns.",
+  "evTag": "Today in showbiz",
+  "evDone": "Your choice",
+  "evTomorrow": "A new event tomorrow",
+  "newsFake": "Fictional news, game only",
+  "oldFan": "Old fan",
+  "again": "We meet again! This is my fansign #{k}, remember me?",
+  "moodQ": "Today's mood",
+  "vis_load": "👁 Loading on-device vision…",
+  "vis_on": "👁 On-device vision · nothing uploaded",
+  "vis_lite": "👁 Light & color only (gesture model failed)",
+  "visGot": "Detected: {x}",
+  "visSet": "Camera AI (smile, heart, wave, V)",
+  "visOnB": "On · runs only on this phone",
+  "visOffB": "Off",
+  "fVis": "<b>Live</b>: fans caught your {x}",
+  "ptSaw": "🔎 Fans spotted: {x}",
+  "ptScan": "🔎 Fans are looking at your photo…",
+  "ptHot": "#{n}Shares{x}#",
+  "goLive": "Go live",
+  "signT": "Video fansign",
+  "signD": "New album out: the lucky winners are lining up.",
+  "start": "Start",
+  "hotT": "Trending now",
+  "forum": "Fan forum",
+  "achT": "Achievements",
+  "lastSig": "Latest signed album",
+  "settings": "Settings",
+  "lang": "Language",
+  "reset": "Re-debut (reset progress)",
+  "privacy": "All fans, viewers and comments are simulated by the app or AI. Photos stay in your browser and are never broadcast.",
+  "nToday": "Today",
+  "nBubble": "Bubble",
+  "nLive": "LIVE",
+  "nFans": "Fandom",
+  "nMe": "Me",
+  "watching": "{x} watching",
+  "end": "End",
+  "sayLive": "Talk to your fans…",
+  "speak": "Say",
+  "heart": "Finger heart",
+  "stick": "Light stick",
+  "prompter": "Prompter",
+  "beat": "Play beat",
+  "signProg": "Fansign · fan {i} of {n}",
+  "remain": "Left",
+  "yourView": "You",
+  "signHere": "Sign here with your finger",
+  "clear": "Clear",
+  "callName": "Say name",
+  "pola": "Polaroid",
+  "next": "Next",
+  "replyFan": "Reply to this fan…",
+  "staff": "Staff: almost time, get ready to say bye~",
+  "mirror": "Next fan connecting soon<br>fix your smile!",
+  "fanNo": "{n} · #{i}",
+  "needPhoto": "Upload your best photo first, the fansites are waiting",
+  "needName": "Pick a stage name first",
+  "lvUp": "Level up! You are now: {l}",
+  "achU": "Achievement unlocked: {a}",
+  "photoAtt": "Photo attached, add a line and send",
+  "vidLoaded": "Clip loaded; it loops during your live",
+  "camBlocked": "Camera blocked: open this game from an https link in Safari (file previews and Claude block it). Using your photo or clip for now",
+  "screaming": "{w} is screaming and posting screenshots!",
+  "polaSaved": "Polaroid with {w} saved",
+  "copied": "Copied",
+  "copyFail": "Couldn’t copy, please copy by hand",
+  "pkWinT": "PK won! Your fans pushed you past your rival",
+  "done": "Done",
+  "goBtn": "Go",
+  "doneP": "Do it +{p}",
+  "fManager": "<b>Manager</b>: Congrats on your debut! Go live at 8 pm tonight, fans are waiting.",
+  "fHot": "<b>Trending</b>: {h} hit the charts!",
+  "fSch": "<b>Manager</b>: Great job on “{k}”, keep it up!",
+  "fBubble": "<b>Bubble</b>: your message is flying, {w} said “{t}”",
+  "fFlip": "<b>Q box</b>: you answered “{q}”, the forum exploded",
+  "fLive": "<b>Live ended</b>: peak {p} viewers, +{s} subscribers",
+  "fSign": "<b>Fansign</b>: met {n} fans, signed {s} albums",
+  "read": "Read",
+  "repl": "{x} fan replies · {a}",
+  "expand": "tap to expand",
+  "collapse": "collapse",
+  "incoming": "Replies pouring in…",
+  "qNote": "Most-liked questions come first. Pick one to answer.",
+  "qAsked": "{w} · {x} also asked",
+  "flip": "Answer",
+  "ansPh": "Write your answer",
+  "cancel": "Cancel",
+  "sendAns": "Send answer",
+  "postFlip": "{n} answered me!! I asked “{q}” and got “{a}”, framing this",
+  "dmStart": "We’re live! {f}, come on in!",
+  "w10k": "10,000 viewers online!",
+  "youAns": "You answered “{q}”",
+  "pkWin": "PK won! {f} are unstoppable",
+  "nowPlaying": "Now playing original beat “Starlight Beat”",
+  "gift": "{w} sent {g} ×{k}",
+  "qcHead": "Top question from {w} · {x} also asked",
+  "answer": "Answer",
+  "skip": "Skip",
+  "ansPh2": "Answer…",
+  "smileAns": "(answers with a smile)",
+  "tp": "<p><b>Open</b>: Hi everyone, it’s {n}! Let’s chat tonight</p><p><b>Topics</b>: songs I’m into, a small thing from today</p><p><b>If it goes quiet</b>: quiz time, I ask, you answer</p><p><b>Close</b>: Thanks for hanging out, see you tomorrow!</p>",
+  "opp": "Rival: {rival}",
+  "heatL": "Heat",
+  "liveNow": "LIVE",
+  "radioDef": "Late-night radio",
+  "report": "Live report",
+  "peak": "Peak viewers",
+  "cmts": "Comments",
+  "hrts": "Hearts",
+  "newSubs": "New subs",
+  "headline": "Superstar {n} surprises fans with a late-night live! “{q}” goes viral",
+  "witness": "{x} watched live · fictional news card",
+  "copyShare": "Copy share text",
+  "gotIt": "Collect",
+  "share": "I went live in “One-Day Superstar” with {x} viewers! #OneDaySuperstar",
+  "defQuote": "tonight was so fun",
+  "signEnd": "Fansign complete",
+  "signEndP": "You met {n} fans and signed <b>{s}</b> albums. Fansign reviews are already in the forum.",
+  "home": "Back home",
+  "meSub": "{co} · Fandom “{f}”{tags} · Day {d}",
+  "stLives": "Lives",
+  "stPeak": "Best peak",
+  "stSigns": "Signed albums",
+  "rTitle": "Re-debut?",
+  "rBody": "Your subscribers, achievements and history will be cleared.",
+  "rOk": "Yes, re-debut",
+  "excited": "(too excited to speak…)",
+  "polaSay": "A polaroid! It’s going above my bed!",
+  "youSent": "your photo",
+  "sigAlt": "your signature",
+  "fsAlt": "fansite edit",
+  "role_idolr": "Official",
+  "role_site": "Fansite",
+  "role_data": "Data team",
+  "role_mom": "Mom fan",
+  "role_intl": "Global fan",
+  "role_new": "New fan",
+  "role_flip": "Got answered",
+  "role_fsr": "Fansign review",
+  "packT": "Content packs",
+  "packCur": "In use: {x}",
+  "packDefault": "Built-in default",
+  "packStat": "{a} languages · {b} pools · {c} lines",
+  "packExport": "Export full pack",
+  "packExportLang": "Export this language only",
+  "packImport": "Import a pack (.json)",
+  "packReset": "Restore default lines",
+  "packResetQ": "Remove the imported pack and go back to the defaults? Your game progress is not affected.",
+  "packResetOk": "Default lines restored",
+  "packTpl": "Download a theme template",
+  "packHint": "Export, edit in any text editor, then import to test. See CONTENT_PACK_GUIDE.md in the project.",
+  "packOkT": "Imported",
+  "packOkB": "“{x}” applied: {a} line pools and {b} UI texts updated.",
+  "packWarnT": "Notes (won’t block import)",
+  "packErrT": "Import failed. Nothing was changed.",
+  "packErrHint": "Common causes: a missing or extra comma, unpaired quotes, or curly quotes instead of straight \" quotes.",
+  "packErrAt": "Line {l}, column {c}: {m}",
+  "packErrFile": "Couldn’t read this file",
+  "packErrSize": "File too large (over 2 MB)",
+  "packErrFmt": "Not a One-Day Superstar pack: \"format\" is missing or not yiri-star-pack / yiri-star-lang / yiri-star-shared",
+  "packSafe": "The last pack stopped the app from starting, so it was turned off and the defaults are back.",
+  "packMore": "{n} more not shown",
+  "j_comma": "missing comma, or a bracket isn’t closed",
+  "j_colon": "missing colon : after the field name",
+  "j_string": "string isn’t closed (missing \")",
+  "j_value": "a value is expected here: \"text\", a number, [ ] or { }",
+  "j_trail": "extra comma after the last item",
+  "j_end": "file ends too early, a bracket may be unpaired",
+  "j_extra": "extra content after the end of the file",
+  "j_quote": "curly or full-width quote found, use a straight \" instead",
+  "j_key": "field names must be wrapped in straight double quotes",
+  "j_ctrl": "a string can’t contain a raw line break, use \\n",
+  "v_type": "“{p}” should be {exp}, but it’s {got}",
+  "v_len": "“{p}” must have exactly {n} items (fixed slots); it has {m}, skipped",
+  "v_empty": "“{p}” is empty, skipped (default kept)",
+  "v_unknown": "“{p}” isn’t a known field, skipped",
+  "v_lang": "Unsupported language “{p}”: use zh-TW, en, ja, ko",
+  "v_regex": "“{p}” has an invalid match pattern: {m}",
+  "v_var": "“{p}” uses unknown variable {v}; it will show as-is",
+  "v_weight": "“{p}”: weight w must be a number ≥ 0, treated as 1",
+  "v_item": "items in “{p}” must be text or {\"t\":\"line\",\"w\":weight}",
+  "v_task": "“{p}”: task must be one of name, cheer, heart, talk, korean, bday, sign",
+  "v_event": "Daily event #{p} needs id, t, d and 1–4 choices",
+  "t_str": "text",
+  "t_arr": "a list [ ]",
+  "t_obj": "an object { }",
+  "t_num": "a number",
+  "t_bool": "true/false",
+  "var_last_food": "something tasty",
+  "var_last_photo_tag": "your photo",
+  "var_mood": "okay",
+  "dy_likes": "likes this LIVE",
+  "dy_follow": "Follow",
+  "dy_fanclub": "Fan club",
+  "dy_rank": "Popular",
+  "dy_join": "{w} joined",
+  "dy_hour": "Hourly rank #{r}",
+  "num10k": "",
+  "saveRestored": "Your save looked damaged, so it was restored from the automatic backup",
+  "saveSynced": "Another tab updated your progress, synced to the latest",
+  "pkCopy": "Copy all text",
+  "pkDl": "Download .json",
+  "pkCopied": "Copied. Paste it anywhere",
+  "pkPaste": "Paste JSON to import",
+  "pkClose": "Got it"
+ },
+ "lines": {
+  "profile": {
+   "cols": [
+    "Pearl blue",
+    "Cheer purple",
+    "Sakura pink",
+    "Rose gold",
+    "Neon lime",
+    "Sunset orange"
+   ],
+   "tags": [
+    "Main vocal",
+    "Main dancer",
+    "Visual",
+    "Variety",
+    "Songwriter",
+    "Rapper"
+   ],
+   "cos": [
+    [
+     "Big agency",
+     "More fans at start"
+    ],
+    [
+     "Mid agency",
+     "Balanced"
+    ],
+    [
+     "Small agency",
+     "Fastest growth"
+    ]
+   ],
+   "lv": [
+    "Trainee",
+    "Rookie",
+    "Rising star",
+    "A-lister",
+    "Superstar"
+   ],
+   "defFan": "Starlight",
+   "ach": [
+    "First Bubble post",
+    "First live",
+    "10,000 viewers live",
+    "First fansign",
+    "50K subscribers",
+    "300K subscribers"
+   ],
+   "sch": [
+    [
+     "Practice room",
+     "Two hours of dance practice"
+    ],
+    [
+     "Music show",
+     "Pre-recording a stage"
+    ],
+    [
+     "Bubble",
+     "Share your day with fans"
+    ],
+    [
+     "Live",
+     "Bedtime chat with fans"
+    ],
+    [
+     "Fansign",
+     "New album video fansign"
+    ],
+    [
+     "Variety show",
+     "Guest on a variety show"
+    ],
+    [
+     "Brand deal",
+     "Ad shoot for a brand"
+    ]
+   ]
+  },
+  "bubble": {
+   "tpl": [
+    [
+     "Morning",
+     "Good morning~ let’s do our best today!"
+    ],
+    [
+     "Lunch",
+     "Guess what I had for lunch?"
+    ],
+    [
+     "Practice",
+     "Just finished practice, tired but I miss you!"
+    ],
+    [
+     "Night",
+     "Heading to bed, rest well, good night~"
+    ]
+   ],
+   "moodc": [
+    [
+     "😴 Tired",
+     "So tired today…"
+    ],
+    [
+     "🤒 Sick",
+     "Feeling a bit sick, "
+    ],
+    [
+     "🥺 Down",
+     "Feeling a bit down today…"
+    ],
+    [
+     "🥰 Miss you",
+     "Miss you all!"
+    ],
+    [
+     "😆 Happy",
+     "So happy today!"
+    ],
+    [
+     "✨ Excited",
+     "So excited!"
+    ]
+   ],
+   "gen": [
+    "AAAAA {n}!!",
+    "{n} is here!!",
+    "{f} forever!",
+    "First!!",
+    "Screenshotted",
+    "Love you more every day",
+    "Finally!!",
+    "Too cute, I can’t",
+    "{n} the best",
+    "Notice me pls!!"
+   ],
+   "photo": [
+    "Gorgeous!!",
+    "Saving this",
+    "Where was this taken?",
+    "New wallpaper",
+    "This is a god shot"
+   ],
+   "kw": [
+    {
+     "match": "tired|practice|work|busy",
+     "lines": [
+      "Go rest!!",
+      "Don’t overwork yourself",
+      "So proud of you"
+     ]
+    },
+    {
+     "match": "eat|food|lunch|dinner|coffee",
+     "lines": [
+      "What did you eat?",
+      "Looks so yummy",
+      "Eat well!!"
+     ]
+    },
+    {
+     "match": "sleep|night",
+     "lines": [
+      "Good night!!",
+      "Sweet dreams",
+      "Sleep early ok?"
+     ]
+    },
+    {
+     "match": "love|miss",
+     "lines": [
+      "We love you too!!",
+      "Missed you so much",
+      "My heart can’t take it"
+     ]
+    },
+    {
+     "match": "song|sing|music",
+     "lines": [
+      "When’s the new song??",
+      "Sing a bit pls!",
+      "Your voice is everything"
+     ]
+    }
+   ],
+   "core": {
+    "site": [
+     "You did so well today, {n}! I edited this one, HD version going up on my site soon!"
+    ],
+    "data": [
+     "Did you all see?! {n} updated Bubble! Let’s push the read count, goal: top 5 trending!"
+    ],
+    "mom": [
+     "Sweetie, are you eating properly? It’s getting cold, dress warm. Always on your side."
+    ],
+    "new": [
+     "I only just became a fan and I’m falling harder every day. I’ll check in daily!"
+    ],
+    "intl": [
+     "언니 오늘도 수고했어요!! I love you from Korea ♡",
+     "{n} fighting!! 한국에서 응원해요 ♡",
+     "Saranghae {n}!! 오늘도 최고였어요"
+    ]
+   },
+   "qs": [
+    "What did you eat today?",
+    "What songs are you into?",
+    "Cats or dogs?",
+    "When’s the next live?",
+    "Finger heart please?",
+    "Is practice tiring?",
+    "Favorite color?",
+    "Dream travel spot?",
+    "When’s the new song out?",
+    "Summer or winter?",
+    "What do you do before bed?",
+    "Most unforgettable moment since debut?"
+   ]
+  },
+  "live": {
+   "skins": [
+    [
+     "Idol live",
+     "Global fans, light sticks, translate"
+    ],
+    [
+     "Short-video live · global",
+     "Follow, level badges, gift combos, PK"
+    ],
+    [
+     "Short-video live · China",
+     "Hourly ranking, fan club"
+    ],
+    [
+     "Story live",
+     "Gradient LIVE, avatar comments, hearts"
+    ],
+    [
+     "Lifestyle live",
+     "Red follow, product card, “link pls”"
+    ],
+    [
+     "Concert stage",
+     "Light-stick ocean, chants, encore"
+    ]
+   ],
+   "modes": [
+    "Front camera",
+    "Recorded clip",
+    "Photo",
+    "Avatar",
+    "Late-night radio"
+   ],
+   "live": [
+    "I’m here!!",
+    "{n} looks amazing",
+    "We’re live omg",
+    "My first live, so nervous",
+    "{f} checking in!",
+    "Such clear quality",
+    "That smile!!",
+    "Outfit is perfect",
+    "Screenshotting",
+    "Your voice is so soft",
+    "Look here!!",
+    "Don’t end the live!"
+   ],
+   "skx": {
+    "idol": [
+     "look here baby!!",
+     "membership worth every cent",
+     "today’s makeup suits you so well",
+     "{n} you worked hard today",
+     "your voice is so soft",
+     "finger heart pls!",
+     "{f} always got your back",
+     "I want to meet you at a fansign",
+     "my screenshot folder is full",
+     "healed again today"
+    ],
+    "tt": [
+     "omg hiii",
+     "sending roses!!",
+     "followed!!",
+     "PK let’s gooo",
+     "top viewer here",
+     "ate and left no crumbs",
+     "tap tap tap",
+     "hi from LA",
+     "duet this pls",
+     "the algorithm blessed me today"
+    ],
+    "dy": [
+     "fam we’re here!",
+     "streamer so pretty",
+     "666666",
+     "followed!",
+     "liking liking",
+     "where are you from?",
+     "hourly chart let’s go!",
+     "joined the fan club",
+     "this is too good"
+    ],
+    "ig": [
+     "hiii",
+     "obsessed",
+     "queen",
+     "love this",
+     "omg ur live!!",
+     "hi from Seoul",
+     "so pretty",
+     "have fun!!",
+     "saving this live in my heart",
+     "notification squad here"
+    ],
+    "xhs": [
+     "sis you’re gorgeous",
+     "link pls!",
+     "babe what shade is that",
+     "followed",
+     "so aesthetic",
+     "bookmarked",
+     "the vibe is unreal",
+     "where can I buy this"
+    ],
+    "concert": [
+     "ENCORE! ENCORE!",
+     "{n}! {n}! {n}!",
+     "the whole stadium is singing",
+     "the lightstick ocean is gorgeous",
+     "I’m in the front row!!",
+     "{f} the loudest",
+     "crying through the whole song",
+     "tonight was worth it",
+     "Encore!!",
+     "앵콜!!"
+    ]
+   },
+   "react": [
+    "Hahaha",
+    "So cute",
+    "Really?!",
+    "Crying",
+    "Well said",
+    "Me too!",
+    "{n} is so genuine"
+   ],
+   "reactQ": [
+    "You answered!!",
+    "Screenshotting"
+   ],
+   "hearts": [
+    "Finger heart!!",
+    "Heart stopped",
+    "I’m gone",
+    "Heart back!!"
+   ],
+   "sticks": [
+    "Light sticks up!",
+    "Ocean of lights!!",
+    "Our color is so pretty"
+   ],
+   "songs": [
+    "She’s singing!!",
+    "Angelic voice",
+    "Encore!",
+    "So catchy"
+   ],
+   "gifts": [
+    "Star rocket",
+    "Light stick",
+    "Heart balloon",
+    "Crown",
+    "Supercar"
+   ],
+   "dataLive": "Tonight’s live peaked at {p} viewers with {c} comments! Keep streaming tomorrow!",
+   "dyGifts": [
+    "Heart",
+    "Rose",
+    "Carnival",
+    "Sports car",
+    "Vote"
+   ]
+  },
+  "fansign": {
+   "open": [
+    "Oh my god it actually connected!!",
+    "It’s really you!! My hands are shaking",
+    "H-hi… I’m so nervous",
+    "I finally won! I bought 30 albums!"
+   ],
+   "req": [
+    {
+     "t": "Can you say my name?",
+     "task": "name"
+    },
+    {
+     "t": "I have an exam tomorrow, can you cheer me on?",
+     "task": "cheer"
+    },
+    {
+     "t": "Finger heart for me?",
+     "task": "heart"
+    },
+    {
+     "t": "Did you eat today?",
+     "task": "talk"
+    },
+    {
+     "t": "Will you come to my city next time?",
+     "task": "talk"
+    },
+    {
+     "t": "Can you say something in Korean?",
+     "task": "korean"
+    },
+    {
+     "t": "It’s my birthday! Can you wish me happy birthday?",
+     "task": "bday"
+    },
+    {
+     "t": "Can you write “To. {me}” on my album?",
+     "task": "sign"
+    }
+   ],
+   "mid": [
+    "You’re even prettier than on live…",
+    "I’ll always support you!",
+    "This is my first fansign ever"
+   ],
+   "reH": [
+    "A finger heart!! I’m gone",
+    "Heart stopped…",
+    "Setting this as my wallpaper"
+   ],
+   "reC": [
+    "You said my name!! Replaying this 100 times",
+    "My name never sounded so good"
+   ],
+   "reS": [
+    "I’ll remember this forever",
+    "So kind…",
+    "I’ll do my best!",
+    "How are you this sweet"
+   ],
+   "panic": [
+    "Wait wait! I’m not done! Love you!!",
+    "Time flies! See you next time!!",
+    "Nooo it’s ending! Eat well ok?!"
+   ],
+   "banner": [
+    "Love you forever",
+    "Look here!",
+    "My bias",
+    "Always with you",
+    "Biggest fan"
+   ],
+   "okR": {
+    "name": [
+     "You said my name!! Replaying it forever",
+     "My name sounds so good from you…"
+    ],
+    "heart": [
+     "A finger heart!! My heart stopped",
+     "Saving this moment forever"
+    ],
+    "cheer": [
+     "With your cheer I’ll ace it!!",
+     "Thank you, I’ll do my best!"
+    ],
+    "bday": [
+     "Best birthday gift ever!!",
+     "I’ll remember this birthday forever"
+    ],
+    "korean": [
+     "Your Korean is perfect!!",
+     "I melted"
+    ],
+    "sign": [
+     "My To-sign!! Framing it",
+     "It’s beautiful, I’ll treasure it"
+    ],
+    "talk": [
+     "You really answered me",
+     "You’re so kind…"
+    ]
+   }
+  },
+  "forum": {
+   "fsr": [
+    "She looked me in the eyes and I melted",
+    "Got my To-sign! Framing it",
+    "Too short, I’m entering again!",
+    "I yelled I love you for ten seconds and she laughed"
+   ],
+   "siteCap": [
+    "Debut content god shot, handle with care",
+    "Couldn’t resist editing this one",
+    "New lock screen, no question"
+   ],
+   "siteDebut": "Debut showcase god shot, up on the site tonight!",
+   "siteBubble": "HD edit of {n}’s new Bubble photo, handle with care",
+   "siteBase": "{n} debut photo god shot",
+   "momBase": "Does anyone know if {n} is sleeping enough lately? So worried",
+   "hot": {
+    "debut": "#Rookie{n}Debut",
+    "bubble": "#{n}BubbleUpdate",
+    "flip": "#{n}Answers",
+    "live": "#{n}LiveMoment",
+    "sign": "#{n}Fansign"
+   },
+   "hotGen": [
+    "#WinterAnime",
+    "#WeekendPlans",
+    "#OOTD",
+    "#NewMusicFriday",
+    "#ConcertTickets",
+    "#YearEndAwards",
+    "#BubbleTea",
+    "#DramaRatings"
+   ],
+   "fcm": [
+    "Thank you for this!",
+    "Saved!!",
+    "God tier pic",
+    "Fansite queen",
+    "Reposting",
+    "Need the HD",
+    "Stunning",
+    "Crying"
+   ],
+   "likes": "{a} likes · {b} comments",
+   "c4cm": [
+    "Took the same one! Proof here",
+    "We matched!!",
+    "This frame is too cute",
+    "Already did it 3 times",
+    "My proof shot~"
+   ]
+  },
+  "memory": {
+   "rc": {
+    "mood_tired": [
+     "You said you were {mood} {when} — did you eat properly today?",
+     "You were {mood} {when}… please sleep early tonight"
+    ],
+    "mood_sick": [
+     "You said you were {mood} {when} — feeling better? Did you take your medicine?",
+     "Heard you were {mood} {when}, drink warm water and rest!"
+    ],
+    "mood_sad": [
+     "You were {mood} {when}… are you a little happier today?",
+     "You were {mood} {when}. We’re always here, don’t carry it alone"
+    ],
+    "mood_happy": [
+     "You were so {mood} {when}, it made my whole day",
+     "You said you were {mood} {when} — what happened? Tell us!"
+    ],
+    "mood_any": [
+     "You said you were {mood} {when} — same here!!",
+     "Since you were {mood} {when}, I rushed in the second you went live"
+    ],
+    "food": [
+     "You had {food} {when}, so I went and got the same!",
+     "{food} again today? Maybe try something new",
+     "The {food} place says lots of people are ordering it — is that because of you?"
+    ],
+    "qa": [
+     "You answered “{a}” {when} — me too!!",
+     "I screenshotted your answer “{a}” to “{q}”",
+     "I’ve memorized your answer “{a}”, quiz me"
+    ],
+    "prom": [
+     "You promised “{p}” — we all remember!",
+     "“{p}”… no pressure, but we’re waiting",
+     "I wrote “{p}” in my diary"
+    ],
+    "promDone": [
+     "You kept your word! “{p}” really happened",
+     "You remembered “{p}”! That’s our idol"
+    ],
+    "streak": [
+     "Day {k} in a row seeing you, checking in!",
+     "{k} days straight and we haven’t missed one"
+    ],
+    "live": [
+     "{p} viewers {when} — let’s break the record today!",
+     "I rewatched the live from {when} twice"
+    ],
+    "win": [
+     "{w} wins already, we want more!",
+     "{w}-time #1! My eyes were right"
+    ],
+    "mood_miss": [
+     "You said you were {mood} {when}… we missed you even more!!",
+     "You were {mood} {when}, so I rushed in the second you went live"
+    ],
+    "mood_excited": [
+     "You were so {mood} {when} — is there news coming?",
+     "You said you were {mood} {when}… a new song??"
+    ]
+   }
+  },
+  "daily": {
+   "events": [
+    {
+     "id": "airport",
+     "t": "Airport fashion",
+     "d": "Dawn at the airport — the fansites’ long lenses are already locked on, and today’s outfit is in full view!",
+     "choices": [
+      {
+       "label": "Wave at the cameras",
+       "headline": "{n} waves at dawn airport, fansite shot hits 10K shares in 10 min",
+       "outcome": "You waved and the fansite screamed — the shot passed 10K shares in ten minutes.",
+       "post": {
+        "text": "{n} WAVED AT ME at the airport!! HQ shots up on the site"
+       },
+       "hot": "#{n}AirportWave#"
+      },
+      {
+       "label": "Mask on, walk fast",
+       "headline": "{n} spotted fully covered at airport, secret schedule sparks guesses",
+       "outcome": "Keeping it low-key made you even more mysterious — fans are guessing where you’re shooting.",
+       "post": {
+        "text": "{n}’s schedule is private, please don’t follow to the airport. Distance is love"
+       },
+       "hot": "#{n}SecretSchedule#"
+      },
+      {
+       "label": "Stop to sign for fans",
+       "headline": "{n} stops to sign at airport, manager checks watch, fans in tears",
+       "outcome": "You signed for three fans while your manager checked his watch — they all cried.",
+       "post": {
+        "text": "{n} signed for me at the airport, I’m still shaking"
+       },
+       "hot": "#{n}SweetToFans#"
+      }
+     ]
+    },
+    {
+     "id": "rumor",
+     "t": "A trending misunderstanding",
+     "d": "Someone snapped you at a late-night meal with a mystery person — “#{n}LateNightDate#” is trending… it was actually your manager.",
+     "choices": [
+      {
+       "label": "Clear it up with a funny Bubble",
+       "headline": "{n}: “That’s my manager, and she says she’s honored”",
+       "outcome": "You posted a silly selfie with your manager and the trend turned into a comedy show.",
+       "post": {
+        "text": "Thank you manager unnie, and fewer midnight snacks okay haha"
+       },
+       "hot": "#{n}ManagerUnnie#"
+      },
+      {
+       "label": "Stay quiet, let the agency handle it",
+       "headline": "{n}’s agency: it was a work dinner",
+       "outcome": "The agency released a short statement. It cooled down, but felt a bit cold.",
+       "post": {
+        "text": "Agency has clarified, don’t get swept up, focus on streaming"
+       },
+       "hot": "#{n}AgencyStatement#"
+      },
+      {
+       "label": "Explain on tonight’s live",
+       "headline": "{n} announces a live tonight, fans: we believe you",
+       "outcome": "You announced a live to explain and fans flooded in with “we believe you”. Remember to go live!",
+       "post": {
+        "text": "Live tonight for sure, {n} wants to tell us in person"
+       },
+       "hot": "#{n}LiveTonight#",
+       "promise": "Explain in person on tonight’s live"
+      }
+     ]
+    },
+    {
+     "id": "lightbox",
+     "t": "Subway birthday ad",
+     "d": "Fans bought a birthday ad for you at a subway station, and photos are all over the group chats.",
+     "choices": [
+      {
+       "label": "Visit it in person",
+       "headline": "{n} surprises fans at the subway ad, passersby scream",
+       "outcome": "You snuck to the ad in a cap and threw a V — fans recognized you and screamed.",
+       "post": {
+        "text": "{n} CAME TO THE AD!!! and I missed it I’m crying"
+       },
+       "hot": "#{n}AdVisit#"
+      },
+      {
+       "label": "Thank everyone on Bubble",
+       "headline": "{n} on the ad: I read every single word",
+       "outcome": "You said you read every message on the ad — the group chats are in tears.",
+       "post": {
+        "text": "{n} read every word on the ad! Same again next year"
+       },
+       "hot": "#{n}BirthdayAd#"
+      },
+      {
+       "label": "Write a handwritten letter",
+       "headline": "{n} replies with a handwritten letter, handwriting revealed",
+       "outcome": "You wrote a letter to the fan club — everyone says your handwriting is adorable.",
+       "post": {
+        "text": "Cried at the letter, your handwriting is as gentle as you are"
+       },
+       "hot": "#{n}HandwrittenLetter#"
+      }
+     ]
+    },
+    {
+     "id": "meme",
+     "t": "Variety clip becomes a meme",
+     "d": "The clip of you jumping in fright on a variety show is being remixed as a meme everywhere.",
+     "choices": [
+      {
+       "label": "Repost it yourself",
+       "headline": "{n} reposts own meme: “is this me?”",
+       "outcome": "You reposted with “is this me?” — the self-roast won over tons of new fans.",
+       "post": {
+        "text": "{n} reposted their own meme lol, this is how I became a fan"
+       },
+       "hot": "#{n}Meme#"
+      },
+      {
+       "label": "Start a copy challenge",
+       "headline": "{n} launches jump challenge, fans join en masse",
+       "outcome": "You launched a challenge and fans uploaded hundreds of jumping clips.",
+       "post": {
+        "text": "Challenge videos passed 100! Remember the hashtag"
+       },
+       "hot": "#{n}JumpChallenge#"
+      },
+      {
+       "label": "Pretend not to see it",
+       "headline": "{n} “didn’t see” the meme — fans: we saw your like",
+       "outcome": "You pretended not to see it, then got caught liking it — trending again.",
+       "post": {
+        "text": "Someone said they didn’t see it, but who pressed like?"
+       },
+       "hot": "#{n}SecretLike#"
+      }
+     ]
+    },
+    {
+     "id": "practice",
+     "t": "Practice video drops",
+     "d": "The official account uploaded a clip of you dripping sweat in the practice room.",
+     "choices": [
+      {
+       "label": "Film an even better take",
+       "headline": "{n} upgrades practice video, dance skills confirmed",
+       "outcome": "You filmed an even sharper version — fans say the skills can’t be hidden. Keep training in the practice room!",
+       "post": {
+        "text": "Practice video passed 500K views, main-dancer skills confirmed"
+       },
+       "hot": "#{n}PracticeRoom#"
+      },
+      {
+       "label": "Share some practice thoughts",
+       "headline": "{n} reveals: an extra hour of practice every day",
+       "outcome": "You shared that you practice an extra hour daily — fans feel motivated.",
+       "post": {
+        "text": "Practicing so late, please eat a healthy snack"
+       },
+       "hot": "#{n}HardWorker#"
+      },
+      {
+       "label": "Post a sweaty selfie",
+       "headline": "{n}’s sweaty selfie blows up the forum",
+       "outcome": "One sweaty selfie set the forum on fire; fansites edited all night.",
+       "post": {
+        "text": "Sweaty selfie HQ edit done, handle with care"
+       },
+       "hot": "#{n}SweatySelfie#"
+      }
+     ]
+    },
+    {
+     "id": "hater",
+     "t": "A nasty forum post",
+     "d": "Someone posted that your live vocals are shaky, and it’s rising to the top.",
+     "choices": [
+      {
+       "label": "Promise to work harder",
+       "headline": "{n} responds: I’ll prove it on the next stage",
+       "outcome": "You said you’ll prove it on the next stage — fans replied “we’ll wait for you”.",
+       "post": {
+        "text": "This is why I love {n}. So classy"
+       },
+       "hot": "#{n}LetSkillsTalk#",
+       "promise": "Prove myself on the next stage"
+      },
+      {
+       "label": "Ignore it, go practice",
+       "headline": "{n} silent, practice room lights on till dawn",
+       "outcome": "You didn’t reply — you were just photographed with the practice room lights on till dawn.",
+       "post": {
+        "text": "No need to reply, skills will speak"
+       },
+       "hot": "#{n}PracticeTillDawn#"
+      },
+      {
+       "label": "Laugh it off",
+       "headline": "{n}: I’ll practice my high notes till you can hear them",
+       "outcome": "Your witty reply turned the hate post into everyone’s favorite joke.",
+       "post": {
+        "text": "{n}’s reply had me wheezing"
+       },
+       "hot": "#{n}WittyReply#"
+      }
+     ]
+    },
+    {
+     "id": "brand",
+     "t": "Drink endorsement offer",
+     "d": "A new drink brand wants you as their ambassador. Your manager asks what you think.",
+     "choices": [
+      {
+       "label": "Take the deal",
+       "headline": "{n} lands drink deal, fans start stocking up",
+       "outcome": "You signed on and fans vowed to clear out every convenience store.",
+       "post": {
+        "text": "Sold out at three stores already, shop responsibly everyone"
+       },
+       "hot": "#{n}Endorsement#"
+      },
+      {
+       "label": "Ask fans first",
+       "headline": "{n} polls fans, 100K votes",
+       "outcome": "Your Bubble poll got 100K votes — everyone says “take it!”",
+       "post": {
+        "text": "Whatever you do, we support you"
+       },
+       "hot": "#{n}FanVote#"
+      },
+      {
+       "label": "Decline, focus on music",
+       "headline": "{n} declines deal: wants to focus on music",
+       "outcome": "You said you want to focus on music — fans are even more hyped for the new song.",
+       "post": {
+        "text": "{n} focusing on music is so cool, when’s the new song!"
+       },
+       "hot": "#{n}FocusOnMusic#",
+       "promise": "Focus on making a great new song"
+      }
+     ]
+    },
+    {
+     "id": "rival",
+     "t": "A same-year idol mentions you",
+     "d": "Your debut-year peer {rival} said on a live: “Honestly, I envy {n}.”",
+     "choices": [
+      {
+       "label": "Reply and plan a joint live",
+       "headline": "{n} & {rival} friendship, joint live promised",
+       "outcome": "You said you admire {rival} too — both fandoms are moved.",
+       "post": {
+        "text": "Same-year friendship made me cry, both fandoms in peace"
+       },
+       "hot": "#{n}XiaYu#",
+       "promise": "Do a joint live with {rival}"
+      },
+      {
+       "label": "Post a trainee-days photo",
+       "headline": "{n} shares trainee-days photo, baby faces revealed",
+       "outcome": "A throwback trainee photo sent everyone down memory lane.",
+       "post": {
+        "text": "Trainee days were so cute, I need to edit this"
+       },
+       "hot": "#{n}TraineeDays#"
+      },
+      {
+       "label": "Send a coffee truck",
+       "headline": "{n} sends coffee truck to {rival}’s set",
+       "outcome": "You sent a coffee truck to {rival}’s shoot — the industry praises your kindness.",
+       "post": {
+        "text": "Our baby is just this warm"
+       },
+       "hot": "#{n}CoffeeTruck#"
+      }
+     ]
+    },
+    {
+     "id": "rain",
+     "t": "Waiting in the rain",
+     "d": "It started pouring after recording, and a group of fans is still outside under umbrellas.",
+     "choices": [
+      {
+       "label": "Send raincoats and hot cocoa",
+       "headline": "{n} sends hot cocoa on a rainy day, fans: warm hands, warmer hearts",
+       "outcome": "Staff handed out raincoats and hot cocoa — fans say their hearts are warm.",
+       "post": {
+        "text": "I can’t bring myself to drink the cocoa {n} sent"
+       },
+       "hot": "#{n}HotCocoa#"
+      },
+      {
+       "label": "Go out and say hi",
+       "headline": "{n} waves in the rain: go home safe",
+       "outcome": "You stepped into the rain to wave and told everyone to go home, your manager holding an umbrella behind you.",
+       "post": {
+        "text": "{n} in the rain — best photo of the year"
+       },
+       "hot": "#{n}RainWave#"
+      },
+      {
+       "label": "Bubble everyone to get home safe",
+       "headline": "{n} on Bubble: text me when you’re home",
+       "outcome": "You asked everyone to report when they got home, and fans checked in one by one.",
+       "post": {
+        "text": "Home safe! Rest early too"
+       },
+       "hot": "#{n}HomeSafe#"
+      }
+     ]
+    },
+    {
+     "id": "letter",
+     "t": "A long fan letter",
+     "d": "A fan wrote that your songs helped them through their darkest time.",
+     "choices": [
+      {
+       "label": "Write back by hand",
+       "headline": "{n} writes back: thank you for lighting me up too",
+       "outcome": "You wrote back by hand; the fan posted it and the forum cried.",
+       "post": {
+        "text": "So {n} really reads our letters"
+       },
+       "hot": "#{n}ReplyLetter#"
+      },
+      {
+       "label": "Read it on live",
+       "headline": "{n} reads fan letter on live, chat falls silent",
+       "outcome": "You promised to read the letter on your next live. Remember to deliver!",
+       "post": {
+        "text": "Next live will include a fan letter! Be on time"
+       },
+       "hot": "#{n}ReadingLetter#",
+       "promise": "Read the fan’s letter on the next live"
+      },
+      {
+       "label": "Send back a signed polaroid",
+       "headline": "{n} sends signed polaroid, fan: a lifelong treasure",
+       "outcome": "You sent back a signed polaroid; they called it a lifelong treasure.",
+       "post": {
+        "text": "So thoughtful, I want one too"
+       },
+       "hot": "#{n}PolaroidGift#"
+      }
+     ]
+    },
+    {
+     "id": "outfit",
+     "t": "Stage outfit gets roasted",
+     "d": "Fans are joking “does the stylist hate you?” about this comeback outfit.",
+     "choices": [
+      {
+       "label": "Switch it up next time",
+       "headline": "{n} gets new stage outfit, fans: finally!",
+       "outcome": "Next stage, a new look — fans yelled “the stylist finally got it!”",
+       "post": {
+        "text": "New look HQ edits done, let’s forget the last outfit"
+       },
+       "hot": "#{n}NewLook#"
+      },
+      {
+       "label": "Stand by it and explain",
+       "headline": "{n} explains outfit: it’s part of the concept",
+       "outcome": "You explained the concept and fans started appreciating the outfit.",
+       "post": {
+        "text": "Oh, it has a concept! Discuss kindly please"
+       },
+       "hot": "#{n}OutfitConcept#"
+      },
+      {
+       "label": "Let fans vote on the next one",
+       "headline": "{n} lets fans vote on stage outfit, 100K votes",
+       "outcome": "Your outfit vote hit 100K in seconds.",
+       "post": {
+        "text": "I voted #3! It has to be #3"
+       },
+       "hot": "#{n}OutfitVote#",
+       "promise": "Wear the outfit fans voted for"
+      }
+     ]
+    },
+    {
+     "id": "birthday",
+     "t": "A fan’s birthday party",
+     "d": "The fan club is throwing a small birthday party for a fan who’s in hospital.",
+     "choices": [
+      {
+       "label": "Record a birthday video",
+       "headline": "{n} records video for fan in hospital: get well soon",
+       "outcome": "You recorded a birthday message — fans say it’s the best gift.",
+       "post": {
+        "text": "Such a kind soul, that fan will get better for sure"
+       },
+       "hot": "#{n}WarmWishes#"
+      },
+      {
+       "label": "Send a signed album",
+       "headline": "{n} sends signed album to the hospital",
+       "outcome": "You sent a signed album with a note: “Come see my stage when you’re out.”",
+       "post": {
+        "text": "“Come see my stage when you’re out” — I cried"
+       },
+       "hot": "#{n}SignedAlbum#",
+       "promise": "Have that fan come see a stage after leaving hospital"
+      },
+      {
+       "label": "Promise to meet after discharge",
+       "headline": "{n} promises to meet fan after discharge",
+       "outcome": "You promised to meet at a fansign after they’re discharged; fans are sending good vibes.",
+       "post": {
+        "text": "Everyone send good vibes! See you at the fansign"
+       },
+       "hot": "#{n}SeeYouAtFansign#",
+       "promise": "Meet that fan at a fansign"
+      }
+     ]
+    }
+   ],
+   "rivals": [
+    "Xia Yu",
+    "Rina"
+   ]
+  },
+  "photoAI": {
+   "pp": {
+    "cat": [
+     "A KITTY!!! I’m on my knees",
+     "The cat is as cute as you",
+     "What’s the cat’s name?",
+     "A cat-person idol, I love it",
+     "More cat pics please"
+    ],
+    "dog": [
+     "The puppy is so cute!!",
+     "A doggo! Is the tail wagging?",
+     "What’s the dog’s name?",
+     "You and your dog look so sweet",
+     "The dog looks like you lol"
+    ],
+    "pet": [
+     "So cute!",
+     "New family member?",
+     "Such a healing photo",
+     "It clearly loves you"
+    ],
+    "coffee": [
+     "Coffee again today? Don’t drink too much",
+     "Where’s it from? I want one",
+     "Buying the same drink",
+     "Caffeine-powered idol, so relatable",
+     "Holding a drink is such a vibe"
+    ],
+    "dessert": [
+     "That looks so good!!",
+     "Dessert as sweet as you",
+     "Which shop? Tell us!",
+     "Remember to work out after lol",
+     "I want a bite too"
+    ],
+    "food": [
+     "Looks delicious! Glad you’re eating well",
+     "Which restaurant? Pilgrimage time",
+     "Now I’m hungry",
+     "Eating so well, jealous",
+     "Eat more!"
+    ],
+    "beach": [
+     "The beach!! Take me with you",
+     "The sea is so blue, suits you",
+     "Where did you go?",
+     "The sea breeze must feel nice",
+     "Wallpaper material"
+    ],
+    "nature": [
+     "Beautiful view, where is this?",
+     "Glad you’re getting some rest outside",
+     "The air looks so fresh",
+     "Such a healing view"
+    ],
+    "flower": [
+     "Pretty flowers! But you’re prettier",
+     "Who gave you the flowers?",
+     "You and the flowers are both lovely",
+     "Spring vibes~"
+    ],
+    "toy": [
+     "That figure is so cute!",
+     "New collection item?",
+     "I have the same one!",
+     "Link please",
+     "Your collection taste is great"
+    ],
+    "travel": [
+     "Where are you headed? Safe travels",
+     "Leaving already? Stay safe",
+     "Have a great trip! Take lots of pics",
+     "So jealous you get to travel"
+    ],
+    "study": [
+     "Studying? So diligent",
+     "What are you reading? Recommend it",
+     "You look best when focused",
+     "I’ll work hard too"
+    ],
+    "music": [
+     "Practicing? Can’t wait",
+     "Is it a new song??",
+     "That instrument is so cool!",
+     "Thanks for practicing hard, can’t wait for the stage"
+    ],
+    "city": [
+     "Gorgeous night view!",
+     "Which city is this?",
+     "The street vibe is amazing",
+     "This looks like a movie"
+    ],
+    "fashion": [
+     "Love today’s outfit!",
+     "What brand is that? Link please",
+     "Fashion icon",
+     "Buying the same one"
+    ],
+    "selfie": [
+     "SELFIE!!! visual king/queen",
+     "Your makeup today is so pretty",
+     "Setting this as my wallpaper",
+     "Every selfie is a god shot",
+     "I’m dizzy"
+    ]
+   },
+   "ptn": {
+    "cat": "a cat",
+    "dog": "a dog",
+    "pet": "a pet",
+    "coffee": "a drink",
+    "dessert": "dessert",
+    "food": "food",
+    "beach": "the beach",
+    "nature": "scenery",
+    "flower": "flowers",
+    "toy": "a figure",
+    "travel": "travel",
+    "study": "books",
+    "music": "instruments",
+    "city": "the city",
+    "fashion": "an outfit",
+    "selfie": "a selfie"
+   }
+  },
+  "vision": {
+   "vis": {
+    "smile": [
+     "That smile!! I’m done",
+     "I could watch this smile all day",
+     "My heart stopped when you smiled",
+     "Screenshotted! Illegal smile",
+     "Smile killer is online"
+    ],
+    "v": [
+     "V sign so cute!!",
+     "✌️ back at you",
+     "✌️✌️✌️",
+     "Making this V my profile pic",
+     "Your hands are so pretty"
+    ],
+    "heart": [
+     "A finger heart!!! I’m fainting",
+     "Caught it caught it 💗",
+     "Shot right in the heart",
+     "🫶 heart back to you",
+     "That heart was for me right"
+    ],
+    "bigheart": [
+     "A BIG heart!!! everyone screaming",
+     "Two-hand heart is illegal",
+     "💗💗💗 caught your big heart",
+     "Heart received! We love you too"
+    ],
+    "wave": [
+     "Are you waving at us!! hiii",
+     "Waving back 👋",
+     "Hi hi hi I see you!",
+     "The wave is so cute",
+     "Waving from far away~"
+    ],
+    "thumb": [
+     "Got a thumbs up!",
+     "👍 right back",
+     "Teacher approves!",
+     "Being praised makes me so happy"
+    ],
+    "love": [
+     "Is that an I-love-you sign!!",
+     "🤟 received",
+     "Love you too 🤟"
+    ],
+    "wow": [
+     "Your mouth is wide open lol",
+     "Your surprised face is so cute",
+     "What happened??"
+    ],
+    "wink": [
+     "A WINK!! help",
+     "That wink killed me",
+     "One-eye charm attack success"
+    ],
+    "away": [
+     "Where did you go??",
+     "Empty screen~",
+     "We’ll wait for you",
+     "Getting some water?"
+    ],
+    "back": [
+     "You’re back!!",
+     "Welcome back~",
+     "Finally! Missed you"
+    ],
+    "dark": [
+     "It’s a bit dark~ turn on a light",
+     "A little brighter and it’d be perfect",
+     "So dark! Ghost story time?"
+    ],
+    "bright": [
+     "The lighting is so good today, your skin is glowing",
+     "Lighting looks like a photoshoot",
+     "So bright, like an angel"
+    ],
+    "color": [
+     "The {c} tones suit you today",
+     "Love the {c} background",
+     "The {c} vibe is perfect",
+     "Everything’s {c} and so aesthetic"
+    ],
+    "cn": {
+     "red": "red",
+     "warm": "warm yellow",
+     "green": "green",
+     "blue": "blue",
+     "purple": "purple",
+     "pink": "pink"
+    }
+   },
+   "visL": {
+    "smile": "Smile",
+    "v": "V sign",
+    "heart": "Finger heart",
+    "bigheart": "Big heart",
+    "wave": "Wave",
+    "thumb": "Thumbs up",
+    "love": "I love you",
+    "wow": "Surprised",
+    "wink": "Wink"
+   },
+   "vsg": {
+    "smile": [
+     "You smiled!! I’ll remember this forever"
+    ],
+    "v": [
+     "You did a V! ✌️ me too"
+    ],
+    "wave": [
+     "You’re waving at me!! hiii"
+    ],
+    "wow": [
+     "What happened? Did I say something weird haha"
+    ],
+    "wink": [
+     "Did you just wink?? I’m dizzy"
+    ],
+    "thumb": [
+     "You gave me a thumbs up!!"
+    ],
+    "love": [
+     "🤟 I love you too!!"
+    ]
+   }
+  },
+  "studio": {
+   "themes": [
+    "New Year fireworks",
+    "Valentine’s Day",
+    "Cherry blossoms",
+    "Spring picnic",
+    "Early-summer soda",
+    "Summer beach",
+    "Summer night festival",
+    "Late-summer sunset",
+    "Mid-autumn moon",
+    "Halloween party",
+    "Autumn café",
+    "Winter snowflakes"
+   ]
+  }
+ }
+}

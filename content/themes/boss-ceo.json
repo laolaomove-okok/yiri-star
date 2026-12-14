@@ -1,0 +1,82 @@
+{
+  "format": "yiri-star-pack",
+  "version": 1,
+  "meta": {
+    "name": "霸道總裁風",
+    "author": "yiri-star 範例",
+    "description": "把粉絲留言加上霸總語氣。mode=append：只加句子，不刪掉原本的台詞。"
+  },
+  "mode": "append",
+  "languages": {
+    "zh-TW": {
+      "lines": {
+        "bubble": {
+          "gen": [
+            {
+              "t": "女人，你成功引起了{fan_name}的注意",
+              "w": 3
+            },
+            "今天的{idol_name}，讓人無法拒絕",
+            "這則星泡，我收藏了",
+            "你只能對{fan_name}這樣笑",
+            {
+              "t": "【彩蛋】這個月的星泡，我全包了。",
+              "w": 0.2
+            }
+          ],
+          "core": {
+            "mom": [
+              "阿姨不准你熬夜，這是命令"
+            ],
+            "site": [
+              "今天的神圖，我只給{fan_name}看"
+            ]
+          }
+        },
+        "live": {
+          "skx": {
+            "idol": [
+              "這直播間，我包了",
+              "{idol_name}，看鏡頭，看我",
+              "火箭刷到你笑為止"
+            ],
+            "concert": [
+              "全場燈牌，我一個人包了"
+            ]
+          }
+        },
+        "fansign": {
+          "reH": [
+            "這顆愛心，我收下了，不准給別人"
+          ],
+          "open": [
+            "{idol_name}，好久不見，想我了嗎"
+          ]
+        },
+        "memory": {
+          "rc": {
+            "food": [
+              "聽說你{when}吃了{food}？下次我帶你吃更好的"
+            ],
+            "mood_tired": [
+              "{when}說{mood}？明天的行程，我幫你推掉"
+            ]
+          }
+        }
+      }
+    },
+    "en": {
+      "lines": {
+        "bubble": {
+          "gen": [
+            {
+              "t": "Woman, you have caught {fan_name}’s attention",
+              "w": 3
+            },
+            "No one else gets to see that smile"
+          ]
+        }
+      }
+    }
+  }
+}

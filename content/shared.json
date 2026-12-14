@@ -1,0 +1,78 @@
+{
+ "format": "yiri-star-shared",
+ "version": 1,
+ "meta": {
+  "name": "一日巨星 內建預設內容包",
+  "author": "yiri-star",
+  "description": "預設台詞與介面文案"
+ },
+ "fallback": {
+  "zh-TW": [
+   "en"
+  ],
+  "en": [
+   "zh-TW"
+  ],
+  "ja": [
+   "en",
+   "zh-TW"
+  ],
+  "ko": [
+   "en",
+   "zh-TW"
+  ]
+ },
+ "shared": {
+  "fans": [
+   "Ploy_th",
+   "minji_love",
+   "Emily_US",
+   "Nong_Mint",
+   "jiwoo♡",
+   "sakura_99",
+   "星星的小月亮",
+   "Mina♡",
+   "小葡萄",
+   "阿柚不睡覺",
+   "sora_jp",
+   "Bella",
+   "奶茶去冰",
+   "Yuki",
+   "koala_tw",
+   "桃桃",
+   "夜貓子小晴",
+   "Jenny",
+   "Hana_kr",
+   "Coco",
+   "Pim_bkk",
+   "haru☆",
+   "Olivia_UK",
+   "seoyeon"
+  ],
+  "intl": [
+   "사랑해요!!",
+   "오늘도 수고했어요",
+   "진짜 너무 예뻐요",
+   "Notice me pls!!",
+   "Come to Bangkok please!!",
+   "I love you so much!!",
+   "You look amazing today",
+   "かわいい！",
+   "大好き！",
+   "รักนะ!!",
+   "น่ารักมากกก",
+   "สู้ๆ นะคะ",
+   "Love from Thailand",
+   "好想你！！",
+   "台灣粉報到！"
+  ],
+  "personas": {
+   "site": "Luna_站",
+   "data": "數據組小林",
+   "mom": "阿珍媽媽粉",
+   "intl": "Alex_KR",
+   "new": "剛入坑的小蔡"
+  },
+  "siteBrand": "STATION 7 · 星光站"
+ }
+}
