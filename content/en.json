@@ -429,7 +429,7 @@
   "car_reqAct": "Acting {x}+",
   "car_reqCf": "Reputation {a}+, popularity {b}+",
   "car_reqSkill": "Vocal + dance {x}+",
-  "car_play": "▶ Play it yourself (bonus)",
+  "car_play": "Start",
   "car_played": "✓ Scored {x}",
   "car_go": "Start the week",
   "car_needPlan": "Plan all 3 slots first",
@@ -714,7 +714,32 @@
   "pr_doneT": "📰 Press conference over—the news is out",
   "pr_q": "Question {i} / {x}",
   "ex_press": "Press interview",
-  "ex_backstage": "Backstage exclusive"
+  "ex_backstage": "Backstage exclusive",
+  "face_title": "🎭 Acting challenge",
+  "face_d": "Follow the script with your expressions—the camera judges your acting. 5 seconds per scene.",
+  "face_tap": "No camera: tap “Act!” when the scene appears",
+  "face_act": "Act!",
+  "rc_title": "📺 Variety game: grab the props",
+  "rc_d": "Tap the props as they fly out! Never tap the 💣 bomb. 15 seconds.",
+  "rc_hit": "+1",
+  "rc_bomb": "Bomb!",
+  "sl_title": "💄 Shoot the ad: say the slogan",
+  "sl_d": "Look at the camera and say the slogan naturally—the closer you get, the higher your score.",
+  "sl_say": "Say:",
+  "sl_tap": "No mic: tap “Done”",
+  "sl_done": "Done",
+  "car_playIntro": "Schedule {i} / {x}",
+  "car_skip": "Skip (half effect)",
+  "car_rest": "🛌 Rest day—stamina restored!",
+  "bn_push": "Breaking news",
+  "bn_tap": "Tap to open",
+  "bn_break": "BREAKING NEWS",
+  "bn_bad": "Uh-oh!",
+  "bn_good": "Big news!",
+  "bn_read": "See how to respond",
+  "bn_close": "Got it",
+  "bn_paper": "STAR DAILY",
+  "pr_noCamFix": "Camera blank? Tap the screen to restart it"
  },
  "lines": {
   "profile": {
@@ -4617,6 +4642,36 @@
      "Free style",
      "Your favorite you today",
      "any"
+    ]
+   ],
+   "faceScene": [
+    [
+     "Script: You just got nominated! Show a surprised smile",
+     "smile"
+    ],
+    [
+     "Script: The moment of betrayal—stare coldly",
+     "cool"
+    ],
+    [
+     "Script: Turn your head and spot your first love in the crowd",
+     "side"
+    ],
+    [
+     "Script: Act cute for the camera (pout, puff your cheeks or a V)",
+     "cute"
+    ],
+    [
+     "Script: Secretly wink at the lead",
+     "wink"
+    ],
+    [
+     "Script: Gaze deeply into the lens before the key line",
+     "look"
+    ],
+    [
+     "Script: A ghost! Drop your jaw in fright",
+     "jaw"
     ]
    ]
   },
