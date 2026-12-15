@@ -2522,7 +2522,11 @@ function fcEdit(){const w=CON.on&&CON.phase==='song';modal(`<div class="fcm"><h3
   $('#fc-ok').onclick=()=>{grab();save();closeM();if(CON.on&&!w&&CON.phase==='intro'){try{speechSynthesis.cancel()}catch(e){}conChant(conChantTxt(),1)}}}
 function conVoices(){try{const lg={zh:'zh',en:'en',ja:'ja',ko:'ko'}[LG];return speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith(lg))}catch(e){return[]}}
 function conSay(txt,times,rate){if(!window.speechSynthesis)return false;try{const vs=conVoices();for(let i=0;i<(times||1);i++){const u=new SpeechSynthesisUtterance(txt);u.lang={zh:'zh-TW',en:'en-US',ja:'ja-JP',ko:'ko-KR'}[LG];if(vs.length)u.voice=vs[(i+rnd(0,9))%vs.length];u.rate=rate||1.1;u.pitch=.85+Math.random()*.5;u.volume=1;speechSynthesis.speak(u)}return true}catch(e){return false}}
-function crowdSay(txt,times){const n=times||1,ok=conSay(txt,n,1.12);if(CON.on){conShout(txt,1);crowdChant(txt,n);conScream(.35)}return ok}
+/* 錄好的群眾台詞（中文）：中文介面播錄音，其他語言退回手機語音 */
+const isZh=()=>LG==='zh';
+const ZHT={yes:'好～～～！',here:'有～～～！',loveback:'我們也愛你～！',thanks:'辛苦了！',fighting:'加油！加油！加油！',forever:'永遠在一起！'};
+function crowdLine(k,txt,amp){if(!CON.on&&!CON.pv)return;if(isZh()&&CON.ac){sfxPlay('zh_'+k,amp||1,12,0);txt=ZHT[k]||txt}else conSay(txt,1,1.12);conShout(txt,1);conScream(.3)}
+function crowdSay(txt,times){const n=times||1,ok=conSay(txt,n,1.12);if(CON.on){conShout(txt,1);crowdChant(txt,n);conScream(.35);sfxPlay('r_pulse',.7,Math.min(11,1.2+sylN(txt)*.27*n),0)}return ok}
 function conShout(txt,big){const e=$('#con-shout');e.textContent=txt;e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop');if(big)CON.flash=1}
 /* 合成群眾聲：體育館殘響、底層人聲嗡嗡、上百人尖叫、跟著喊每個字的齊喊、上千人拍手 */
 function crowdBus(){const ac=CON.ac,len=Math.floor(ac.sampleRate*2.6),ir=ac.createBuffer(2,len,ac.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}
@@ -2532,7 +2536,7 @@ function crowdBus(){const ac=CON.ac,len=Math.floor(ac.sampleRate*2.6),ir=ac.crea
 function crowdNoise(t0,dur,amp,fq){const ac=CON.ac;if(!ac||!CON.noiseBuf)return;const s=ac.createBufferSource();s.buffer=CON.noiseBuf;s.loop=true;const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=fq||1500;bp.Q.value=.5;const g=ac.createGain();
   g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(amp,t0+.15);g.gain.setValueAtTime(amp,t0+dur*.5);g.gain.exponentialRampToValueAtTime(.0005,t0+dur);s.connect(bp).connect(g).connect(CON.bus);s.start(t0);s.stop(t0+dur+.05)}
 /* 真人群眾錄音（全部 CC0，來源 freesound.org，見 README）：打包在 media/sfx/，同網域載入、離線也能用 */
-const SNDF={applause:1,encore:1,cheer_s:1,swell:1,clap_big:1,scream:1,whistle:1,laugh:1,laugh_s:1};
+const SNDF={applause:1,encore:1,cheer_s:1,swell:1,clap_big:1,scream:1,whistle:1,laugh:1,laugh_s:1,r_pulse:1,r_waa:1,r_yes:1,r_iloveyou:1,zh_encore:1,zh_onemore:1,zh_loveback:1,zh_iloveyou:1,zh_yes:1,zh_here:1,zh_thanks:1,zh_fighting:1,zh_forever:1,zh_count:1,zh_waa:1,mc_ready:1,mc_welcome:1,mc_end:1,pa_seat:1};
 const SNDAB={},SNDDEC=new WeakMap();
 function sndFetch(k){if(!SNDAB[k])SNDAB[k]=fetch('media/sfx/'+k+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()});return SNDAB[k]}
 async function sndBuf(ac,k){let m=SNDDEC.get(ac);if(!m){m={};SNDDEC.set(ac,m)}if(!m[k])m[k]=sndFetch(k).then(ab=>new Promise((res,rej)=>ac.decodeAudioData(ab.slice(0),res,rej))).catch(()=>null);return m[k]}
@@ -2549,13 +2553,13 @@ function conClap(n,gap){if(!CON.ac||!CON.noiseBuf)return;const ac=CON.ac;for(let
   g.gain.setValueAtTime(.35,t0);g.gain.exponentialRampToValueAtTime(.001,t0+.07);s.connect(hp).connect(g).connect(CON.bus||ac.destination);s.start(t0,Math.random()*1.5);s.stop(t0+.08)}}}
 const sylN=txt=>{const x=String(txt).replace(/[\s!！?？,，.。~～、「」『』"“”:：;；…♡❤]/g,'');const cjk=(x.match(/[぀-ヿ㐀-鿿가-힯]/g)||[]).length;const lat=(x.replace(/[぀-ヿ㐀-鿿가-힯]/g,' ').match(/[a-z0-9]+/gi)||[]).reduce((n,w)=>n+Math.max(1,Math.round(w.length/3)),0);return Math.max(1,Math.min(24,cjk+lat))};
 function crowdChant(txt,times,gap){if(!CON.ac)return;const n=sylN(txt),g=gap||.25,rep=n*g+.55;for(let r=0;r<(times||1);r++)CON.tos&&CON.tos.push(setTimeout(()=>{if(CON.on)cheerPlay(.75,1.8,1.04)},(r+1)*rep*1000))}
-function conChant(txt,reps){const n=reps||2,tts=conSay(txt,n,1.15);conClap(Math.round(sylN(txt)*n*.25*2)+4,.5);crowdChant(txt,n,.24);conShout(txt,1);if(!tts&&!CON.noTTS){CON.noTTS=1;toast(t('con_noTTS'))}}
+function conChant(txt,reps){const n=reps||2,tts=conSay(txt,n,1.15);sfxPlay('r_pulse',.85,Math.min(11,1.2+sylN(txt)*.27*n),0);conClap(Math.round(sylN(txt)*n*.25*2)+4,.5);crowdChant(txt,n,.24);conShout(txt,1);if(!tts&&!CON.noTTS){CON.noTTS=1;toast(t('con_noTTS'))}}
 function conOpen(pv){if(CON.on)return;CON.on=true;CON.pv=!!pv;$('#con-pv').hidden=!pv;$('#con-pv').textContent=t('con_preview');$('#con-edit').hidden=!!pv;$('#con-edit').textContent=t('con_edit');$('.conbar').style.visibility=pv?'hidden':'';stopCam();$('#s-main').classList.remove('on');$('#s-con').classList.add('on');
   Object.assign(CON,{tos:[],fin:0,phase:'intro',t0:performance.now(),aud:rnd(38000,52000)+lvIdx(S.subs)*8000,flash:0,beat:0,bpm:0,songT:0,fans:0,noTTS:0});
   $('#con-t').textContent=t('con_title',{n:String(S.name).toUpperCase()});$('#con-c').textContent=conCity();$('#con-aud').textContent=t('con_aud',{x:fmt(CON.aud)});$('#con-hint').textContent=t('con_intro');$('#con-cap').textContent='';
   $('#con-go').textContent=t('con_sing');$('#con-go').disabled=false;
   try{CON.ac=new (window.AudioContext||window.webkitAudioContext)();conNoise()}catch(e){CON.ac=null}
-  conSticks();conVStart(pv);conLoop();if(pv){$('#con-hint').textContent='';conScream(.5);conChant(conChantTxt(),1);setTimeout(()=>{if(!CON.on)return;conClose(true);superPerks(1)},2000);return}setTimeout(()=>{if(CON.on)conChant(conChantTxt(),2)},900);conMicStart();
+  conSticks();conVStart(pv);conLoop();if(pv){$('#con-hint').textContent='';conScream(.5);conChant(conChantTxt(),1);setTimeout(()=>{if(!CON.on)return;conClose(true);superPerks(1)},2000);return}if(isZh())setTimeout(()=>{if(CON.on)sfxPlay('mc_welcome',1,5,0)},500);setTimeout(()=>{if(CON.on)conChant(conChantTxt(),2)},isZh()?3900:900);conMicStart();
   CON.iv=setInterval(()=>{if(!CON.on)return;if(CON.phase==='song'&&Math.random()<.35)conShout(fill(pick(P('conShout')||['❤'])));if(CON.phase==='intro'&&Math.random()<.12)conShout(fill(pick(P('conShout')||['❤'])))},2200)}
 function conSticks(){const cv=$('#con-cv'),W=cv.width=cv.clientWidth*devicePixelRatio,H=cv.height=cv.clientHeight*devicePixelRatio;CON.W=W;CON.H=H;CON.st=[];
   for(let r=0;r<34;r++){const y=H*.42+Math.pow(r/33,1.6)*H*.6,sz=(1+r/33*5)*devicePixelRatio,n=Math.round(30+r*4);for(let i=0;i<n;i++)CON.st.push([((i+Math.random()*.6)/n)*W,y+(Math.random()-.5)*8*devicePixelRatio,sz,Math.random()*6.28])}}
@@ -2601,27 +2605,31 @@ $('#con-mic').addEventListener('click',()=>{if(CON.sr)conMicStop();else conMicSt
 function conHeard(txt){$('#con-hint').textContent='';const x=String(txt).trim();CON.fans+=rnd(200,600);if(!x)return;
   const fm=x.match(/(?:跟我(?:一起)?(?:喊|說|唱|念)|大家(?:一起)?(?:喊|說)|say|一緒に(?:言って|叫んで)?|따라(?:해|하세요)?)\s*[：:「“"]?\s*(.{1,14}?)[」”"!！。.]*$/i);
   let say;if(fm&&fm[1]){say=fm[1];crowdSay(say,3);return}
-  if(/[?？]|嗎|吗|好不好|對不對|有沒有|準備好|are you|ready|ですか|かな|요\?|나요|니\?/i.test(x))say=fill(pick(P('conHi')||['好～！']));
-  else if(/愛|爱|love|好き|大好き|사랑/i.test(x))say=fill(pick(P('conLove')||['❤']));
-  else if(/謝謝|谢谢|感謝|thank|ありがとう|고마|감사/i.test(x))say=fill(pick(P('conThx')||['❤']));
+  if(/有沒有|在不在|在嗎|都在/.test(x)){crowdLine('here',fill(pick(P('conHi')||['有～！'])));sfxPlay('r_yes',.6,2,0);return}
+  if(/[?？]|嗎|吗|好不好|對不對|準備好|are you|ready|ですか|かな|요\?|나요|니\?/i.test(x)){crowdLine('yes',fill(pick(P('conHi')||['好～！'])));sfxPlay('r_yes',.7,2,0);return}
+  if(/愛|爱|love|好き|大好き|사랑/i.test(x)){crowdLine('loveback',fill(pick(P('conLove')||['❤'])));sfxPlay('r_iloveyou',.55,4,0);return}
+  if(/謝謝|谢谢|感謝|thank|ありがとう|고마|감사/i.test(x)){crowdLine('thanks',fill(pick(P('conThx')||['❤'])));return}
+  if(/加油|fighting|がんば|화이팅/i.test(x)){crowdLine('fighting','加油！');return}
+  if(/永遠|forever|ずっと|영원/i.test(x)){crowdLine('forever','永遠在一起！');return}
   else if(x.replace(/\s/g,'').length<=8)say=x;
-  else say=fill(pick(P('conShout')||['❤']));
+  else{const sh=fill(pick(P('conShout')||['❤']));if(isZh()){sfxPlay(pick(['zh_waa','zh_iloveyou','r_waa']),.9,4,0);conShout(sh,1);conScream(.4);return}say=sh}
   crowdSay(say,x===say?2:1)}
 function conLyr(cur){const e=$('#con-lyr');e.hidden=false;e.innerHTML=FCK.map(k=>`<div class="${k===cur?'on':''}"><small>${esc(t('fc_'+k))}</small>${esc(fcTxt(k))}</div>`).join('')}
 function conSong(enc){const sg=SONGS[(enc?1:0)+Math.min(1,lvIdx(S.subs))]||SONGS[0],[nm,bpm]=sg,dur=enc?30:40,beat=60/bpm;CON.phase='song';CON.bpm=0;$('#con-go').disabled=true;try{speechSynthesis.cancel()}catch(e){}
   CON.tos=[];const at=(ms,f)=>CON.tos.push(setTimeout(()=>{if(CON.on)f()},ms));
-  $('#con-hint').textContent=t('con_fcNow');conLyr('intro');crowdSay(fcTxt('intro'),2);conClap(16,beat);
-  const pre=Math.round(beat*16*1000);
+  $('#con-hint').textContent=t('con_fcNow');conLyr('intro');if(!enc&&isZh())sfxPlay('mc_ready',1,4,0);at(enc?0:1800,()=>crowdSay(fcTxt('intro'),2));conClap(16,beat);
+  const pre=Math.round(beat*16*1000)+(enc?0:1800);if(isZh())at(pre-3300,()=>{sfxPlay('zh_count',1,4,0);conShout('3・2・1！',1)});
   at(pre,()=>{$('#con-hint').textContent=t('con_song',{s:nm});CON.bpm=bpm;CON.songT=performance.now()/1000+.3;if(CON.ac)try{rgAudio(CON.ac,CON.ac.currentTime+.3,bpm,dur)}catch(e){}conScream(.55);conLyr('')});
   const P1=[[.18,'verse'],[.42,'chorus'],[.62,'verse'],[.8,'chorus']];
   P1.forEach(([r,k])=>at(pre+dur*1000*r,()=>{conLyr(k);crowdSay(fcTxt(k),1)}));
+  at(pre+dur*1000*.5,()=>{if(isZh())sfxPlay(pick(['zh_iloveyou','r_iloveyou']),.55,4,0)});
   at(pre+dur*1000+300,()=>{conLyr('outro');crowdSay(fcTxt('outro'),1);CON.phase=enc?'done':'enc';CON.bpm=0;conScream(.7);CON.fans+=rnd(1500,3000);
     if(enc){$('#con-hint').textContent='';$('#con-go').disabled=false;$('#con-go').textContent=t('con_end')}
-    else{at(2600,()=>{$('#con-hint').textContent='';$('#con-lyr').hidden=true;sfxPlay('encore',1,10);conChant(t('con_encChant'),3);at(2500,()=>{$('#con-go').disabled=false;$('#con-go').textContent=t('con_enc')})})}})}
+    else{at(2600,()=>{$('#con-hint').textContent='';$('#con-lyr').hidden=true;sfxPlay('encore',1,10);if(isZh()){sfxPlay('zh_encore',1,9,0);sfxPlay('r_pulse',.6,8,0);conShout(t('con_encChant'),1);at(8200,()=>{sfxPlay('zh_onemore',1,6,0);conShout('再來一首！',1)})}else conChant(t('con_encChant'),3);at(isZh()?9000:2500,()=>{$('#con-go').disabled=false;$('#con-go').textContent=t('con_enc')})})}})}
 $('#con-go').addEventListener('click',()=>{if(CON.phase==='intro')conSong(0);else if(CON.phase==='enc')conSong(1);else if(CON.phase==='done')conFinish()});
 /* 謝幕：煙火彩帶影片（C4）播完再結算 */
 function conFinish(){const v4=$('#con-v4');if(CON.vid&&!CON.fin&&v4.readyState>=2){CON.fin=1;$('.conbar').style.visibility='hidden';$('#con-lyr').hidden=true;$('#con-hint').textContent='';try{speechSynthesis.cancel()}catch(e){}
-  $$('.conv').forEach(x=>x.classList.toggle('cur',x===v4));CON.vcur=v4;try{v4.currentTime=0}catch(e){}v4.muted=false;v4.play().catch(()=>{v4.muted=true;v4.play().catch(()=>{})});sfxPlay('clap_big',1,7);sfxPlay('scream',.8,6);conShout(fill(pick(P('conShout')||['❤'])),1);CON.flash=1;
+  $$('.conv').forEach(x=>x.classList.toggle('cur',x===v4));CON.vcur=v4;try{v4.currentTime=0}catch(e){}v4.muted=false;v4.play().catch(()=>{v4.muted=true;v4.play().catch(()=>{})});sfxPlay('clap_big',1,7);sfxPlay('scream',.8,6);if(isZh()){sfxPlay('zh_forever',.9,4,0);setTimeout(()=>{if(CON.on)sfxPlay('mc_end',1,6,0)},2200)}conShout(fill(pick(P('conShout')||['❤'])),1);CON.flash=1;
   const go=()=>{if(!CON.on)return;v4.onended=null;conFinishReal()};v4.onended=go;CON.tos.push(setTimeout(go,7500));return}conFinishReal()}
 function conFinishReal(){$('.conbar').style.visibility='';CON.fin=0;const fans=CON.fans+rnd(3000,6000)+lvIdx(S.subs)*1500,c=conCity(),aud=CON.aud;conClose(true);addSubs(fans);post(PN('site'),'site',t('con_post',{n:S.name,c}));feed('<b>'+esc(t('con_entry'))+'</b>：'+esc(t('con_doneP',{c,x:fmt(aud),y:fmt(fans)})));save();
   modal(`<h3>🏟 ${esc(t('con_done'))}</h3><p>${esc(t('con_doneP',{c,x:fmt(aud),y:fmt(fans)}))}</p><button class="btn" id="con-ok" style="width:100%">${esc(t('cool'))}</button>`);$('#con-ok').onclick=()=>{closeM();renderToday()}}

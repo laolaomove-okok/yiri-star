@@ -31,3 +31,12 @@ Play: https://laolaomove-okok.github.io/yiri-star/
 | laugh_s.mp3 | Crowd laugh（#324894） | deleted_user_2104797 |
 
 影片 `media/*.mp4` 為專案自行以 AI 生成。
+
+### 音效包 3（sfx-pack-3）
+
+- `r_pulse.mp3`：Thank you Crowd Chant（wordwiz1，CC0），整齊齊喊，墊在喊名字語音底下
+- `r_waa.mp3`：群體驚呼（CHallSmith，CC0）
+- `r_yes.mp3`：年輕聲音齊喊 Yeah（phantastonia，CC0）
+- `r_iloveyou.mp3`：大群女生尖叫（craigsmith，CC0）
+- `zh_*.mp3`：中文群眾台詞（安可、再來一首、我們也愛你、好～、有～、辛苦了、加油、永遠在一起、三二一、哇），專案自行以本地語音合成並疊加製作
+- `mc_*.mp3`、`pa_seat.mp3`：主持人／場館廣播，專案自行合成
