@@ -128,6 +128,12 @@
   "fr_color": "Fan-color frame",
   "fr_theme": "Limited: {x}",
   "fl_clear": "Seoul clear",
+  "fl_booth": "Studio natural",
+  "fl_boothw": "Creamy skin",
+  "fl_boothp": "Peachy skin",
+  "fl_boothc": "Cool fair skin",
+  "c4Bd": "Studio backdrop",
+  "c4Seg": "Putting up the studio backdrop…",
   "fl_ccd": "Retro CCD",
   "needStar": "Star members and up",
   "needSuper": "Superstar members only",
@@ -4754,10 +4760,7 @@
      "Winter Snow",
      "Icy blue, Christmas mood"
     ],
-    "y2k": [
-     "Y2K Sparkle",
-     "Silver-violet glitter, millennium girl"
-    ],
+    "y2k": ["Lemon Pop", "Neon-yellow strip and grey studio, the classic Korean booth"],
     "date": [
      "Date Day",
      "Red & white hearts, boyfriend/girlfriend view"
