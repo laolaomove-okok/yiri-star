@@ -804,7 +804,21 @@
   "shop_lock": "Star",
   "st_title": "Star member perks",
   "st_items": "🛒 Live shopping: sell on camera, cart, pinned card, drops|💬 Say a price, free shipping, a gift or “last few”, and the card and chat change right away|📈 Set viewers up to 20,000 and sales follow|🖼 Save without watermark|🎨 All cheer colors and this season’s frames",
-  "st_teaser": "Those 2 seconds are an everyday live for Star members."
+  "st_teaser": "Those 2 seconds are an everyday live for Star members.",
+  "boss_m": "Big Bro",
+  "boss_f": "Big Sis",
+  "boss_sm": "I",
+  "boss_sf": "I",
+  "boss_ent": "has arrived",
+  "boss_board": "Viewers · Top gifters",
+  "boss_wave": "Gift points {x}",
+  "boss_days": "{x} lives with you",
+  "boss_edit": "Rename",
+  "boss_editPh": "Name your top gifter",
+  "boss_note": "Your top gifters come to every live. Tap ✏️ to rename them.",
+  "boss_rep": "🎁 Gift points",
+  "boss_repTop": "👑 #1 {b}: {g}",
+  "boss_post": "{b} sent {g} in {n}'s live tonight! Gift points {x}"
  },
  "lines": {
   "profile": {
@@ -1611,9 +1625,9 @@
    "dyGifts": [
     "Heart",
     "Rose",
-    "Carnival",
-    "Sports car",
-    "Vote"
+    "Vote",
+    "Sunglasses",
+    "Go Duck"
    ],
    "voiceOn": [
     "your voice!!",
@@ -1890,7 +1904,106 @@
      "{q}, so true",
      "“{q}” noted"
     ]
-   }
+   },
+   "bosses": [
+    [
+     "Mr. Wang",
+     "m"
+    ],
+    [
+     "Big Leo",
+     "m"
+    ],
+    [
+     "Vegas Mike",
+     "m"
+    ],
+    [
+     "Auntie Grace",
+     "f"
+    ],
+    [
+     "Boss Chen",
+     "m"
+    ],
+    [
+     "Queen Bella",
+     "f"
+    ],
+    [
+     "Uncle Ray",
+     "m"
+    ],
+    [
+     "Lady Jade",
+     "f"
+    ]
+   ],
+   "bigGifts": [
+    [
+     "car",
+     "Sports Car",
+     "1200"
+    ],
+    [
+     "rocket",
+     "Rocket",
+     "10000"
+    ],
+    [
+     "carnival",
+     "Carnival",
+     "30000"
+    ]
+   ],
+   "bossIn": [
+    "{t} is here!",
+    "welcome {b}",
+    "hi #1 {t}",
+    "{b} has arrived!",
+    "{t} came again",
+    "evening {t}"
+   ],
+   "bossSay": [
+    "here, let's climb the ranks today",
+    "you look great today",
+    "sorry I'm late",
+    "I've got your back tonight",
+    "everyone hit follow",
+    "let's take #1 this hour"
+   ],
+   "bossGiftFan": [
+    "{t} is a legend!",
+    "{b} so generous",
+    "thank you {b} for the {g}",
+    "that {g} is insane",
+    "WOW a {g}!",
+    "#1 {t} goes hard",
+    "{g} incoming",
+    "big moves {t}"
+   ],
+   "bossThx": [
+    "of course",
+    "no need, keep going",
+    "as long as you're happy",
+    "I'll be back next time",
+    "#againone more for you!",
+    "#againhere's another"
+   ],
+   "bossCall": [
+    "right here",
+    "always here",
+    "you called? haha",
+    "at your service",
+    "watching you"
+   ],
+   "bossRush": [
+    "go go go",
+    "votes incoming",
+    "#1 this hour!",
+    "let's go fam",
+    "sending votes"
+   ]
   },
   "fansign": {
    "open": [
