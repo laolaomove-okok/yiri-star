@@ -154,7 +154,7 @@
   "tierP_star": "NT$150 / mo",
   "tierP_super": "NT$390 / mo",
   "tierB_free": "Basic white 4-cut (watermarked)|1 free signed polaroid",
-  "tierB_star": "All color & limited frames|No watermark|3 signed polaroids a week|3 themed e-cards a month",
+  "tierB_star": "Live shopping: sell on camera, cart, drops|All color & limited frames|No watermark|3 signed polaroids a week|3 themed e-cards a month",
   "tierB_super": "Cross-dimension frame|Unlimited signed polaroids|Exclusive SSR holo card|Physical card set after 3 months",
   "curPlan": "Current plan",
   "switchSim": "Switch (simulation)",
@@ -760,7 +760,7 @@
   "shop_t": "Live type",
   "shop_off": "💬 Regular live",
   "shop_on": "🛒 Live shopping",
-  "shop_note": "Shopping lives get a cart, a pinned product card, a drop countdown, stock and sales. On air, say “drop the link” to start a drop, “restock” for more stock, “next” for the next product, “coupon” to drop coupons.",
+  "shop_note": "Shopping lives use your camera, with a cart, pinned product card, drop countdown, stock and sales. On air, say “drop the link” to start a drop, “restock”, “next” or “coupon”. Say a price, free shipping, a gift or “last 10”, and the card and chat change right away.",
   "shop_sw": "Switched to “{s}”",
   "shop_hint": "Say “drop the link”, “restock” or “next”",
   "sh_list": "Products in this live",
@@ -792,7 +792,19 @@
   "shop_units": "Items sold",
   "shop_top": "Best seller: {p}",
   "shop_post": "{n}'s live shopping report: {g} in sales, {u} items sold!",
-  "shop_feed": "Live shopping: {g} in sales, {u} items sold"
+  "shop_feed": "Live shopping: {g} in sales, {u} items sold",
+  "sh_tShip": "Free shipping",
+  "sh_tGift": "Gift",
+  "sh_tBogo": "Buy 1 get 1",
+  "sh_tHalf": "2nd half off",
+  "sh_tLim": "Only {x}",
+  "sh_tDeal": "Now",
+  "sh_priceSys": "Price now {x}",
+  "shop_pv": "2-second preview · Star members",
+  "shop_lock": "Star",
+  "st_title": "Star member perks",
+  "st_items": "🛒 Live shopping: sell on camera, cart, pinned card, drops|💬 Say a price, free shipping, a gift or “last few”, and the card and chat change right away|📈 Set viewers up to 20,000 and sales follow|🖼 Save without watermark|🎨 All cheer colors and this season’s frames",
+  "st_teaser": "Those 2 seconds are an everyday live for Star members."
  },
  "lines": {
   "profile": {
@@ -1757,7 +1769,128 @@
     "cheaper than anywhere",
     "instant buy",
     "ordered two"
-   ]
+   ],
+   "shopSay": {
+    "price": [
+     "{x}?? for real",
+     "{x} is a steal",
+     "{x}, going in",
+     "not buying at {x} is a loss",
+     "{x}! ordered",
+     "{x}, love it",
+     "{x}, buying two",
+     "heard {x}, finger moving"
+    ],
+    "priceE": [
+     "how much how much?",
+     "price incoming",
+     "all ears",
+     "tell us the price",
+     "waiting for the price"
+    ],
+    "want1": [
+     "1",
+     "1",
+     "11111",
+     "1111111",
+     "want",
+     "typed 1",
+     "1!",
+     "111",
+     "1111"
+    ],
+    "follow": [
+     "followed",
+     "following now",
+     "hit follow",
+     "new fan here",
+     "followed, go go"
+    ],
+    "hello": [
+     "here here",
+     "present",
+     "family's here",
+     "here!",
+     "hi host",
+     "hiii"
+    ],
+    "ready": [
+     "YES!!",
+     "want!",
+     "ready",
+     "yes yes yes",
+     "finger ready",
+     "ok ok"
+    ],
+    "who": [
+     "me me me",
+     "I missed it",
+     "me!!",
+     "me too",
+     "please one more round",
+     "missed it too"
+    ],
+    "ship": [
+     "free shipping yay",
+     "free shipping, buying",
+     "free shipping to remote areas?",
+     "free shipping = ordering",
+     "free shipping, nice"
+    ],
+    "gift": [
+     "there's a gift!",
+     "so many freebies",
+     "what's the gift",
+     "gift included, must buy",
+     "so generous"
+    ],
+    "deal": [
+     "this deal is insane",
+     "BOGO let's go",
+     "half price!!",
+     "such a bargain",
+     "did the math, it's cheap",
+     "who can resist this"
+    ],
+    "last": [
+     "only {x} left!",
+     "{x} left, be quick",
+     "hurry, only {x}",
+     "{x} left, I want one",
+     "limited {x}, go",
+     "last {x}, grab it"
+    ],
+    "quality": [
+     "it really looks good",
+     "you can see the quality",
+     "I trust you",
+     "if you say it's good, it's good",
+     "want the same",
+     "looks so premium"
+    ],
+    "color": [
+     "love this color",
+     "which shade?",
+     "other colors?",
+     "this shade is so flattering",
+     "want this color"
+    ],
+    "like": [
+     "liked",
+     "tapping like",
+     "liked!",
+     "sending hearts",
+     "double tap"
+    ],
+    "quote": [
+     "you said “{q}”, I believe it",
+     "“{q}”, going in!",
+     "{q}? really?",
+     "heard “{q}” and ordered",
+     "{q}, so true",
+     "“{q}” noted"
+    ]
+   }
   },
   "fansign": {
    "open": [
