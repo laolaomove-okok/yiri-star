@@ -756,7 +756,43 @@
   "bn_read": "See how to respond",
   "bn_close": "Got it",
   "bn_paper": "STAR DAILY",
-  "pr_noCamFix": "Camera blank? Tap the screen to restart it"
+  "pr_noCamFix": "Camera blank? Tap the screen to restart it",
+  "shop_t": "Live type",
+  "shop_off": "💬 Regular live",
+  "shop_on": "🛒 Live shopping",
+  "shop_note": "Shopping lives get a cart, a pinned product card, a drop countdown, stock and sales. On air, say “drop the link” to start a drop, “restock” for more stock, “next” for the next product, “coupon” to drop coupons.",
+  "shop_sw": "Switched to “{s}”",
+  "shop_hint": "Say “drop the link”, “restock” or “next”",
+  "sh_list": "Products in this live",
+  "sh_explain": "Pin",
+  "sh_explaining": "LIVE",
+  "sh_explainX": "Showing",
+  "sh_go": "Drop",
+  "sh_selling": "Selling",
+  "sh_restock": "Restock",
+  "sh_link": "Link #{i}",
+  "sh_sold": "{x} sold",
+  "sh_stock": "Only {x} left",
+  "sh_gmv": "Sales {x}",
+  "sh_rank": "Shop rank #{r}",
+  "sh_now": "Now showing link #{i}: {p}",
+  "sh_cdSys": "Link #{i} drops in 3…",
+  "sh_cd": "DROP!",
+  "sh_going": "{w} is checking out",
+  "sh_bought": "{w} just bought",
+  "sh_many": "{x} buying now",
+  "sh_soldOut": "{p} sold out!",
+  "sh_restocked": "Restocked! +{x}",
+  "sh_coupon": "The host dropped a coupon",
+  "sh_couponT": "¥50 off ¥199",
+  "sh_couponS": "Live only · limited time",
+  "sh_claimed": "{x} claimed",
+  "shop_rep": "🛒 Shopping report",
+  "shop_gmv": "Sales",
+  "shop_units": "Items sold",
+  "shop_top": "Best seller: {p}",
+  "shop_post": "{n}'s live shopping report: {g} in sales, {u} items sold!",
+  "shop_feed": "Live shopping: {g} in sales, {u} items sold"
  },
  "lines": {
   "profile": {
@@ -1607,6 +1643,120 @@
     "mic a bit quiet~",
     "what did you say?",
     "say it again!"
+   ],
+   "shopIt": [
+    [
+     "album",
+     "{n} Signed Album · 1st Press",
+     "129",
+     "168"
+    ],
+    [
+     "book",
+     "{n} 1st Photobook",
+     "168",
+     "218"
+    ],
+    [
+     "cards",
+     "{n} Photocard Set (9)",
+     "59",
+     "79"
+    ],
+    [
+     "stick",
+     "{n} Official Lightstick",
+     "199",
+     "259"
+    ],
+    [
+     "towel",
+     "{n} Slogan Towel",
+     "49",
+     "69"
+    ],
+    [
+     "lip",
+     "{n} Collab Lip Gloss Duo",
+     "89",
+     "129"
+    ]
+   ],
+   "shopCm": [
+    "which link??",
+    "drop the link!!",
+    "how much is {p}",
+    "try it on!",
+    "any discount?",
+    "waiting for the drop",
+    "finger on the button",
+    "let's gooo",
+    "I need this",
+    "missed it last time, not today",
+    "free shipping?",
+    "great price",
+    "{p} looks so good",
+    "ready",
+    "your skin is glowing",
+    "want want want"
+   ],
+   "shopWait": [
+    "3!",
+    "2!",
+    "1!",
+    "GO GO GO",
+    "ready",
+    "finger ready",
+    "drop it",
+    "getting it this time"
+   ],
+   "shopRush": [
+    "GOT IT!!",
+    "missed it noooo",
+    "too slow",
+    "bought",
+    "ordered",
+    "paid!",
+    "it froze!!",
+    "stock is so low",
+    "first time I got one!",
+    "restock pls",
+    "gone in a second",
+    "ordered, waiting for shipping"
+   ],
+   "shopOut": [
+    "encore drop!",
+    "restock restock",
+    "1 if you missed it",
+    "1111111",
+    "restock please",
+    "one more round",
+    "sold out before I paid",
+    "pls just a few more"
+   ],
+   "shopCoupon": [
+    "got it!",
+    "thank you!",
+    "that discount tho",
+    "now I can buy",
+    "grabbed it",
+    "coupon claimed, going in"
+   ],
+   "shopTry": [
+    "pretty!",
+    "that shade is perfect",
+    "looks so good on you",
+    "want the same",
+    "you make everything look good",
+    "looks so premium"
+   ],
+   "shopPrice": [
+    "such a deal",
+    "good price",
+    "buying",
+    "cheaper than anywhere",
+    "instant buy",
+    "ordered two"
    ]
   },
   "fansign": {
@@ -4760,7 +4910,10 @@
      "Winter Snow",
      "Icy blue, Christmas mood"
     ],
-    "y2k": ["Lemon Pop", "Neon-yellow strip and grey studio, the classic Korean booth"],
+    "y2k": [
+     "Lemon Pop",
+     "Neon-yellow strip and grey studio, the classic Korean booth"
+    ],
     "date": [
      "Date Day",
      "Red & white hearts, boyfriend/girlfriend view"
